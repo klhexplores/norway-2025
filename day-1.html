@@ -52,24 +52,54 @@
       justify-content: space-between;
       gap: 8px 16px;
     }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: #C8EAE8;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
     .trip-brand {
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #FFFFFF;
       font-size: 0.76rem;
+      text-decoration: none;
+    }
+    .trip-brand:hover {
+      color: #C8EAE8;
     }
     .arc-stops {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-size: 0.78rem;
     }
     .arc-stop {
-      padding: 2px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .arc-stop:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
     }
     .arc-stop.active {
       background: var(--accent);
@@ -1133,19 +1163,22 @@
   <!-- 1. Journey Arc Top Strip -->
   <div class="journey-arc">
     <div class="journey-arc-inner">
-      <div class="trip-brand">Norway Winter Adventure &middot; 2024&ndash;2025</div>
-      <div class="arc-stops" aria-label="Trip route">
-        <span class="arc-stop active">Bergen</span>
+      <div class="arc-left">
+        <a class="home-back-link" href="index.html">&larr; Trip Overview</a>
+        <a class="trip-brand" href="index.html">Norway Winter Adventure &middot; 2024&ndash;2025</a>
+      </div>
+      <div class="arc-stops" aria-label="Jump to trip stage">
+        <a class="arc-stop active" href="day-1.html">Bergen</a>
         <span class="arc-sep">&rarr;</span>
-        <span class="arc-stop">Fl&aring;m</span>
+        <a class="arc-stop" href="day-4.html">Fl&aring;m</a>
         <span class="arc-sep">&rarr;</span>
-        <span class="arc-stop">Oslo</span>
+        <a class="arc-stop" href="day-6.html">Oslo</a>
         <span class="arc-sep">&rarr;</span>
-        <span class="arc-stop">R&oslash;ros &amp; Savalen</span>
+        <a class="arc-stop" href="day-10.html">R&oslash;ros &amp; Savalen</a>
         <span class="arc-sep">&rarr;</span>
-        <span class="arc-stop">Troms&oslash;</span>
+        <a class="arc-stop" href="day-14.html">Troms&oslash;</a>
         <span class="arc-sep">&rarr;</span>
-        <span class="arc-stop">Alta</span>
+        <a class="arc-stop" href="day-16.html">Alta</a>
       </div>
     </div>
   </div>
@@ -1154,7 +1187,7 @@
   <header class="hero" id="top">
     <div class="hero-inner">
       <span class="hero-eyebrow">Norway &middot; Day 01 &middot; Dec 11&ndash;13, 2024</span>
-      <h1>Rain, Gingerbread &amp; a Fairytale Birthday in Bergen</h1>
+      <h1>Rain, Gingerbread, &amp; a Fairytale Birthday in Bergen</h1>
       <p class="hero-subtitle">From a marathon flight via Copenhagen to craft hot chocolate, the world&rsquo;s largest gingerbread town, Mount Fl&oslash;yen&rsquo;s misty enchanted forest, Bergen Julemarked in classic west-coast rain, and a fjord seafood feast for Kyle&rsquo;s birthday.</p>
       <div class="route-pills">
         <span class="route-pill">LAX &rarr; CPH &rarr; OSL &rarr; BGO</span>
@@ -1171,7 +1204,7 @@
         </div>
         <div class="stat-item">
           <span class="stat-label">Travelers</span>
-          <span class="stat-value">Kyle, Leana, Gary &amp; Pauline</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">Stay</span>
@@ -1212,7 +1245,7 @@
           <div class="act-pill active-act">
             <div class="act-kicker">Part 1 &middot; Now</div>
             <div class="act-name">Christmas Wonderland</div>
-            <div class="act-desc">Bergen, Fl&aring;m, Oslo, R&oslash;ros &amp; Christmas at Savalen Fjellhotell</div>
+            <div class="act-desc">Bergen, Fl&aring;m, Oslo, R&oslash;ros, &amp; Christmas at Savalen Fjellhotell</div>
           </div>
           <div class="act-pill">
             <div class="act-kicker">Part 2 &middot; Up Next</div>
@@ -1370,70 +1403,70 @@
       </figure>
   </div>
         
-      <div class="carousel-card" id="carousel-pepperkake" data-total="5" data-current="0">
-        <div class="carousel-header">
-          <div>
-            <div class="carousel-heading">Pepperkakebyen in Blue Light</div>
-            <div class="carousel-sub">Swipe through the glowing miniature gingerbread city crafted by Bergen schoolchildren and locals</div>
+  <div class="carousel-card" id="carousel-pepperkake" data-total="5" data-current="0">
+    <div class="carousel-header">
+      <div>
+        <div class="carousel-heading">Pepperkakebyen in Blue Light</div>
+        <div class="carousel-sub">Swipe through the glowing miniature gingerbread city crafted by Bergen schoolchildren and locals</div>
+      </div>
+      <span class="carousel-counter" id="carousel-pepperkake-counter">1 / 5</span>
+    </div>
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        
+        <div class="carousel-slide active" data-index="0" data-lb="4">
+          <div class="carousel-stage" onclick="openLightbox(4)" role="button" tabindex="0" aria-label="Zoom: Snow-Dusted Hillside Village" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(4);}">
+            <img src="images/day-1/05-gingerbread-hillside-village.jpg" data-lb-id="4" alt="Snow-Dusted Hillside Village" loading="lazy" decoding="async">
           </div>
-          <span class="carousel-counter" id="carousel-pepperkake-counter">1 / 5</span>
+          <div class="carousel-caption">
+            <div class="photo-title">Snow-Dusted Hillside Village</div>
+            <div class="photo-caption">Multi-level frosted cottages glowing warmly beneath twilight-blue exhibit lighting.</div>
+          </div>
         </div>
-        <div class="carousel-viewport">
-          <div class="carousel-track">
-            
-          <div class="carousel-slide active" data-index="0" data-lb="4">
-            <div class="carousel-stage" onclick="openLightbox(4)" role="button" tabindex="0" aria-label="Zoom: Snow-Dusted Hillside Village" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(4);}">
-              <img src="images/day-1/05-gingerbread-hillside-village.jpg" data-lb-id="4" alt="Snow-Dusted Hillside Village" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Snow-Dusted Hillside Village</div>
-              <div class="photo-caption">Multi-level frosted cottages glowing warmly beneath twilight-blue exhibit lighting.</div>
-            </div>
+        <div class="carousel-slide" data-index="1" data-lb="5">
+          <div class="carousel-stage" onclick="openLightbox(5)" role="button" tabindex="0" aria-label="Zoom: The Town Square Pavilion" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(5);}">
+            <img src="images/day-1/06-gingerbread-town-square-pavilion.jpg" data-lb-id="5" alt="The Town Square Pavilion" loading="lazy" decoding="async">
           </div>
-          <div class="carousel-slide" data-index="1" data-lb="5">
-            <div class="carousel-stage" onclick="openLightbox(5)" role="button" tabindex="0" aria-label="Zoom: The Town Square Pavilion" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(5);}">
-              <img src="images/day-1/06-gingerbread-town-square-pavilion.jpg" data-lb-id="5" alt="The Town Square Pavilion" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">The Town Square Pavilion</div>
-              <div class="photo-caption">A candy-trimmed gazebo and illuminated courtyard sparkling at the heart of the gingerbread city.</div>
-            </div>
+          <div class="carousel-caption">
+            <div class="photo-title">The Town Square Pavilion</div>
+            <div class="photo-caption">A candy-trimmed gazebo and illuminated courtyard sparkling at the heart of the gingerbread city.</div>
           </div>
-          <div class="carousel-slide" data-index="2" data-lb="6">
-            <div class="carousel-stage" onclick="openLightbox(6)" role="button" tabindex="0" aria-label="Zoom: Grand Hall &amp; Frosted Spruce" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(6);}">
-              <img src="images/day-1/07-gingerbread-grand-hall-spruce.jpg" data-lb-id="6" alt="Grand Hall &amp; Frosted Spruce" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Grand Hall &amp; Frosted Spruce</div>
-              <div class="photo-caption">An intricate multi-story gingerbread landmark overlooking a piped-icing Christmas tree.</div>
-            </div>
-          </div>
-          <div class="carousel-slide" data-index="3" data-lb="7">
-            <div class="carousel-stage" onclick="openLightbox(7)" role="button" tabindex="0" aria-label="Zoom: Stave Church Under a Full Moon" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(7);}">
-              <img src="images/day-1/08-gingerbread-stave-church-moon.jpg" data-lb-id="7" alt="Stave Church Under a Full Moon" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Stave Church Under a Full Moon</div>
-              <div class="photo-caption">A dragon-gabled Norwegian stave church built from gingerbread and silhouetted against a glowing moon.</div>
-            </div>
-          </div>
-          <div class="carousel-slide" data-index="4" data-lb="8">
-            <div class="carousel-stage" onclick="openLightbox(8)" role="button" tabindex="0" aria-label="Zoom: Twin-Tower Winter Cottage" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(8);}">
-              <img src="images/day-1/09-gingerbread-twin-tower-cottage.jpg" data-lb-id="8" alt="Twin-Tower Winter Cottage" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Twin-Tower Winter Cottage</div>
-              <div class="photo-caption">Peaked snowy roofs, tiny picket fencing, and miniature gingerbread pumpkins tucked in the blue mist.</div>
-            </div>
-          </div>
-          </div>
-          <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-pepperkake', -1)">&#10094;</button>
-          <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-pepperkake', 1)">&#10095;</button>
         </div>
-        <div class="carousel-dots">
-          <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-pepperkake', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-pepperkake', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-pepperkake', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-pepperkake', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-pepperkake', 4)"></button>
+        <div class="carousel-slide" data-index="2" data-lb="6">
+          <div class="carousel-stage" onclick="openLightbox(6)" role="button" tabindex="0" aria-label="Zoom: Grand Hall &amp; Frosted Spruce" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(6);}">
+            <img src="images/day-1/07-gingerbread-grand-hall-spruce.jpg" data-lb-id="6" alt="Grand Hall &amp; Frosted Spruce" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Grand Hall &amp; Frosted Spruce</div>
+            <div class="photo-caption">An intricate multi-story gingerbread landmark overlooking a piped-icing Christmas tree.</div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-index="3" data-lb="7">
+          <div class="carousel-stage" onclick="openLightbox(7)" role="button" tabindex="0" aria-label="Zoom: Stave Church Under a Full Moon" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(7);}">
+            <img src="images/day-1/08-gingerbread-stave-church-moon.jpg" data-lb-id="7" alt="Stave Church Under a Full Moon" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Stave Church Under a Full Moon</div>
+            <div class="photo-caption">A dragon-gabled Norwegian stave church built from gingerbread and silhouetted against a glowing moon.</div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-index="4" data-lb="8">
+          <div class="carousel-stage" onclick="openLightbox(8)" role="button" tabindex="0" aria-label="Zoom: Twin-Tower Winter Cottage" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(8);}">
+            <img src="images/day-1/09-gingerbread-twin-tower-cottage.jpg" data-lb-id="8" alt="Twin-Tower Winter Cottage" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Twin-Tower Winter Cottage</div>
+            <div class="photo-caption">Peaked snowy roofs, tiny picket fencing, and miniature gingerbread pumpkins tucked in the blue mist.</div>
+          </div>
         </div>
       </div>
+      <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-pepperkake', -1)">&#10094;</button>
+      <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-pepperkake', 1)">&#10095;</button>
+    </div>
+    <div class="carousel-dots">
+      <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-pepperkake', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-pepperkake', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-pepperkake', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-pepperkake', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-pepperkake', 4)"></button>
+    </div>
+  </div>
         
   <div class="photo-grid grid-1">
     
@@ -1485,88 +1518,88 @@
       </figure>
   </div>
         
-      <div class="carousel-card" id="carousel-floyen" data-total="7" data-current="0">
-        <div class="carousel-header">
-          <div>
-            <div class="carousel-heading">Above the Clouds: Mount Fløyen &amp; the Enchanted Forest</div>
-            <div class="carousel-sub">Misty trails, woodland folklore, adult-friendly rope bridges, summit hot chocolate, and a feathered visitor</div>
+  <div class="carousel-card" id="carousel-floyen" data-total="7" data-current="0">
+    <div class="carousel-header">
+      <div>
+        <div class="carousel-heading">Above the Clouds: Mount Fløyen &amp; the Enchanted Forest</div>
+        <div class="carousel-sub">Misty trails, woodland folklore, adult-friendly rope bridges, summit hot chocolate, and a feathered visitor</div>
+      </div>
+      <span class="carousel-counter" id="carousel-floyen-counter">1 / 7</span>
+    </div>
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        
+        <div class="carousel-slide active" data-index="0" data-lb="12">
+          <div class="carousel-stage" onclick="openLightbox(12)" role="button" tabindex="0" aria-label="Zoom: 320 Meters Into the Mist" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(12);}">
+            <img src="images/day-1/13-floyen-320m-into-the-mist.jpg" data-lb-id="12" alt="320 Meters Into the Mist" loading="lazy" decoding="async">
           </div>
-          <span class="carousel-counter" id="carousel-floyen-counter">1 / 7</span>
+          <div class="carousel-caption">
+            <div class="photo-title">320 Meters Into the Mist</div>
+            <div class="photo-caption">The Fløyen summit signpost pointing toward Nordkapp and the North Pole—completely wrapped in ethereal fog.</div>
+          </div>
         </div>
-        <div class="carousel-viewport">
-          <div class="carousel-track">
-            
-          <div class="carousel-slide active" data-index="0" data-lb="12">
-            <div class="carousel-stage" onclick="openLightbox(12)" role="button" tabindex="0" aria-label="Zoom: 320 Meters Into the Mist" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(12);}">
-              <img src="images/day-1/13-floyen-320m-into-the-mist.jpg" data-lb-id="12" alt="320 Meters Into the Mist" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">320 Meters Into the Mist</div>
-              <div class="photo-caption">The Fløyen summit signpost pointing toward Nordkapp and the North Pole—completely wrapped in ethereal fog.</div>
-            </div>
+        <div class="carousel-slide" data-index="1" data-lb="13">
+          <div class="carousel-stage" onclick="openLightbox(13)" role="button" tabindex="0" aria-label="Zoom: Fløien Station in the Fog" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
+            <img src="images/day-1/14-floien-station-in-the-fog.jpg" data-lb-id="13" alt="Fløien Station in the Fog" loading="lazy" decoding="async">
           </div>
-          <div class="carousel-slide" data-index="1" data-lb="13">
-            <div class="carousel-stage" onclick="openLightbox(13)" role="button" tabindex="0" aria-label="Zoom: Fløien Station in the Fog" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
-              <img src="images/day-1/14-floien-station-in-the-fog.jpg" data-lb-id="13" alt="Fløien Station in the Fog" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Fløien Station in the Fog</div>
-              <div class="photo-caption">Warm fairy lights glowing across the upper funicular station as clouds drifted through the evergreens.</div>
-            </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Fløien Station in the Fog</div>
+            <div class="photo-caption">Warm fairy lights glowing across the upper funicular station as clouds drifted through the evergreens.</div>
           </div>
-          <div class="carousel-slide" data-index="2" data-lb="14">
-            <div class="carousel-stage" onclick="openLightbox(14)" role="button" tabindex="0" aria-label="Zoom: Guardian of Trollskogen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(14);}">
-              <img src="images/day-1/15-guardian-of-trollskogen.jpg" data-lb-id="14" alt="Guardian of Trollskogen" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Guardian of Trollskogen</div>
-              <div class="photo-caption">A carved wooden forest witch and tree-stump throne emerging from the moss and misty pines.</div>
-            </div>
-          </div>
-          <div class="carousel-slide" data-index="3" data-lb="15">
-            <div class="carousel-stage" onclick="openLightbox(15)" role="button" tabindex="0" aria-label="Zoom: Rope Bridge in the Trees" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(15);}">
-              <img src="images/day-1/16-rope-bridge-in-the-trees.jpg" data-lb-id="15" alt="Rope Bridge in the Trees" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Rope Bridge in the Trees</div>
-              <div class="photo-caption">Kyle climbing across the suspended forest rope bridge—adults happily invited to join the fun.</div>
-            </div>
-          </div>
-          <div class="carousel-slide" data-index="4" data-lb="16">
-            <div class="carousel-stage" onclick="openLightbox(16)" role="button" tabindex="0" aria-label="Zoom: Stepping Through a Fairytale" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(16);}">
-              <img src="images/day-1/17-stepping-through-a-fairytale.jpg" data-lb-id="16" alt="Stepping Through a Fairytale" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Stepping Through a Fairytale</div>
-              <div class="photo-caption">Leana balancing along the wooden stepping posts in the quiet, fog-draped woods.</div>
-            </div>
-          </div>
-          <div class="carousel-slide" data-index="5" data-lb="17">
-            <div class="carousel-stage" onclick="openLightbox(17)" role="button" tabindex="0" aria-label="Zoom: Summit Café Warm-Up" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(17);}">
-              <img src="images/day-1/18-floyen-summit-cafe-warm-up.jpg" data-lb-id="17" alt="Summit Café Warm-Up" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Summit Café Warm-Up</div>
-              <div class="photo-caption">Gary and Pauline clinking mugs of sorely needed hot chocolate beside a twinkling Christmas tree.</div>
-            </div>
-          </div>
-          <div class="carousel-slide" data-index="6" data-lb="18">
-            <div class="carousel-stage" onclick="openLightbox(18)" role="button" tabindex="0" aria-label="Zoom: Our Visiting Bird Friend" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(18);}">
-              <img src="images/day-1/19-floyen-visiting-bird-friend.jpg" data-lb-id="18" alt="Our Visiting Bird Friend" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Our Visiting Bird Friend</div>
-              <div class="photo-caption">A bold Eurasian magpie hopping right onto the rain-slicked café table while Fløyen&#x27;s giant troll loomed in the mist behind.</div>
-            </div>
-          </div>
-          </div>
-          <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-floyen', -1)">&#10094;</button>
-          <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-floyen', 1)">&#10095;</button>
         </div>
-        <div class="carousel-dots">
-          <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-floyen', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-floyen', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-floyen', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-floyen', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-floyen', 4)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 6" onclick="carouselGo('carousel-floyen', 5)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 7" onclick="carouselGo('carousel-floyen', 6)"></button>
+        <div class="carousel-slide" data-index="2" data-lb="14">
+          <div class="carousel-stage" onclick="openLightbox(14)" role="button" tabindex="0" aria-label="Zoom: Guardian of Trollskogen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(14);}">
+            <img src="images/day-1/15-guardian-of-trollskogen.jpg" data-lb-id="14" alt="Guardian of Trollskogen" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Guardian of Trollskogen</div>
+            <div class="photo-caption">A carved wooden forest witch and tree-stump throne emerging from the moss and misty pines.</div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-index="3" data-lb="15">
+          <div class="carousel-stage" onclick="openLightbox(15)" role="button" tabindex="0" aria-label="Zoom: Rope Bridge in the Trees" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(15);}">
+            <img src="images/day-1/16-rope-bridge-in-the-trees.jpg" data-lb-id="15" alt="Rope Bridge in the Trees" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Rope Bridge in the Trees</div>
+            <div class="photo-caption">Kyle climbing across the suspended forest rope bridge—adults happily invited to join the fun.</div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-index="4" data-lb="16">
+          <div class="carousel-stage" onclick="openLightbox(16)" role="button" tabindex="0" aria-label="Zoom: Stepping Through a Fairytale" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(16);}">
+            <img src="images/day-1/17-stepping-through-a-fairytale.jpg" data-lb-id="16" alt="Stepping Through a Fairytale" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Stepping Through a Fairytale</div>
+            <div class="photo-caption">Leana balancing along the wooden stepping posts in the quiet, fog-draped woods.</div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-index="5" data-lb="17">
+          <div class="carousel-stage" onclick="openLightbox(17)" role="button" tabindex="0" aria-label="Zoom: Summit Café Warm-Up" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(17);}">
+            <img src="images/day-1/18-floyen-summit-cafe-warm-up.jpg" data-lb-id="17" alt="Summit Café Warm-Up" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Summit Café Warm-Up</div>
+            <div class="photo-caption">Gary and Pauline clinking mugs of sorely needed hot chocolate beside a twinkling Christmas tree.</div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-index="6" data-lb="18">
+          <div class="carousel-stage" onclick="openLightbox(18)" role="button" tabindex="0" aria-label="Zoom: Our Visiting Bird Friend" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(18);}">
+            <img src="images/day-1/19-floyen-visiting-bird-friend.jpg" data-lb-id="18" alt="Our Visiting Bird Friend" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Our Visiting Bird Friend</div>
+            <div class="photo-caption">A bold Eurasian magpie hopping right onto the rain-slicked café table while Fløyen&#x27;s giant troll loomed in the mist behind.</div>
+          </div>
         </div>
       </div>
+      <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-floyen', -1)">&#10094;</button>
+      <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-floyen', 1)">&#10095;</button>
+    </div>
+    <div class="carousel-dots">
+      <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-floyen', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-floyen', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-floyen', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-floyen', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-floyen', 4)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 6" onclick="carouselGo('carousel-floyen', 5)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 7" onclick="carouselGo('carousel-floyen', 6)"></button>
+    </div>
+  </div>
       </section>
 
       <!-- Chapter 4 -->
@@ -1582,70 +1615,70 @@
           Back down the mountain, we walked into town past an ornate historic building far too fancy to house a Starbucks on its ground floor, making our way to <strong>Bergen Julemarked</strong> along the shore of <strong>Lille Lungeg&aring;rdsvannet</strong>. Rain came pouring down in true west-coast style&mdash;home of the unofficial &ldquo;Bergen uniform&rdquo; of rain slicker, fisherman&rsquo;s rain hat, and rubber boots (wear that kit anywhere else in snowy Norway and locals will immediately ask if you just arrived from Bergen). Inside the jam-packed dining pavilion, Kyle and Gary grabbed enormous loaded sausages while Leana and Pauline enjoyed pasta from another stall. Across the lake, the town&rsquo;s glowing Christmas tree reflected over the water&mdash;and a gorgeous Norwegian wool sweater Gary bought ended up fitting just a bit off, meaning <strong>Leana</strong> suddenly walked away with a stunning new sweater!
         </p>
         
-      <div class="carousel-card" id="carousel-julemarked" data-total="5" data-current="0">
-        <div class="carousel-header">
-          <div>
-            <div class="carousel-heading">Bergen Julemarked &amp; Lakefront Twilight</div>
-            <div class="carousel-sub">Enormous market sausages, warm gløgg mugs, driving west-coast rain, and the floating Christmas tree</div>
+  <div class="carousel-card" id="carousel-julemarked" data-total="5" data-current="0">
+    <div class="carousel-header">
+      <div>
+        <div class="carousel-heading">Bergen Julemarked &amp; Lakefront Twilight</div>
+        <div class="carousel-sub">Enormous market sausages, warm gløgg mugs, driving west-coast rain, and the floating Christmas tree</div>
+      </div>
+      <span class="carousel-counter" id="carousel-julemarked-counter">1 / 5</span>
+    </div>
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        
+        <div class="carousel-slide active" data-index="0" data-lb="19">
+          <div class="carousel-stage" onclick="openLightbox(19)" role="button" tabindex="0" aria-label="Zoom: Welcome to Bergen Julemarked" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(19);}">
+            <img src="images/day-1/20-welcome-to-bergen-julemarked.jpg" data-lb-id="19" alt="Welcome to Bergen Julemarked" loading="lazy" decoding="async">
           </div>
-          <span class="carousel-counter" id="carousel-julemarked-counter">1 / 5</span>
+          <div class="carousel-caption">
+            <div class="photo-title">Welcome to Bergen Julemarked</div>
+            <div class="photo-caption">Leana, Pauline, and Gary beneath the glowing holiday arch as Bergen rain turned the pavement into a mirror.</div>
+          </div>
         </div>
-        <div class="carousel-viewport">
-          <div class="carousel-track">
-            
-          <div class="carousel-slide active" data-index="0" data-lb="19">
-            <div class="carousel-stage" onclick="openLightbox(19)" role="button" tabindex="0" aria-label="Zoom: Welcome to Bergen Julemarked" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(19);}">
-              <img src="images/day-1/20-welcome-to-bergen-julemarked.jpg" data-lb-id="19" alt="Welcome to Bergen Julemarked" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Welcome to Bergen Julemarked</div>
-              <div class="photo-caption">Leana, Pauline, and Gary beneath the glowing holiday arch as Bergen rain turned the pavement into a mirror.</div>
-            </div>
+        <div class="carousel-slide" data-index="1" data-lb="20">
+          <div class="carousel-stage" onclick="openLightbox(20)" role="button" tabindex="0" aria-label="Zoom: Warming Up With a Market Mug" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(20);}">
+            <img src="images/day-1/21-warming-up-market-mug.jpg" data-lb-id="20" alt="Warming Up With a Market Mug" loading="lazy" decoding="async">
           </div>
-          <div class="carousel-slide" data-index="1" data-lb="20">
-            <div class="carousel-stage" onclick="openLightbox(20)" role="button" tabindex="0" aria-label="Zoom: Warming Up With a Market Mug" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(20);}">
-              <img src="images/day-1/21-warming-up-market-mug.jpg" data-lb-id="20" alt="Warming Up With a Market Mug" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Warming Up With a Market Mug</div>
-              <div class="photo-caption">Leana smiling inside the shelter with a festive red Bergen Julemarked mug.</div>
-            </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Warming Up With a Market Mug</div>
+            <div class="photo-caption">Leana smiling inside the shelter with a festive red Bergen Julemarked mug.</div>
           </div>
-          <div class="carousel-slide" data-index="2" data-lb="21">
-            <div class="carousel-stage" onclick="openLightbox(21)" role="button" tabindex="0" aria-label="Zoom: Bratwurst og Raclette" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(21);}">
-              <img src="images/day-1/22-bratwurst-og-raclette.jpg" data-lb-id="21" alt="Bratwurst og Raclette" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Bratwurst og Raclette</div>
-              <div class="photo-caption">The cozy timber market chalet crowned with an unmistakable giant sausage sculpture on the roof.</div>
-            </div>
-          </div>
-          <div class="carousel-slide" data-index="3" data-lb="22">
-            <div class="carousel-stage" onclick="openLightbox(22)" role="button" tabindex="0" aria-label="Zoom: Enormous Sausages Out of the Rain" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(22);}">
-              <img src="images/day-1/23-enormous-sausages-out-of-rain.jpg" data-lb-id="22" alt="Enormous Sausages Out of the Rain" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Enormous Sausages Out of the Rain</div>
-              <div class="photo-caption">Gary and Kyle digging into loaded bratwursts inside the jam-packed dining hall while rain streaked the windows.</div>
-            </div>
-          </div>
-          <div class="carousel-slide" data-index="4" data-lb="23">
-            <div class="carousel-stage" onclick="openLightbox(23)" role="button" tabindex="0" aria-label="Zoom: Twilight Over Lille Lungegårdsvannet" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(23);}">
-              <img src="images/day-1/24-twilight-lille-lungegardsvannet.jpg" data-lb-id="23" alt="Twilight Over Lille Lungegårdsvannet" loading="lazy" decoding="async">
-            </div>
-            <div class="carousel-caption">
-              <div class="photo-title">Twilight Over Lille Lungegårdsvannet</div>
-              <div class="photo-caption">Leana by the water&#x27;s edge with the glowing floating Christmas tree and twinkling hillside lights across the lake.</div>
-            </div>
-          </div>
-          </div>
-          <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-julemarked', -1)">&#10094;</button>
-          <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-julemarked', 1)">&#10095;</button>
         </div>
-        <div class="carousel-dots">
-          <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-julemarked', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-julemarked', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-julemarked', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-julemarked', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-julemarked', 4)"></button>
+        <div class="carousel-slide" data-index="2" data-lb="21">
+          <div class="carousel-stage" onclick="openLightbox(21)" role="button" tabindex="0" aria-label="Zoom: Bratwurst og Raclette" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(21);}">
+            <img src="images/day-1/22-bratwurst-og-raclette.jpg" data-lb-id="21" alt="Bratwurst og Raclette" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Bratwurst og Raclette</div>
+            <div class="photo-caption">The cozy timber market chalet crowned with an unmistakable giant sausage sculpture on the roof.</div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-index="3" data-lb="22">
+          <div class="carousel-stage" onclick="openLightbox(22)" role="button" tabindex="0" aria-label="Zoom: Enormous Sausages Out of the Rain" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(22);}">
+            <img src="images/day-1/23-enormous-sausages-out-of-rain.jpg" data-lb-id="22" alt="Enormous Sausages Out of the Rain" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Enormous Sausages Out of the Rain</div>
+            <div class="photo-caption">Gary and Kyle digging into loaded bratwursts inside the jam-packed dining hall while rain streaked the windows.</div>
+          </div>
+        </div>
+        <div class="carousel-slide" data-index="4" data-lb="23">
+          <div class="carousel-stage" onclick="openLightbox(23)" role="button" tabindex="0" aria-label="Zoom: Twilight Over Lille Lungegårdsvannet" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(23);}">
+            <img src="images/day-1/24-twilight-lille-lungegardsvannet.jpg" data-lb-id="23" alt="Twilight Over Lille Lungegårdsvannet" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <div class="photo-title">Twilight Over Lille Lungegårdsvannet</div>
+            <div class="photo-caption">Leana by the water&#x27;s edge with the glowing floating Christmas tree and twinkling hillside lights across the lake.</div>
+          </div>
         </div>
       </div>
+      <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-julemarked', -1)">&#10094;</button>
+      <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-julemarked', 1)">&#10095;</button>
+    </div>
+    <div class="carousel-dots">
+      <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-julemarked', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-julemarked', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-julemarked', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-julemarked', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-julemarked', 4)"></button>
+    </div>
+  </div>
         
   <div class="photo-grid grid-2">
     
@@ -1730,7 +1763,7 @@
   </div>
 
   <script>
-    const LIGHTBOX_META = [{"title": "Bags Packed for Norway", "caption": "Kyle and Leana before the long overnight flight out of Los Angeles\u2014ready to trade California sunshine for Arctic winter."}, {"title": "Holiday Cheer at Copenhagen Airport", "caption": "A towering Christmas tree and golden throne in the CPH terminal during our lounge-less layover behind customs checkpoints."}, {"title": "Misty Morning in Bergen", "caption": "Wet cobblestones, historic brick gables of Kj\u00f8ttbasaren, and low clouds rolling down the slopes of Fl\u00f8yen."}, {"title": "Hot Chocolate Toast at Fj\u00e5k", "caption": "Kyle and Leana clinking ceramic mugs at Norway's first bean-to-bar craft chocolate caf\u00e9 to kick off December 13."}, {"title": "Snow-Dusted Hillside Village", "caption": "Multi-level frosted cottages glowing warmly beneath twilight-blue exhibit lighting."}, {"title": "The Town Square Pavilion", "caption": "A candy-trimmed gazebo and illuminated courtyard sparkling at the heart of the gingerbread city."}, {"title": "Grand Hall & Frosted Spruce", "caption": "An intricate multi-story gingerbread landmark overlooking a piped-icing Christmas tree."}, {"title": "Stave Church Under a Full Moon", "caption": "A dragon-gabled Norwegian stave church built from gingerbread and silhouetted against a glowing moon."}, {"title": "Twin-Tower Winter Cottage", "caption": "Peaked snowy roofs, tiny picket fencing, and miniature gingerbread pumpkins tucked in the blue mist."}, {"title": "Inside Pepperkakebyen", "caption": "Kyle and Leana posing in front of the starry Gingerbread Town backdrop after exploring hundreds of sweet creations."}, {"title": "Godt Br\u00f8d Organic Bakery", "caption": "Leana and Pauline bundled up outside the cozy Vetrlidsallmenningen corner bakehouse just steps from the funicular."}, {"title": "Fueling Up for the Mountain", "caption": "A hearty seeded organic sourdough sandwich layered with crisp veggies and Norwegian cheese."}, {"title": "320 Meters Into the Mist", "caption": "The Fl\u00f8yen summit signpost pointing toward Nordkapp and the North Pole\u2014completely wrapped in ethereal fog."}, {"title": "Fl\u00f8ien Station in the Fog", "caption": "Warm fairy lights glowing across the upper funicular station as clouds drifted through the evergreens."}, {"title": "Guardian of Trollskogen", "caption": "A carved wooden forest witch and tree-stump throne emerging from the moss and misty pines."}, {"title": "Rope Bridge in the Trees", "caption": "Kyle climbing across the suspended forest rope bridge\u2014adults happily invited to join the fun."}, {"title": "Stepping Through a Fairytale", "caption": "Leana balancing along the wooden stepping posts in the quiet, fog-draped woods."}, {"title": "Summit Caf\u00e9 Warm-Up", "caption": "Gary and Pauline clinking mugs of sorely needed hot chocolate beside a twinkling Christmas tree."}, {"title": "Our Visiting Bird Friend", "caption": "A bold Eurasian magpie hopping right onto the rain-slicked caf\u00e9 table while Fl\u00f8yen's giant troll loomed in the mist behind."}, {"title": "Welcome to Bergen Julemarked", "caption": "Leana, Pauline, and Gary beneath the glowing holiday arch as Bergen rain turned the pavement into a mirror."}, {"title": "Warming Up With a Market Mug", "caption": "Leana smiling inside the shelter with a festive red Bergen Julemarked mug."}, {"title": "Bratwurst og Raclette", "caption": "The cozy timber market chalet crowned with an unmistakable giant sausage sculpture on the roof."}, {"title": "Enormous Sausages Out of the Rain", "caption": "Gary and Kyle digging into loaded bratwursts inside the jam-packed dining hall while rain streaked the windows."}, {"title": "Twilight Over Lille Lungeg\u00e5rdsvannet", "caption": "Leana by the water's edge with the glowing floating Christmas tree and twinkling hillside lights across the lake."}, {"title": "Rain-Slicked Holiday Lights", "caption": "Leana striking a playful pose along the glistening evening streets of downtown Bergen."}, {"title": "\u201cGary\u2019s\u201d Gorgeous Norwegian Sweater", "caption": "Bought by Gary at the Christmas market\u2014until the fit decided that Leana actually walked away with the sweater of the trip."}, {"title": "Birthday Feast at Fjellsk\u00e5l", "caption": "Fresh shellfish straight from the Norwegian fjords served with lemon and greens in classic blue-and-white maritime porcelain."}];
+    const LIGHTBOX_META = [{"title": "Bags Packed for Norway", "caption": "Kyle and Leana before the long overnight flight out of Los Angeles—ready to trade California sunshine for Arctic winter."}, {"title": "Holiday Cheer at Copenhagen Airport", "caption": "A towering Christmas tree and golden throne in the CPH terminal during our lounge-less layover behind customs checkpoints."}, {"title": "Misty Morning in Bergen", "caption": "Wet cobblestones, historic brick gables of Kjøttbasaren, and low clouds rolling down the slopes of Fløyen."}, {"title": "Hot Chocolate Toast at Fjåk", "caption": "Kyle and Leana clinking ceramic mugs at Norway's first bean-to-bar craft chocolate café to kick off December 13."}, {"title": "Snow-Dusted Hillside Village", "caption": "Multi-level frosted cottages glowing warmly beneath twilight-blue exhibit lighting."}, {"title": "The Town Square Pavilion", "caption": "A candy-trimmed gazebo and illuminated courtyard sparkling at the heart of the gingerbread city."}, {"title": "Grand Hall & Frosted Spruce", "caption": "An intricate multi-story gingerbread landmark overlooking a piped-icing Christmas tree."}, {"title": "Stave Church Under a Full Moon", "caption": "A dragon-gabled Norwegian stave church built from gingerbread and silhouetted against a glowing moon."}, {"title": "Twin-Tower Winter Cottage", "caption": "Peaked snowy roofs, tiny picket fencing, and miniature gingerbread pumpkins tucked in the blue mist."}, {"title": "Inside Pepperkakebyen", "caption": "Kyle and Leana posing in front of the starry Gingerbread Town backdrop after exploring hundreds of sweet creations."}, {"title": "Godt Brød Organic Bakery", "caption": "Leana and Pauline bundled up outside the cozy Vetrlidsallmenningen corner bakehouse just steps from the funicular."}, {"title": "Fueling Up for the Mountain", "caption": "A hearty seeded organic sourdough sandwich layered with crisp veggies and Norwegian cheese."}, {"title": "320 Meters Into the Mist", "caption": "The Fløyen summit signpost pointing toward Nordkapp and the North Pole—completely wrapped in ethereal fog."}, {"title": "Fløien Station in the Fog", "caption": "Warm fairy lights glowing across the upper funicular station as clouds drifted through the evergreens."}, {"title": "Guardian of Trollskogen", "caption": "A carved wooden forest witch and tree-stump throne emerging from the moss and misty pines."}, {"title": "Rope Bridge in the Trees", "caption": "Kyle climbing across the suspended forest rope bridge—adults happily invited to join the fun."}, {"title": "Stepping Through a Fairytale", "caption": "Leana balancing along the wooden stepping posts in the quiet, fog-draped woods."}, {"title": "Summit Café Warm-Up", "caption": "Gary and Pauline clinking mugs of sorely needed hot chocolate beside a twinkling Christmas tree."}, {"title": "Our Visiting Bird Friend", "caption": "A bold Eurasian magpie hopping right onto the rain-slicked café table while Fløyen's giant troll loomed in the mist behind."}, {"title": "Welcome to Bergen Julemarked", "caption": "Leana, Pauline, and Gary beneath the glowing holiday arch as Bergen rain turned the pavement into a mirror."}, {"title": "Warming Up With a Market Mug", "caption": "Leana smiling inside the shelter with a festive red Bergen Julemarked mug."}, {"title": "Bratwurst og Raclette", "caption": "The cozy timber market chalet crowned with an unmistakable giant sausage sculpture on the roof."}, {"title": "Enormous Sausages Out of the Rain", "caption": "Gary and Kyle digging into loaded bratwursts inside the jam-packed dining hall while rain streaked the windows."}, {"title": "Twilight Over Lille Lungegårdsvannet", "caption": "Leana by the water's edge with the glowing floating Christmas tree and twinkling hillside lights across the lake."}, {"title": "Rain-Slicked Holiday Lights", "caption": "Leana striking a playful pose along the glistening evening streets of downtown Bergen."}, {"title": "“Gary’s” Gorgeous Norwegian Sweater", "caption": "Bought by Gary at the Christmas market—until the fit decided that Leana actually walked away with the sweater of the trip."}, {"title": "Birthday Feast at Fjellskål", "caption": "Fresh shellfish straight from the Norwegian fjords served with lemon and greens in classic blue-and-white maritime porcelain."}];
     let lbIndex = 0;
 
     function carouselGo(id, index) {
