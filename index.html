@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Norway Winter Adventure (2024–2025) — Digital Travel Photobook</title>
+  <link rel="preload" as="image" href="images/day-1/03-misty-morning-in-bergen.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #F4F8FA;
+      --surface: #FFFFFF;
+      --primary: #1A3B4C;
+      --accent: #2E7D7B;
+      --accent-soft: #E7F4F3;
+      --badge-bg: #E6F0F5;
+      --border: #DCE6EC;
+      --hero-fallback: #0F232E;
+      --eyebrow: #C8EAE8;
+      --text: #1E2D36;
+      --muted: #5A6E7A;
+      --shadow: 0 6px 22px rgba(26, 59, 76, 0.07);
+      --shadow-hover: 0 12px 30px rgba(26, 59, 76, 0.13);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip (Clickable Stages + Home Link) */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: #C8EAE8;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .arc-stop:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image:
+        linear-gradient(180deg, rgba(15, 35, 46, 0.54) 0%, rgba(15, 35, 46, 0.78) 65%, rgba(15, 35, 46, 0.93) 100%),
+        url('images/day-1/03-misty-morning-in-bergen.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      color: #FFFFFF;
+      padding: 64px 20px 46px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 820px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .hero-btn-primary:hover {
+      background: #36918E;
+      transform: translateY(-2px);
+    }
+    .hero-btn-recreate {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .hero-btn-recreate:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: #FFFFFF;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.9;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Section Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(244, 248, 250, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .nav-recreate-pill {
+      white-space: nowrap;
+      text-decoration: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .nav-recreate-pill:hover {
+      background: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+    .section-block {
+      margin-bottom: 44px;
+      scroll-margin-top: 68px;
+    }
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      color: var(--primary);
+      line-height: 1.24;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 780px;
+    }
+
+    /* 4. Stage Quick-Jump Button Row */
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stage-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .stage-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+    .stage-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .stage-btn-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .stage-btn-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .stage-btn-badge.live {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .stage-btn-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.22;
+    }
+    .stage-btn-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .stage-btn-cta {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 5. Trip Summary & Two-Part Arc */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+    .summary-lead {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .acts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .act-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .act-box.part-two {
+      border-left-color: var(--accent);
+    }
+    .act-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .act-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .act-desc {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Northern Lights Tracker Banner */
+    .aurora-banner {
+      background: linear-gradient(135deg, #0F232E 0%, #1A3B4C 58%, #21575B 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+    }
+    .aurora-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .aurora-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #9EE6DF;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px 15px;
+      border-radius: 10px;
+    }
+    .aurora-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .aurora-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C8EAE8;
+    }
+    .aurora-unit {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .aurora-right {
+      max-width: 470px;
+    }
+    .aurora-sub {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* 6. Recreate the Trip Callout Card */
+    .recreate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .recreate-copy {
+      max-width: 680px;
+    }
+    .recreate-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .recreate-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .recreate-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .recreate-tag {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .recreate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .recreate-btn:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* 7. Interactive Route Map Card */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-reset-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .map-reset-btn:hover,
+    .map-reset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #trip-route-map {
+      width: 100%;
+      height: 390px;
+      background: #E6F0F5;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2.5px solid #FFFFFF;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(15, 35, 46, 0.35);
+    }
+    .popup-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #2E7D7B;
+      margin-bottom: 2px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #1A3B4C;
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: #1E2D36;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #2E7D7B;
+      text-decoration: none;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .pill-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 8. Chapter Directory by Stage */
+    .stage-chapter-group {
+      margin-bottom: 30px;
+    }
+    .stage-group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .stage-group-header h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      color: var(--primary);
+    }
+    .stage-jump-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .stage-jump-link:hover {
+      text-decoration: underline;
+    }
+    .chapter-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .chapter-row-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .chapter-row-card.live {
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .chapter-row-card.live:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+    .chapter-row-card.upcoming {
+      opacity: 0.84;
+    }
+    .chapter-row-card.upcoming:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+    .chapter-row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .chapter-day-badge {
+      flex-shrink: 0;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      min-width: 64px;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .chapter-row-card.live .chapter-day-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .chapter-row-date {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .chapter-row-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .chapter-row-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .chapter-row-right {
+      flex-shrink: 0;
+    }
+    .chapter-status {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .chapter-status.live {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .chapter-status.upcoming {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* 9. Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 960px) {
+      .stages-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .stages-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-strip, .acts-grid { grid-template-columns: 1fr; }
+      .chapter-row-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="../index.html">&larr; All Photobooks</a>
+        <div class="trip-brand">Norway Winter Adventure &middot; 2024&ndash;2025</div>
+      </div>
+      <div class="arc-stops" aria-label="Jump to trip stage">
+        <a class="arc-stop" href="day-1.html">Bergen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-4.html">Fl&aring;m</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-6.html">Oslo</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-10.html">R&oslash;ros &amp; Savalen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-14.html">Troms&oslash;</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-16.html">Alta</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Norway Winter Adventure &middot; Dec 11, 2024 &ndash; Jan 7, 2025</span>
+      <h1>Christmas Wonderland to the Polar Night</h1>
+      <p class="hero-subtitle">Twenty-five chapters across winter Norway&mdash;from west-coast rain, gingerbread villages, and snow-dusted fjords to a mountain Christmas in Savalen and chasing the northern lights north of the Arctic Circle.</p>
+      <div class="hero-actions">
+        <a class="hero-btn-primary" href="day-1.html">Start Reading: Day 1 &rarr;</a>
+        <a class="hero-btn-recreate" href="recreate.html">&#10024; Recreate the Trip</a>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Trip Window</span>
+          <span class="stat-value">Dec 11, 2024 &ndash; Jan 7, 2025</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Journey Scope</span>
+          <span class="stat-value">6 Stages &middot; 25 Planned Chapters</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Section Nav -->
+  <nav class="sticky-nav" aria-label="Norway trip sections">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#stages">Trip Stages</a>
+        <a class="chapter-link" href="#overview">Trip Summary</a>
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#chapters">All Chapters</a>
+      </div>
+      <a class="nav-recreate-pill" href="recreate.html">Recreate the Trip &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- 4. Clickable Stage Quick-Jump Row -->
+    <section class="section-block" id="stages">
+      <span class="section-eyebrow">Jump by Destination</span>
+      <h2 class="section-heading">Six Stages Across Winter Norway</h2>
+      <p class="section-sub">Select any stage below to jump straight to the first day of that segment.</p>
+      <div class="stages-row">
+        
+      <a class="stage-btn" href="day-1.html">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">01</span>
+          <span class="stage-btn-badge live">Days 1–2 Live</span>
+        </div>
+        <div class="stage-btn-name">Bergen</div>
+        <div class="stage-btn-meta">Days 1–3 &middot; Dec 11–15, 2024</div>
+        <div class="stage-btn-cta">Jump to Day 1 &rarr;</div>
+      </a>
+    
+      <a class="stage-btn" href="day-4.html">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">02</span>
+          <span class="stage-btn-badge">Starts Day 4</span>
+        </div>
+        <div class="stage-btn-name">Flåm</div>
+        <div class="stage-btn-meta">Days 4–5 &middot; Dec 16–17, 2024</div>
+        <div class="stage-btn-cta">Jump to Day 4 &rarr;</div>
+      </a>
+    
+      <a class="stage-btn" href="day-6.html">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">03</span>
+          <span class="stage-btn-badge">Starts Day 6</span>
+        </div>
+        <div class="stage-btn-name">Oslo</div>
+        <div class="stage-btn-meta">Days 6–9 &middot; Dec 18–21, 2024</div>
+        <div class="stage-btn-cta">Jump to Day 6 &rarr;</div>
+      </a>
+    
+      <a class="stage-btn" href="day-10.html">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">04</span>
+          <span class="stage-btn-badge">Starts Day 10</span>
+        </div>
+        <div class="stage-btn-name">Røros &amp; Savalen</div>
+        <div class="stage-btn-meta">Days 10–13 &middot; Dec 22–25, 2024</div>
+        <div class="stage-btn-cta">Jump to Day 10 &rarr;</div>
+      </a>
+    
+      <a class="stage-btn" href="day-14.html">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">05</span>
+          <span class="stage-btn-badge">Starts Day 14</span>
+        </div>
+        <div class="stage-btn-name">Tromsø</div>
+        <div class="stage-btn-meta">Days 14–15, 22–24 &middot; Dec 26–27 &amp; Jan 3–5</div>
+        <div class="stage-btn-cta">Jump to Day 14 &rarr;</div>
+      </a>
+    
+      <a class="stage-btn" href="day-16.html">
+        <div class="stage-btn-top">
+          <span class="stage-btn-num">06</span>
+          <span class="stage-btn-badge">Starts Day 16</span>
+        </div>
+        <div class="stage-btn-name">Alta</div>
+        <div class="stage-btn-meta">Days 16–21 &middot; Dec 28, 2024 – Jan 2, 2025</div>
+        <div class="stage-btn-cta">Jump to Day 16 &rarr;</div>
+      </a>
+    
+      </div>
+    </section>
+
+    <!-- 5. Quick Trip Summary + Two-Part Arc -->
+    <section class="section-block" id="overview">
+      <span class="section-eyebrow">The Big Picture</span>
+      <h2 class="section-heading">Two Distinct Acts, One Winter Expedition</h2>
+      <div class="summary-card">
+        <p class="summary-lead">
+          Flying out of California in mid-December, our month-long winter route was intentionally designed in <strong>two distinct chapters</strong>&mdash;starting with Norway&rsquo;s brightest holiday traditions in the south before heading deep into the Arctic polar night in search of the aurora borealis.
+        </p>
+        <div class="acts-grid">
+          <div class="act-box">
+            <div class="act-eyebrow">Part 1 &middot; Days 1&ndash;13</div>
+            <div class="act-title">Christmas Wonderland</div>
+            <p class="act-desc">Beginning in rainy Bergen with Pepperkakebyen and Mount Fl&oslash;yen, cruising the N&aelig;r&oslash;yfjord to Fl&aring;m, riding the Bergen Line to Oslo&rsquo;s Christmas markets and Dr&oslash;bak, and spending Christmas Eve &amp; Christmas Day in the snow at Savalen Fjellhotell near R&oslash;ros.</p>
+          </div>
+          <div class="act-box part-two">
+            <div class="act-eyebrow">Part 2 &middot; Days 14&ndash;25</div>
+            <div class="act-title">Northern Lights Hunt</div>
+            <p class="act-desc">Flying north of the Arctic Circle into Troms&oslash; and sailing up to Alta at 70&deg; North&mdash;where the sun never rises above the horizon, reindeer sleds glide under candlelit skies, and every clear night is dedicated to spotting the northern lights.</p>
+          </div>
+        </div>
+
+        <aside class="aurora-banner" aria-label="Northern Lights sighting status">
+          <div class="aurora-left">
+            <span class="aurora-number">2</span>
+            <div class="aurora-text-group">
+              <span class="aurora-label">&#10024; Northern Lights Tracker</span>
+              <span class="aurora-unit">Chapters Published So Far</span>
+            </div>
+          </div>
+          <div class="aurora-right">
+            <p class="aurora-sub">Counting up each day from our landing in Bergen&hellip; Will we ever catch the northern lights dancing across the Arctic sky?</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. Recreate the Trip Callout -->
+    <section class="section-block" id="recreate">
+      <div class="recreate-card">
+        <div class="recreate-copy">
+          <span class="section-eyebrow">Trip Blueprint &amp; Booking Guide</span>
+          <div class="recreate-title">Recreate the Trip</div>
+          <p class="recreate-desc">A curated directory of every hotel &amp; Airbnb we stayed in, the scenic trains, ferries, and flights that connected them, and the bookable winter experiences we loved most&mdash;compiled once the daily chapters are complete.</p>
+          <div class="recreate-tags">
+            <span class="recreate-tag">Places We Stayed</span>
+            <span class="recreate-tag">How We Travelled</span>
+            <span class="recreate-tag">Bookable Experiences</span>
+          </div>
+        </div>
+        <a class="recreate-btn" href="recreate.html">Recreate the Trip &rarr;</a>
+      </div>
+    </section>
+
+    <!-- 7. Interactive Whole-Trip Route Map -->
+    <section class="section-block" id="route-map">
+      <div class="map-card">
+        <div class="map-header">
+          <div>
+            <div class="map-title">Whole-Trip Route Map &middot; Bergen to Alta</div>
+            <div class="map-sub">Click any numbered pin or stage pill below to preview the segment and jump to its first day</div>
+          </div>
+          <div class="map-controls">
+            <button type="button" id="map-btn-street" class="map-reset-btn active" onclick="setMapBasemap('street')">Street</button>
+            <button type="button" id="map-btn-topo" class="map-reset-btn" onclick="setMapBasemap('topo')">Topo</button>
+            <button type="button" class="map-reset-btn" onclick="resetMapView()">Reset View</button>
+          </div>
+        </div>
+        <div id="trip-route-map"></div>
+        <div class="map-stops-bar">
+          <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num">1</span>Bergen</button><button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num">2</span>Flåm</button><button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num">3</span>Oslo</button><button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num">4</span>Røros &amp; Savalen</button><button type="button" class="map-stop-pill" onclick="focusMapStop(4)"><span class="pill-num">5</span>Tromsø</button><button type="button" class="map-stop-pill" onclick="focusMapStop(5)"><span class="pill-num">6</span>Alta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Complete Chapter Directory -->
+    <section class="section-block" id="chapters">
+      <span class="section-eyebrow">Day-by-Day Index</span>
+      <h2 class="section-heading">All 25 Chapters by Stage</h2>
+      <p class="section-sub">Days 1 and 2 are live now; upcoming chapters are outlined below and will unlock as each day is built.</p>
+      
+      <div class="stage-chapter-group">
+        <div class="stage-group-header">
+          <h3>Bergen · Part 1: Christmas Wonderland</h3>
+          <a class="stage-jump-link" href="day-1.html">Start of Stage &rarr;</a>
+        </div>
+        <div class="chapter-list">
+          
+          <a class="chapter-row-card live" href="day-1.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 1</div>
+              <div>
+                <div class="chapter-row-date">Dec 11–13, 2024</div>
+                <div class="chapter-row-title">Bergen Arrival &amp; Kyle&#x27;s Birthday</div>
+                <p class="chapter-row-desc">Transatlantic flights via Copenhagen, the Torget 1B spiral-staircase ordeal, Fjåk hot chocolate, Pepperkakebyen, Mount Fløyen&#x27;s foggy forest, Bergen Julemarked, and Fjellskål seafood.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status live">Read Chapter &rarr;</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card live" href="day-2.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 2</div>
+              <div>
+                <div class="chapter-row-date">Dec 14, 2024</div>
+                <div class="chapter-row-title">Bryggen Alleys &amp; Snow on Mount Ulriken</div>
+                <p class="chapter-row-desc">Almond pastries at Baker Brun, Bryggen&#x27;s wooden alleyways, unlocking official Bergen rain uniforms, harbor Viking burgers, and riding the Ulriken643 cable car into summit flurries.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status live">Read Chapter &rarr;</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-3.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 3</div>
+              <div>
+                <div class="chapter-row-date">Dec 15, 2024</div>
+                <div class="chapter-row-title">Bergen Harbor &amp; Waterfront Farewell</div>
+                <p class="chapter-row-desc">Final morning along Bergen&#x27;s historic harbor and fish market pier before packing up for the fjord railway east.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    
+      <div class="stage-chapter-group">
+        <div class="stage-group-header">
+          <h3>Flåm &amp; Aurland · Part 1: Christmas Wonderland</h3>
+          <a class="stage-jump-link" href="day-4.html">Start of Stage &rarr;</a>
+        </div>
+        <div class="chapter-list">
+          
+          <a class="chapter-row-card upcoming" href="day-4.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 4</div>
+              <div>
+                <div class="chapter-row-date">Dec 16, 2024</div>
+                <div class="chapter-row-title">Bergen → Voss → Nærøyfjord Cruise → Flåm</div>
+                <p class="chapter-row-desc">Scenic train to Voss, mountain bus to Gudvangen, and a winter fjord cruise into Flåm.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-5.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 5</div>
+              <div>
+                <div class="chapter-row-date">Dec 17, 2024</div>
+                <div class="chapter-row-title">Stegastein Viewpoint &amp; Aurlandsfjord</div>
+                <p class="chapter-row-desc">Soaring panoramic views high above the winter fjord at Stegastein and relaxing along the waterfront in Flåm.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    
+      <div class="stage-chapter-group">
+        <div class="stage-group-header">
+          <h3>Oslo · Part 1: Christmas Wonderland</h3>
+          <a class="stage-jump-link" href="day-6.html">Start of Stage &rarr;</a>
+        </div>
+        <div class="chapter-list">
+          
+          <a class="chapter-row-card upcoming" href="day-6.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 6</div>
+              <div>
+                <div class="chapter-row-date">Dec 18, 2024</div>
+                <div class="chapter-row-title">Flåmsbana &amp; Bergen Railway to Oslo</div>
+                <p class="chapter-row-desc">Climbing the dramatic Flåm Railway to Myrdal and crossing the snowy Hardangervidda plateau into Oslo.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-7.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 7</div>
+              <div>
+                <div class="chapter-row-date">Dec 19, 2024</div>
+                <div class="chapter-row-title">Bygdøy Cultural History &amp; Oslo Winter Markets</div>
+                <p class="chapter-row-desc">Exploring Bygdøy&#x27;s heritage museums and evening lights at Jul i Vinterland.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-8.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 8</div>
+              <div>
+                <div class="chapter-row-date">Dec 20, 2024</div>
+                <div class="chapter-row-title">Day Trip to Drøbak &amp; Oscarsborg</div>
+                <p class="chapter-row-desc">A coastal winter excursion south along the Oslofjord to Drøbak, Norway&#x27;s Christmas town.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-9.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 9</div>
+              <div>
+                <div class="chapter-row-date">Dec 21, 2024</div>
+                <div class="chapter-row-title">Downtown Oslo &amp; Harbor Strolls</div>
+                <p class="chapter-row-desc">Final full day soaking in Oslo&#x27;s holiday markets, architecture, and winter atmosphere.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    
+      <div class="stage-chapter-group">
+        <div class="stage-group-header">
+          <h3>Røros &amp; Savalen · Part 1: Christmas Wonderland</h3>
+          <a class="stage-jump-link" href="day-10.html">Start of Stage &rarr;</a>
+        </div>
+        <div class="chapter-list">
+          
+          <a class="chapter-row-card upcoming" href="day-10.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 10</div>
+              <div>
+                <div class="chapter-row-date">Dec 22, 2024</div>
+                <div class="chapter-row-title">Scenic Train North to Historic Røros</div>
+                <p class="chapter-row-desc">Rail journey north into the snowy highlands of Trøndelag and evening arrival in UNESCO-listed Røros.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-11.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 11</div>
+              <div>
+                <div class="chapter-row-date">Dec 23, 2024</div>
+                <div class="chapter-row-title">Røros Timber Streets → Savalen Fjellhotell</div>
+                <p class="chapter-row-desc">Morning exploration of Røros&#x27;s historic wooden mining town before heading to our lakeside mountain hotel in Savalen.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-12.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 12</div>
+              <div>
+                <div class="chapter-row-date">Dec 24, 2024</div>
+                <div class="chapter-row-title">Christmas Eve at Savalen Fjellhotell</div>
+                <p class="chapter-row-desc">Celebrating a traditional white Norwegian Christmas Eve in the snow-covered mountains.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-13.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 13</div>
+              <div>
+                <div class="chapter-row-date">Dec 25, 2024</div>
+                <div class="chapter-row-title">Christmas Day in the Winter Highlands</div>
+                <p class="chapter-row-desc">A peaceful Christmas Day walk through Savalen&#x27;s snowy trails—capping Part 1 of our journey.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    
+      <div class="stage-chapter-group">
+        <div class="stage-group-header">
+          <h3>Tromsø &amp; Alta · Part 2: Northern Lights Hunt</h3>
+          <a class="stage-jump-link" href="day-14.html">Start of Stage &rarr;</a>
+        </div>
+        <div class="chapter-list">
+          
+          <a class="chapter-row-card upcoming" href="day-14.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 14</div>
+              <div>
+                <div class="chapter-row-date">Dec 26, 2024</div>
+                <div class="chapter-row-title">Flying North to the Polar Night: Tromsø Arrival</div>
+                <p class="chapter-row-desc">From Røros via Oslo across the Arctic Circle to Tromsø, officially launching Part 2: the Northern Lights Hunt.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-15.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 15</div>
+              <div>
+                <div class="chapter-row-date">Dec 27, 2024</div>
+                <div class="chapter-row-title">Tromsø &amp; Arctic Reindeer Sami Experience</div>
+                <p class="chapter-row-desc">Reindeer sledding, candlelit Sami gamme storytelling, traditional bidos stew, and scanning the Arctic sky.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-16.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 16</div>
+              <div>
+                <div class="chapter-row-date">Dec 28, 2024</div>
+                <div class="chapter-row-title">Tromsø Harbor &amp; Overnight Arctic Coastal Ferry to Alta</div>
+                <p class="chapter-row-desc">Afternoon in Tromsø before boarding an overnight coastal voyage north toward Alta.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-17.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 17</div>
+              <div>
+                <div class="chapter-row-date">Dec 29, 2024</div>
+                <div class="chapter-row-title">Arrival in Alta at 70° North</div>
+                <p class="chapter-row-desc">Stepping ashore in Alta and settling into far-northern Finnmark.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-18.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 18</div>
+              <div>
+                <div class="chapter-row-date">Dec 30, 2024</div>
+                <div class="chapter-row-title">Alta Winter Landscapes</div>
+                <p class="chapter-row-desc">Exploring snowy valleys and Arctic skies around Alta.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-19.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 19</div>
+              <div>
+                <div class="chapter-row-date">Dec 31, 2024</div>
+                <div class="chapter-row-title">New Year&#x27;s Eve in Alta</div>
+                <p class="chapter-row-desc">Ringing in 2025 north of the Arctic Circle.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-20.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 20</div>
+              <div>
+                <div class="chapter-row-date">Jan 1, 2025</div>
+                <div class="chapter-row-title">New Year&#x27;s Day Fjord Sailing &amp; Arctic Wilderness</div>
+                <p class="chapter-row-desc">Starting the new year on the water and in the crisp polar twilight of Alta.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-21.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 21</div>
+              <div>
+                <div class="chapter-row-date">Jan 2, 2025</div>
+                <div class="chapter-row-title">Deep Winter in Alta</div>
+                <p class="chapter-row-desc">Final full day in Alta before turning south toward Tromsø.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-22.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 22</div>
+              <div>
+                <div class="chapter-row-date">Jan 3, 2025</div>
+                <div class="chapter-row-title">Alta → Return to Tromsø</div>
+                <p class="chapter-row-desc">Heading back to Tromsø for the final Arctic leg of the trip.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-23.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 23</div>
+              <div>
+                <div class="chapter-row-date">Jan 4, 2025</div>
+                <div class="chapter-row-title">Tromsø Arctic Finale</div>
+                <p class="chapter-row-desc">A packed final day in Tromsø from morning fjords to late-night aurora watch.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-24.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 24</div>
+              <div>
+                <div class="chapter-row-date">Jan 5, 2025</div>
+                <div class="chapter-row-title">Tromsø → Oslo Flight South</div>
+                <p class="chapter-row-desc">Bidding farewell to the Arctic Circle and flying back down to Oslo.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+          <a class="chapter-row-card upcoming" href="day-25.html">
+            <div class="chapter-row-left">
+              <div class="chapter-day-badge">Day 25</div>
+              <div>
+                <div class="chapter-row-date">Jan 6–7, 2025</div>
+                <div class="chapter-row-title">Oslo → Newark → LAX → Home</div>
+                <p class="chapter-row-desc">Transatlantic flights home to California, wrapping up an unforgettable 25-chapter winter adventure.</p>
+              </div>
+            </div>
+            <div class="chapter-row-right">
+              <span class="chapter-status upcoming">Coming Soon</span>
+            </div>
+          </a>
+        
+        </div>
+      </div>
+    
+    </section>
+
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Norway Winter Adventure</strong> &mdash; Bergen &rarr; Fl&aring;m &rarr; Oslo &rarr; R&oslash;ros &amp; Savalen &rarr; Troms&oslash; &rarr; Alta
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="../index.html">&larr; All Photobooks</a>
+        <a class="footer-pill" href="recreate.html">Recreate the Trip</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-1.html">Start Day 1 &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TRIP_STAGES = [{"num": 1, "name": "Bergen", "dates": "Dec 11–15, 2024", "days": "Days 1–3", "lat": 60.3945, "lng": 5.3264, "note": "West-coast rain, Fjåk hot chocolate, the world's largest gingerbread town, foggy troll forests on Mount Fløyen, Bryggen's wooden alleys, and Mount Ulriken snow.", "url": "day-1.html"}, {"num": 2, "name": "Flåm", "dates": "Dec 16–17, 2024", "days": "Days 4–5", "lat": 60.8638, "lng": 7.1173, "note": "Scenic rail via Voss, winter cruising through the UNESCO-listed Nærøyfjord, and dramatic cliffside views high above Aurlandsfjord at Stegastein.", "url": "day-4.html"}, {"num": 3, "name": "Oslo", "dates": "Dec 18–21, 2024", "days": "Days 6–9", "lat": 59.9122, "lng": 10.7239, "note": "Riding the Flåmsbana & Bergen Line to Norway's capital for Jul i Vinterland, Bygdøy museums, and a festive half-day excursion to Drøbak.", "url": "day-6.html"}, {"num": 4, "name": "Røros & Savalen", "dates": "Dec 22–25, 2024", "days": "Days 10–13", "lat": 62.311, "lng": 10.522, "note": "Snow-blanketed timber streets in the historic copper-mining town of Røros followed by a classic Norwegian Christmas Eve & Christmas Day at Savalen Fjellhotell.", "url": "day-10.html"}, {"num": 5, "name": "Tromsø", "dates": "Dec 26–27 & Jan 3–5", "days": "Days 14–15, 22–24", "lat": 69.6505, "lng": 18.9597, "note": "Crossing into the Arctic Circle and polar night for Sami reindeer sledding, Arctic harbor views, and launching our dedicated northern lights hunt.", "url": "day-14.html"}, {"num": 6, "name": "Alta", "dates": "Dec 28, 2024 – Jan 2, 2025", "days": "Days 16–21", "lat": 69.9654, "lng": 23.2719, "note": "Overnight Arctic coastal ferry up to 70° North for New Year's Eve in Alta, fjord sailing, and deep-winter Arctic wilderness adventures.", "url": "day-16.html"}];
+    let tripMap = null;
+    let mapMarkers = [];
+    let tripBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initTripMap() {
+      if (typeof L === 'undefined') return;
+      tripMap = L.map('trip-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(tripMap);
+
+      const latLngs = [];
+      TRIP_STAGES.forEach((st) => {
+        const ll = [st.lat, st.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin">' + st.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const popupHtml =
+          '<div class="popup-time">' + st.days + ' &middot; ' + st.dates + '</div>' +
+          '<div class="popup-title">' + st.num + '. ' + st.name + '</div>' +
+          '<div class="popup-note">' + st.note + '</div>' +
+          '<a class="popup-link" href="' + st.url + '">Open First Day of ' + st.name + ' &rarr;</a>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(tripMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+
+      L.polyline(latLngs, {
+        color: '#2E7D7B',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '7, 7'
+      }).addTo(tripMap);
+
+      tripBounds = L.latLngBounds(latLngs);
+      tripMap.fitBounds(tripBounds, { padding: [36, 36] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!tripMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) tripMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(tripMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!tripMap || !mapMarkers[index]) return;
+      const st = TRIP_STAGES[index];
+      tripMap.setView([st.lat, st.lng], 7, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!tripMap || !tripBounds) return;
+      tripMap.closePopup();
+      tripMap.fitBounds(tripBounds, { padding: [36, 36], animate: true });
+    }
+
+    initTripMap();
+  </script>
+</body>
+</html>

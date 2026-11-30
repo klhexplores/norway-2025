@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recreate the Trip — Norway Winter Adventure (2024–2025)</title>
+  <style>
+    :root {
+      --bg: #F4F8FA;
+      --surface: #FFFFFF;
+      --primary: #1A3B4C;
+      --accent: #2E7D7B;
+      --accent-soft: #E7F4F3;
+      --badge-bg: #E6F0F5;
+      --border: #DCE6EC;
+      --text: #1E2D36;
+      --muted: #5A6E7A;
+      --shadow: 0 6px 22px rgba(26, 59, 76, 0.07);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: #C8EAE8;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, #0F232E 0%, #1A3B4C 58%, #21575B 100%);
+      color: #FFFFFF;
+      padding: 56px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: #C8EAE8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .hero-btn:hover { background: #36918E; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+    .notice-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      font-size: 0.94rem;
+    }
+    .notice-banner strong { color: var(--primary); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .guide-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .guide-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .guide-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 22px 20px 30px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill:hover { background: var(--accent); }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <a class="home-back-link" href="index.html">&larr; Norway Trip Overview</a>
+      <div class="trip-brand">Norway Winter Adventure &middot; Recreate the Trip</div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Trip Directory &middot; Stays, Transit &amp; Experiences</span>
+      <h1>Recreate the Trip</h1>
+      <p>A practical breakdown of where we stayed, how we moved from southern fjords to the Arctic Circle, and the bookable excursions that made this trip unforgettable.</p>
+      <a class="hero-btn" href="index.html">&larr; Back to Norway Trip Overview</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-banner">
+      <strong>Building Chapter by Chapter:</strong> We are compiling the full list of stays, train &amp; ferry routes, and bookable experiences as we finish building the remaining daily photobook pages. Check back once all 25 days are live!
+    </div>
+
+    <div class="grid-3">
+      <div class="guide-card">
+        <span class="guide-badge">Category 01</span>
+        <h2>Places We Stayed</h2>
+        <p>Harborfront apartments in Bergen, fjordside hotels in Fl&aring;m, downtown Oslo basecamps, historic R&oslash;ros &amp; Savalen Fjellhotell, and Arctic stays in Troms&oslash; &amp; Alta.</p>
+      </div>
+      <div class="guide-card">
+        <span class="guide-badge">Category 02</span>
+        <h2>How We Travelled</h2>
+        <p>Bergen Line &amp; Fl&aring;msbana scenic railways, N&aelig;r&oslash;yfjord winter cruises, R&oslash;ros rail connections, domestic Arctic flights, and overnight coastal voyages.</p>
+      </div>
+      <div class="guide-card">
+        <span class="guide-badge">Category 03</span>
+        <h2>Bookable Experiences</h2>
+        <p>Mount Fl&oslash;yen &amp; Ulriken643 cable cars, Stegastein viewpoints, Sami reindeer sledding in Troms&oslash;, and far-north Arctic excursions in Alta.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>Norway Winter Adventure</strong> &mdash; Recreate the Trip Guide</div>
+      <a class="footer-pill" href="index.html">&larr; Norway Trip Overview</a>
+    </div>
+  </footer>
+
+</body>
+</html>
