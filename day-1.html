@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 1 · Bergen Arrival &amp; Birthday — Norway Winter Adventure</title>
+  <link rel="preload" as="image" href="images/day-1/03-misty-morning-in-bergen.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #F4F8FA;
+      --surface: #FFFFFF;
+      --primary: #1A3B4C;
+      --accent: #2E7D7B;
+      --accent-soft: #E7F4F3;
+      --badge-bg: #E6F0F5;
+      --border: #DCE6EC;
+      --hero-fallback: #0F232E;
+      --eyebrow: #C8EAE8;
+      --text: #1E2D36;
+      --muted: #5A6E7A;
+      --shadow: 0 6px 22px rgba(26, 59, 76, 0.07);
+      --shadow-hover: 0 12px 30px rgba(26, 59, 76, 0.13);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 2px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.52) 0%, rgba(15, 35, 46, 0.78) 65%, rgba(15, 35, 46, 0.92) 100%), url('images/day-1/03-misty-morning-in-bergen.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      color: #FFFFFF;
+      padding: 64px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 820px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.9;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      white-space: nowrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container & Timeline */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 24px;
+      width: 2px;
+      background: var(--border);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 52px;
+      scroll-margin-top: 68px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .gps-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .chapter-lead {
+      color: var(--text);
+      font-size: 0.98rem;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+    .chapter-lead strong {
+      color: var(--primary);
+    }
+
+    /* 5. Photo Grids */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .photo-grid:last-child { margin-bottom: 0; }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-asym { grid-template-columns: 1.35fr 1fr; }
+    .grid-single-portrait {
+      grid-template-columns: minmax(0, 520px);
+      justify-content: center;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .photo-frame {
+      width: 100%;
+      overflow: hidden;
+      background: #14191F;
+    }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+    .ratio-2-3 { aspect-ratio: 2 / 3; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+    .photo-meta {
+      padding: 13px 16px 15px;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 6. Swipeable Carousels */
+    .carousel-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .carousel-card:last-child { margin-bottom: 0; }
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .carousel-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .carousel-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .carousel-counter {
+      flex-shrink: 0;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .carousel-viewport {
+      position: relative;
+      background: #14191F;
+    }
+    .carousel-slide {
+      display: none;
+    }
+    .carousel-slide.active {
+      display: block;
+    }
+    .carousel-stage {
+      width: 100%;
+      height: clamp(280px, 52vw, 490px);
+      background: #14191F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .carousel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .carousel-caption {
+      background: var(--surface);
+      padding: 14px 18px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .carousel-nav {
+      position: absolute;
+      top: clamp(120px, 23vw, 225px);
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 35, 46, 0.72);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+      z-index: 3;
+    }
+    .carousel-nav:hover {
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .carousel-nav.prev { left: 12px; }
+    .carousel-nav.next { right: 12px; }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px 14px;
+      background: var(--surface);
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    /* 7. Styled Traveler Thought Boxes (ready for future additions) */
+    .thoughts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .thoughts-grid.single { grid-template-columns: 1fr; }
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .thought-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .thought-author {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .thought-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* 8. Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 20, 27, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lb-close:hover { background: var(--accent); }
+    .lb-counter {
+      position: absolute;
+      top: 22px;
+      left: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .lb-img {
+      max-width: calc(100vw - 110px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+    .lb-nav {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-nav:hover { background: var(--accent); }
+    .lb-caption {
+      max-width: 760px;
+      text-align: center;
+      color: #FFFFFF;
+      margin-top: 16px;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .lb-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* 9. Footer Navigation */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+
+    /* Preamble & Northern Lights Tracker (Norway Two-Part Arc) */
+    .preamble-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 30px;
+      scroll-margin-top: 68px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+    }
+    .preamble-body {
+      padding: 24px 26px;
+    }
+    .preamble-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .preamble-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .preamble-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.62;
+      margin-bottom: 16px;
+    }
+    .preamble-acts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .act-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .act-pill.active-act {
+      background: var(--accent-soft);
+      border-color: rgba(46, 125, 123, 0.4);
+    }
+    .act-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .act-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .act-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .aurora-tracker {
+      background: linear-gradient(145deg, #0F232E 0%, #163645 55%, #1E5457 100%);
+      color: #FFFFFF;
+      padding: 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .aurora-tracker::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.24) 0%, rgba(46, 125, 123, 0) 70%);
+      pointer-events: none;
+    }
+    .aurora-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .aurora-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+    }
+    .aurora-phase {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(200, 234, 232, 0.28);
+      color: #E7F9F8;
+      white-space: nowrap;
+    }
+    .aurora-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .aurora-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #7CE8DF;
+      text-shadow: 0 0 22px rgba(124, 232, 223, 0.35);
+    }
+    .aurora-unit {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+    .aurora-sub {
+      font-size: 0.77rem;
+      color: rgba(226, 245, 244, 0.78);
+      line-height: 1.45;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Interactive Daily Route Map (matching Day 2) */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 40px;
+      scroll-margin-top: 68px;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .map-reset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .map-reset-btn:hover,
+    .map-reset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    #day-route-map {
+      width: 100%;
+      height: 360px;
+      background: #E8F0F4;
+      z-index: 1;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--primary);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 5px 11px 5px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .custom-map-pin {
+      background: var(--accent);
+      color: #FFFFFF;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 35, 46, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .popup-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .popup-link:hover { text-decoration: underline; }
+
+    /* Mobile-Friendly Video Launch Cards (matching Day 2 v4) */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: 22px;
+      margin-bottom: 22px;
+    }
+    .video-card:last-child { margin-bottom: 0; }
+    .video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .video-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .video-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .video-badge {
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .video-poster {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 240px;
+      padding: 36px 22px;
+      text-decoration: none;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(46, 125, 123, 0.35), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(200, 234, 232, 0.14), transparent 50%),
+        linear-gradient(135deg, #0D1F2A 0%, #163342 55%, #1A4448 100%);
+      color: #FFFFFF;
+      transition: filter 0.2s ease;
+    }
+    .video-poster:hover {
+      filter: brightness(1.07);
+    }
+    .video-poster-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      max-width: 520px;
+    }
+    .video-play-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      padding-left: 4px;
+      color: #FFFFFF;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .video-poster:hover .video-play-btn {
+      transform: scale(1.08);
+      background: #369390;
+    }
+    .video-poster-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .video-poster-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+    .video-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .video-footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .video-footer a:hover { text-decoration: underline; }
+
+    .thought-body p {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .thought-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      .preamble-card { grid-template-columns: 1fr; }
+      .preamble-acts { grid-template-columns: 1fr; }
+      #day-route-map { height: 300px; }
+      .stats-strip { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-asym, .thoughts-grid { grid-template-columns: 1fr; }
+      .zoom-hint { display: none; }
+      .timeline { padding-left: 24px; }
+      .timeline::before { left: 6px; }
+      .chapter-dot { left: -24px; width: 12px; height: 12px; }
+      .carousel-stage { height: 320px; }
+      .carousel-nav { top: 160px; width: 34px; height: 34px; font-size: 0.92rem; }
+      .lb-img { max-width: calc(100vw - 28px); max-height: 68vh; }
+      .lb-nav { position: absolute; bottom: -56px; }
+      .lb-nav.prev { left: calc(50% - 54px); }
+      .lb-nav.next { right: calc(50% - 54px); }
+      .lb-caption { margin-top: 66px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="trip-brand">Norway Winter Adventure &middot; 2024&ndash;2025</div>
+      <div class="arc-stops" aria-label="Trip route">
+        <span class="arc-stop active">Bergen</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Fl&aring;m</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Oslo</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">R&oslash;ros &amp; Savalen</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Troms&oslash;</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Alta</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Norway &middot; Day 01 &middot; Dec 11&ndash;13, 2024</span>
+      <h1>Rain, Gingerbread &amp; a Fairytale Birthday in Bergen</h1>
+      <p class="hero-subtitle">From a marathon flight via Copenhagen to craft hot chocolate, the world&rsquo;s largest gingerbread town, Mount Fl&oslash;yen&rsquo;s misty enchanted forest, Bergen Julemarked in classic west-coast rain, and a fjord seafood feast for Kyle&rsquo;s birthday.</p>
+      <div class="route-pills">
+        <span class="route-pill">LAX &rarr; CPH &rarr; OSL &rarr; BGO</span>
+        <span class="route-pill">Fj&aring;k Chocolate</span>
+        <span class="route-pill">Pepperkakebyen</span>
+        <span class="route-pill">Godt Br&oslash;d &amp; Fl&oslash;yen</span>
+        <span class="route-pill">Bergen Julemarked</span>
+        <span class="route-pill">Fjellsk&aring;l</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Window</span>
+          <span class="stat-value">Dec 11&ndash;13 &middot; 9:38 AM&ndash;8:02 PM</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">Torget 1B Airbnb, Bergen</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation Bar -->
+  <nav class="sticky-nav" aria-label="Day 1 chapters">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#trip-preamble">Preamble</a>
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#ch-transit">1. Transit &amp; Airbnb</a>
+        <a class="chapter-link" href="#ch-pepperkake">2. Fj&aring;k &amp; Pepperkakebyen</a>
+        <a class="chapter-link" href="#ch-floyen">3. Mount Fl&oslash;yen</a>
+        <a class="chapter-link" href="#ch-julemarked">4. Bergen Julemarked</a>
+        <a class="chapter-link" href="#ch-fjellskal">5. Birthday at Fjellsk&aring;l</a>
+      </div>
+      <div class="zoom-hint">&#128269; Tap any photo to zoom</div>
+    </div>
+  </nav>
+
+  <!-- 4. Chronological Timeline Chapters -->
+  <main class="container">
+
+    <!-- Two-Part Trip Preamble & Northern Lights Sighting Counter -->
+    <section class="preamble-card" id="trip-preamble" aria-label="Trip overview and Northern Lights tracker">
+      <div class="preamble-body">
+        <span class="preamble-eyebrow">Before We Begin &middot; Two Acts of Winter</span>
+        <h2 class="preamble-title">Christmas Wonderland &amp; The Hunt for the Northern Lights</h2>
+        <p class="preamble-text">
+          Our month-long winter journey across Norway really splits into <strong>two distinct parts</strong>. The first half is pure <strong>Christmas Wonderland</strong>&mdash;festive harbor markets, misty fjords, holiday trains, and snow-covered mountain towns stretching all the way through our cozy Christmas stay at <strong>Savalen Fjellhotell</strong>. After that, the second half shifts into the <strong>Northern Lights Hunt</strong>, taking us deep into the Arctic Circle&mdash;which is really why we chose to travel to a place where, on some days, the sun does not even rise.
+        </p>
+        <div class="preamble-acts">
+          <div class="act-pill active-act">
+            <div class="act-kicker">Part 1 &middot; Now</div>
+            <div class="act-name">Christmas Wonderland</div>
+            <div class="act-desc">Bergen, Fl&aring;m, Oslo, R&oslash;ros &amp; Christmas at Savalen Fjellhotell</div>
+          </div>
+          <div class="act-pill">
+            <div class="act-kicker">Part 2 &middot; Up Next</div>
+            <div class="act-name">Northern Lights Hunt</div>
+            <div class="act-desc">Arctic Norway (Troms&oslash; &amp; Alta) beneath the polar night sky</div>
+          </div>
+        </div>
+      </div>
+      <aside class="aurora-tracker" aria-label="Northern Lights sighting counter">
+        <div class="aurora-top">
+          <span class="aurora-label">&#10024; Northern Lights Tracker</span>
+          <span class="aurora-phase">Part 1 &middot; Bergen</span>
+        </div>
+        <div class="aurora-readout">
+          <span class="aurora-number">1</span>
+          <span class="aurora-unit">Day Without a<br>Northern Lights Sighting</span>
+        </div>
+        <p class="aurora-sub">
+          Counting up each day since landing in Norway&hellip; Will we ever catch the northern lights dancing across the sky?
+        </p>
+      </aside>
+    </section>
+
+    <!-- Interactive Daily Route Map -->
+    <section class="map-card" id="route-map" aria-label="Day 1 interactive route map">
+      <div class="map-header">
+        <div>
+          <div class="map-title">Day 1 Route Map &middot; Bergen Arrival &amp; Birthday</div>
+          <div class="map-sub">Click any numbered pin or stop below to inspect timestamps and open in Google Maps</div>
+        </div>
+        <div class="map-controls">
+          <button type="button" class="map-reset-btn active" id="btn-map-street" onclick="setMapLayer('street')">Street</button>
+          <button type="button" class="map-reset-btn" id="btn-map-topo" onclick="setMapLayer('topo')">Topo</button>
+          <button type="button" class="map-reset-btn" onclick="resetMapView()">Reset View</button>
+        </div>
+      </div>
+      <div id="day-route-map"></div>
+      <div class="map-stops-bar">
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num">1</span>Torget 1B Airbnb</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num">2</span>Fj&aring;k Chocolate Caf&eacute;</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num">3</span>Pepperkakebyen</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num">4</span>Godt Br&oslash;d &amp; Fl&oslash;ibanen</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(4)"><span class="pill-num">5</span>Mount Fl&oslash;yen Summit</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(5)"><span class="pill-num">6</span>Bergen Julemarked</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(6)"><span class="pill-num">7</span>Fjellsk&aring;l Seafood Restaurant</button>
+      </div>
+    </section>
+
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-transit">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Dec 11&ndash;12 &middot; Overnight Transit</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=55.609577,12.6355201" target="_blank" rel="noopener">&#128205; Copenhagen Airport (CPH)</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.3945775,5.3264083" target="_blank" rel="noopener">&#128205; Torget 1B, Bergen</a>
+        </div>
+        <h2>The Long Road North &amp; Finding the Airbnb</h2>
+        <p class="chapter-lead">
+          Our winter journey began with a long transatlantic haul out of Los Angeles connecting through <strong>Copenhagen</strong>. CPH is packed with airport lounges, yet every single lounge we should have had access to sat tucked behind another customs check&mdash;so no lounge for us! After a quick final hop via Oslo, we touched down in <strong>Bergen</strong> late on December 12, where checking into our harborfront Airbnb at Torget 1B turned into our very first Norwegian quest.
+        </p>
+        
+  <div class="photo-grid grid-2">
+    
+      <figure class="photo-card " onclick="openLightbox(0)" tabindex="0" role="button" aria-label="Zoom: Bags Packed for Norway" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(0);}">
+        <div class="photo-frame ratio-4-3">
+          <img src="images/day-1/01-bags-packed-for-norway.jpg" data-lb-id="0" alt="Bags Packed for Norway" loading="lazy" decoding="async" style="object-position:center 20%;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Bags Packed for Norway</div>
+          <div class="photo-caption">Kyle and Leana before the long overnight flight out of Los Angeles—ready to trade California sunshine for Arctic winter.</div>
+        </figcaption>
+      </figure>
+    
+      <figure class="photo-card " onclick="openLightbox(1)" tabindex="0" role="button" aria-label="Zoom: Holiday Cheer at Copenhagen Airport" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}">
+        <div class="photo-frame ratio-4-3">
+          <img src="images/day-1/02-copenhagen-airport-christmas.jpg" data-lb-id="1" alt="Holiday Cheer at Copenhagen Airport" loading="lazy" decoding="async" style="object-position:center 35%;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Holiday Cheer at Copenhagen Airport</div>
+          <div class="photo-caption">A towering Christmas tree and golden throne in the CPH terminal during our lounge-less layover behind customs checkpoints.</div>
+        </figcaption>
+      </figure>
+  </div>
+
+        <div class="thoughts-grid single">
+          <aside class="thought-box">
+            <div class="thought-header">
+              <span class="thought-author">Kyle&rsquo;s Thoughts</span>
+              <span class="thought-tag">Airbnb Arrival Ordeal &middot; Torget 1B</span>
+            </div>
+            <div class="thought-body">
+              <p>The process of finding the Airbnb was quite the ordeal. We trudged up from the main street to the general area that we thought the Airbnb was, complete with 8 suitcases, 4 backpacks, and the kind of bone weariness that can only come from transcontinental flight in economy seats. Cue over an hour of Gary and Pauline guarding the bags&mdash;being asked by multiple police if they were alright&mdash;with Leana and Kyle running around half of Bergen looking for the 7-Eleven where, apparently, the key for our unit had been left.</p>
+              <p>When we eventually found the key, puzzled out the extremely detailed instructions of &ldquo;turn left at the green door in front of the alley&rdquo; (there were an uncountable number of alleys in this area, many bordered by green doors), and made it to the ground floor, we were confronted with the horrifying sight of a 3-story spiral staircase. This will be very important to remember in a few days. We hauled our stuff up before heading out for ADVENTURE.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="video-card">
+          <div class="video-header">
+            <div>
+              <div class="video-heading">The Infamous 3-Story Spiral Staircase</div>
+              <div class="video-sub">Torget 1B Airbnb, Bergen &mdash; now imagine hauling 8 suitcases and 4 backpacks up this after flying across the Atlantic</div>
+            </div>
+            <span class="video-badge">Video Clip</span>
+          </div>
+          <a class="video-poster" href="https://drive.google.com/file/d/1d_GcPTDL6ghwgrOsqZ_chHqpxawV7wpL/view" target="_blank" rel="noopener" aria-label="Watch video: The Infamous 3-Story Spiral Staircase">
+            <div class="video-poster-inner">
+              <div class="video-play-btn" aria-hidden="true">&#9654;</div>
+              <div class="video-poster-title">The Infamous 3-Story Spiral Staircase</div>
+              <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
+            </div>
+          </a>
+          <div class="video-footer">
+            <span>Opens directly in Google Drive for smooth playback on phones &amp; desktop</span>
+            <a href="https://drive.google.com/file/d/1d_GcPTDL6ghwgrOsqZ_chHqpxawV7wpL/view" target="_blank" rel="noopener">Watch in Google Drive &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-pepperkake">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Dec 13 &middot; 9:38 &ndash; 11:18 AM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.3940483,5.3279875" target="_blank" rel="noopener">&#128205; Fj&aring;k Chocolate Caf&eacute;</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.3943957,5.3295181" target="_blank" rel="noopener">&#128205; Pepperkakebyen</a>
+        </div>
+        <h2>Hot Chocolate at Fj&aring;k &amp; Pepperkakebyen</h2>
+        <p class="chapter-lead">
+          Stepping into a misty Bergen morning on Kyle&rsquo;s birthday, we warmed up first at <strong>Fj&aring;k Chocolate Shop &amp; Caf&eacute;</strong>&mdash;Norway&rsquo;s pioneering bean-to-bar craft chocolatier. Their hot chocolate bar offered an incredible lineup poured into cozy ceramic mugs, from velvety single-origin dark and rich Nordic milk chocolate to seasonal spiced blends infused with gingerbread, cardamom, and brown-cheese caramel, alongside handmade bonbons. Properly thawed out, we headed straight into Bergen&rsquo;s famous <strong>Pepperkakebyen</strong>, an astonishing indoor exhibit packed wall-to-wall with miniature gingerbread houses, castles, and Norwegian stave churches baked by locals&mdash;mostly Bergen schoolchildren.
+        </p>
+        
+  <div class="photo-grid grid-2">
+    
+      <figure class="photo-card " onclick="openLightbox(2)" tabindex="0" role="button" aria-label="Zoom: Misty Morning in Bergen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(2);}">
+        <div class="photo-frame ratio-3-2">
+          <img src="images/day-1/03-misty-morning-in-bergen.jpg" data-lb-id="2" alt="Misty Morning in Bergen" loading="lazy" decoding="async" style="object-position:center center;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Misty Morning in Bergen</div>
+          <div class="photo-caption">Wet cobblestones, historic brick gables of Kjøttbasaren, and low clouds rolling down the slopes of Fløyen.</div>
+        </figcaption>
+      </figure>
+    
+      <figure class="photo-card " onclick="openLightbox(3)" tabindex="0" role="button" aria-label="Zoom: Hot Chocolate Toast at Fjåk" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(3);}">
+        <div class="photo-frame ratio-3-2">
+          <img src="images/day-1/04-hot-chocolate-toast-fjak.jpg" data-lb-id="3" alt="Hot Chocolate Toast at Fjåk" loading="lazy" decoding="async" style="object-position:center 25%;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Hot Chocolate Toast at Fjåk</div>
+          <div class="photo-caption">Kyle and Leana clinking ceramic mugs at Norway&#x27;s first bean-to-bar craft chocolate café to kick off December 13.</div>
+        </figcaption>
+      </figure>
+  </div>
+        
+      <div class="carousel-card" id="carousel-pepperkake" data-total="5" data-current="0">
+        <div class="carousel-header">
+          <div>
+            <div class="carousel-heading">Pepperkakebyen in Blue Light</div>
+            <div class="carousel-sub">Swipe through the glowing miniature gingerbread city crafted by Bergen schoolchildren and locals</div>
+          </div>
+          <span class="carousel-counter" id="carousel-pepperkake-counter">1 / 5</span>
+        </div>
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            
+          <div class="carousel-slide active" data-index="0" data-lb="4">
+            <div class="carousel-stage" onclick="openLightbox(4)" role="button" tabindex="0" aria-label="Zoom: Snow-Dusted Hillside Village" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(4);}">
+              <img src="images/day-1/05-gingerbread-hillside-village.jpg" data-lb-id="4" alt="Snow-Dusted Hillside Village" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Snow-Dusted Hillside Village</div>
+              <div class="photo-caption">Multi-level frosted cottages glowing warmly beneath twilight-blue exhibit lighting.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="1" data-lb="5">
+            <div class="carousel-stage" onclick="openLightbox(5)" role="button" tabindex="0" aria-label="Zoom: The Town Square Pavilion" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(5);}">
+              <img src="images/day-1/06-gingerbread-town-square-pavilion.jpg" data-lb-id="5" alt="The Town Square Pavilion" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">The Town Square Pavilion</div>
+              <div class="photo-caption">A candy-trimmed gazebo and illuminated courtyard sparkling at the heart of the gingerbread city.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="2" data-lb="6">
+            <div class="carousel-stage" onclick="openLightbox(6)" role="button" tabindex="0" aria-label="Zoom: Grand Hall &amp; Frosted Spruce" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(6);}">
+              <img src="images/day-1/07-gingerbread-grand-hall-spruce.jpg" data-lb-id="6" alt="Grand Hall &amp; Frosted Spruce" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Grand Hall &amp; Frosted Spruce</div>
+              <div class="photo-caption">An intricate multi-story gingerbread landmark overlooking a piped-icing Christmas tree.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="3" data-lb="7">
+            <div class="carousel-stage" onclick="openLightbox(7)" role="button" tabindex="0" aria-label="Zoom: Stave Church Under a Full Moon" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(7);}">
+              <img src="images/day-1/08-gingerbread-stave-church-moon.jpg" data-lb-id="7" alt="Stave Church Under a Full Moon" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Stave Church Under a Full Moon</div>
+              <div class="photo-caption">A dragon-gabled Norwegian stave church built from gingerbread and silhouetted against a glowing moon.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="4" data-lb="8">
+            <div class="carousel-stage" onclick="openLightbox(8)" role="button" tabindex="0" aria-label="Zoom: Twin-Tower Winter Cottage" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(8);}">
+              <img src="images/day-1/09-gingerbread-twin-tower-cottage.jpg" data-lb-id="8" alt="Twin-Tower Winter Cottage" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Twin-Tower Winter Cottage</div>
+              <div class="photo-caption">Peaked snowy roofs, tiny picket fencing, and miniature gingerbread pumpkins tucked in the blue mist.</div>
+            </div>
+          </div>
+          </div>
+          <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-pepperkake', -1)">&#10094;</button>
+          <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-pepperkake', 1)">&#10095;</button>
+        </div>
+        <div class="carousel-dots">
+          <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-pepperkake', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-pepperkake', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-pepperkake', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-pepperkake', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-pepperkake', 4)"></button>
+        </div>
+      </div>
+        
+  <div class="photo-grid grid-1">
+    
+      <figure class="photo-card " onclick="openLightbox(9)" tabindex="0" role="button" aria-label="Zoom: Inside Pepperkakebyen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(9);}">
+        <div class="photo-frame ratio-16-10">
+          <img src="images/day-1/10-inside-pepperkakebyen.jpg" data-lb-id="9" alt="Inside Pepperkakebyen" loading="lazy" decoding="async" style="object-position:center 30%;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Inside Pepperkakebyen</div>
+          <div class="photo-caption">Kyle and Leana posing in front of the starry Gingerbread Town backdrop after exploring hundreds of sweet creations.</div>
+        </figcaption>
+      </figure>
+  </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-floyen">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Dec 13 &middot; 11:21 AM &ndash; 1:23 PM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.396425,5.328569" target="_blank" rel="noopener">&#128205; Godt Br&oslash;d &amp; Fl&oslash;ibanen</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.3946001,5.3427353" target="_blank" rel="noopener">&#128205; Mount Fl&oslash;yen Summit</a>
+        </div>
+        <h2>Godt Br&oslash;d &amp; the Fairytale Forest on Mount Fl&oslash;yen</h2>
+        <p class="chapter-lead">
+          After a quick, delicious organic bakery lunch at <strong>Godt Br&oslash;d</strong>, we rode the steep <strong>Fl&oslash;ibanen</strong> funicular straight into the clouds atop <strong>Mount Fl&oslash;yen</strong>. Thick fog wrapped the summit in an ethereal hush that made the whole mountain feel like a European fairytale. We explored the enchanted forest dotted with mushrooms, gnomes, carved woodland figures, and playful rope bridges and stepping posts where adults were happily welcome to climb. Afterward, the little summit caf&eacute; delivered sorely needed hot chocolate and sweets&mdash;complete with a table-side visit from a bold local bird friend while a giant troll watched from the mist.
+        </p>
+        
+  <div class="photo-grid grid-2">
+    
+      <figure class="photo-card " onclick="openLightbox(10)" tabindex="0" role="button" aria-label="Zoom: Godt Brød Organic Bakery" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(10);}">
+        <div class="photo-frame ratio-3-4">
+          <img src="images/day-1/11-godt-brod-organic-bakery.jpg" data-lb-id="10" alt="Godt Brød Organic Bakery" loading="lazy" decoding="async" style="object-position:center 25%;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Godt Brød Organic Bakery</div>
+          <div class="photo-caption">Leana and Pauline bundled up outside the cozy Vetrlidsallmenningen corner bakehouse just steps from the funicular.</div>
+        </figcaption>
+      </figure>
+    
+      <figure class="photo-card " onclick="openLightbox(11)" tabindex="0" role="button" aria-label="Zoom: Fueling Up for the Mountain" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(11);}">
+        <div class="photo-frame ratio-3-4">
+          <img src="images/day-1/12-godt-brod-sandwich.jpg" data-lb-id="11" alt="Fueling Up for the Mountain" loading="lazy" decoding="async" style="object-position:center center;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Fueling Up for the Mountain</div>
+          <div class="photo-caption">A hearty seeded organic sourdough sandwich layered with crisp veggies and Norwegian cheese.</div>
+        </figcaption>
+      </figure>
+  </div>
+        
+      <div class="carousel-card" id="carousel-floyen" data-total="7" data-current="0">
+        <div class="carousel-header">
+          <div>
+            <div class="carousel-heading">Above the Clouds: Mount Fløyen &amp; the Enchanted Forest</div>
+            <div class="carousel-sub">Misty trails, woodland folklore, adult-friendly rope bridges, summit hot chocolate, and a feathered visitor</div>
+          </div>
+          <span class="carousel-counter" id="carousel-floyen-counter">1 / 7</span>
+        </div>
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            
+          <div class="carousel-slide active" data-index="0" data-lb="12">
+            <div class="carousel-stage" onclick="openLightbox(12)" role="button" tabindex="0" aria-label="Zoom: 320 Meters Into the Mist" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(12);}">
+              <img src="images/day-1/13-floyen-320m-into-the-mist.jpg" data-lb-id="12" alt="320 Meters Into the Mist" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">320 Meters Into the Mist</div>
+              <div class="photo-caption">The Fløyen summit signpost pointing toward Nordkapp and the North Pole—completely wrapped in ethereal fog.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="1" data-lb="13">
+            <div class="carousel-stage" onclick="openLightbox(13)" role="button" tabindex="0" aria-label="Zoom: Fløien Station in the Fog" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
+              <img src="images/day-1/14-floien-station-in-the-fog.jpg" data-lb-id="13" alt="Fløien Station in the Fog" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Fløien Station in the Fog</div>
+              <div class="photo-caption">Warm fairy lights glowing across the upper funicular station as clouds drifted through the evergreens.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="2" data-lb="14">
+            <div class="carousel-stage" onclick="openLightbox(14)" role="button" tabindex="0" aria-label="Zoom: Guardian of Trollskogen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(14);}">
+              <img src="images/day-1/15-guardian-of-trollskogen.jpg" data-lb-id="14" alt="Guardian of Trollskogen" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Guardian of Trollskogen</div>
+              <div class="photo-caption">A carved wooden forest witch and tree-stump throne emerging from the moss and misty pines.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="3" data-lb="15">
+            <div class="carousel-stage" onclick="openLightbox(15)" role="button" tabindex="0" aria-label="Zoom: Rope Bridge in the Trees" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(15);}">
+              <img src="images/day-1/16-rope-bridge-in-the-trees.jpg" data-lb-id="15" alt="Rope Bridge in the Trees" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Rope Bridge in the Trees</div>
+              <div class="photo-caption">Kyle climbing across the suspended forest rope bridge—adults happily invited to join the fun.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="4" data-lb="16">
+            <div class="carousel-stage" onclick="openLightbox(16)" role="button" tabindex="0" aria-label="Zoom: Stepping Through a Fairytale" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(16);}">
+              <img src="images/day-1/17-stepping-through-a-fairytale.jpg" data-lb-id="16" alt="Stepping Through a Fairytale" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Stepping Through a Fairytale</div>
+              <div class="photo-caption">Leana balancing along the wooden stepping posts in the quiet, fog-draped woods.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="5" data-lb="17">
+            <div class="carousel-stage" onclick="openLightbox(17)" role="button" tabindex="0" aria-label="Zoom: Summit Café Warm-Up" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(17);}">
+              <img src="images/day-1/18-floyen-summit-cafe-warm-up.jpg" data-lb-id="17" alt="Summit Café Warm-Up" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Summit Café Warm-Up</div>
+              <div class="photo-caption">Gary and Pauline clinking mugs of sorely needed hot chocolate beside a twinkling Christmas tree.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="6" data-lb="18">
+            <div class="carousel-stage" onclick="openLightbox(18)" role="button" tabindex="0" aria-label="Zoom: Our Visiting Bird Friend" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(18);}">
+              <img src="images/day-1/19-floyen-visiting-bird-friend.jpg" data-lb-id="18" alt="Our Visiting Bird Friend" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Our Visiting Bird Friend</div>
+              <div class="photo-caption">A bold Eurasian magpie hopping right onto the rain-slicked café table while Fløyen&#x27;s giant troll loomed in the mist behind.</div>
+            </div>
+          </div>
+          </div>
+          <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-floyen', -1)">&#10094;</button>
+          <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-floyen', 1)">&#10095;</button>
+        </div>
+        <div class="carousel-dots">
+          <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-floyen', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-floyen', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-floyen', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-floyen', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-floyen', 4)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 6" onclick="carouselGo('carousel-floyen', 5)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 7" onclick="carouselGo('carousel-floyen', 6)"></button>
+        </div>
+      </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter" id="ch-julemarked">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Dec 13 &middot; 1:46 &ndash; 4:11 PM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.3909667,5.326772" target="_blank" rel="noopener">&#128205; Bergen Julemarked</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.3905,5.3278" target="_blank" rel="noopener">&#128205; Lille Lungeg&aring;rdsvannet</a>
+        </div>
+        <h2>Bergen Rain &amp; Bergen Julemarked</h2>
+        <p class="chapter-lead">
+          Back down the mountain, we walked into town past an ornate historic building far too fancy to house a Starbucks on its ground floor, making our way to <strong>Bergen Julemarked</strong> along the shore of <strong>Lille Lungeg&aring;rdsvannet</strong>. Rain came pouring down in true west-coast style&mdash;home of the unofficial &ldquo;Bergen uniform&rdquo; of rain slicker, fisherman&rsquo;s rain hat, and rubber boots (wear that kit anywhere else in snowy Norway and locals will immediately ask if you just arrived from Bergen). Inside the jam-packed dining pavilion, Kyle and Gary grabbed enormous loaded sausages while Leana and Pauline enjoyed pasta from another stall. Across the lake, the town&rsquo;s glowing Christmas tree reflected over the water&mdash;and a gorgeous Norwegian wool sweater Gary bought ended up fitting just a bit off, meaning <strong>Leana</strong> suddenly walked away with a stunning new sweater!
+        </p>
+        
+      <div class="carousel-card" id="carousel-julemarked" data-total="5" data-current="0">
+        <div class="carousel-header">
+          <div>
+            <div class="carousel-heading">Bergen Julemarked &amp; Lakefront Twilight</div>
+            <div class="carousel-sub">Enormous market sausages, warm gløgg mugs, driving west-coast rain, and the floating Christmas tree</div>
+          </div>
+          <span class="carousel-counter" id="carousel-julemarked-counter">1 / 5</span>
+        </div>
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            
+          <div class="carousel-slide active" data-index="0" data-lb="19">
+            <div class="carousel-stage" onclick="openLightbox(19)" role="button" tabindex="0" aria-label="Zoom: Welcome to Bergen Julemarked" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(19);}">
+              <img src="images/day-1/20-welcome-to-bergen-julemarked.jpg" data-lb-id="19" alt="Welcome to Bergen Julemarked" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Welcome to Bergen Julemarked</div>
+              <div class="photo-caption">Leana, Pauline, and Gary beneath the glowing holiday arch as Bergen rain turned the pavement into a mirror.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="1" data-lb="20">
+            <div class="carousel-stage" onclick="openLightbox(20)" role="button" tabindex="0" aria-label="Zoom: Warming Up With a Market Mug" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(20);}">
+              <img src="images/day-1/21-warming-up-market-mug.jpg" data-lb-id="20" alt="Warming Up With a Market Mug" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Warming Up With a Market Mug</div>
+              <div class="photo-caption">Leana smiling inside the shelter with a festive red Bergen Julemarked mug.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="2" data-lb="21">
+            <div class="carousel-stage" onclick="openLightbox(21)" role="button" tabindex="0" aria-label="Zoom: Bratwurst og Raclette" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(21);}">
+              <img src="images/day-1/22-bratwurst-og-raclette.jpg" data-lb-id="21" alt="Bratwurst og Raclette" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Bratwurst og Raclette</div>
+              <div class="photo-caption">The cozy timber market chalet crowned with an unmistakable giant sausage sculpture on the roof.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="3" data-lb="22">
+            <div class="carousel-stage" onclick="openLightbox(22)" role="button" tabindex="0" aria-label="Zoom: Enormous Sausages Out of the Rain" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(22);}">
+              <img src="images/day-1/23-enormous-sausages-out-of-rain.jpg" data-lb-id="22" alt="Enormous Sausages Out of the Rain" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Enormous Sausages Out of the Rain</div>
+              <div class="photo-caption">Gary and Kyle digging into loaded bratwursts inside the jam-packed dining hall while rain streaked the windows.</div>
+            </div>
+          </div>
+          <div class="carousel-slide" data-index="4" data-lb="23">
+            <div class="carousel-stage" onclick="openLightbox(23)" role="button" tabindex="0" aria-label="Zoom: Twilight Over Lille Lungegårdsvannet" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(23);}">
+              <img src="images/day-1/24-twilight-lille-lungegardsvannet.jpg" data-lb-id="23" alt="Twilight Over Lille Lungegårdsvannet" loading="lazy" decoding="async">
+            </div>
+            <div class="carousel-caption">
+              <div class="photo-title">Twilight Over Lille Lungegårdsvannet</div>
+              <div class="photo-caption">Leana by the water&#x27;s edge with the glowing floating Christmas tree and twinkling hillside lights across the lake.</div>
+            </div>
+          </div>
+          </div>
+          <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-julemarked', -1)">&#10094;</button>
+          <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-julemarked', 1)">&#10095;</button>
+        </div>
+        <div class="carousel-dots">
+          <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-julemarked', 0)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-julemarked', 1)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-julemarked', 2)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-julemarked', 3)"></button><button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-julemarked', 4)"></button>
+        </div>
+      </div>
+        
+  <div class="photo-grid grid-2">
+    
+      <figure class="photo-card " onclick="openLightbox(24)" tabindex="0" role="button" aria-label="Zoom: Rain-Slicked Holiday Lights" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(24);}">
+        <div class="photo-frame ratio-2-3">
+          <img src="images/day-1/25-rain-slicked-holiday-lights.jpg" data-lb-id="24" alt="Rain-Slicked Holiday Lights" loading="lazy" decoding="async" style="object-position:center 25%;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Rain-Slicked Holiday Lights</div>
+          <div class="photo-caption">Leana striking a playful pose along the glistening evening streets of downtown Bergen.</div>
+        </figcaption>
+      </figure>
+    
+      <figure class="photo-card " onclick="openLightbox(25)" tabindex="0" role="button" aria-label="Zoom: “Gary’s” Gorgeous Norwegian Sweater" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(25);}">
+        <div class="photo-frame ratio-2-3">
+          <img src="images/day-1/26-garys-norwegian-sweater.jpg" data-lb-id="25" alt="“Gary’s” Gorgeous Norwegian Sweater" loading="lazy" decoding="async" style="object-position:center 18%;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">“Gary’s” Gorgeous Norwegian Sweater</div>
+          <div class="photo-caption">Bought by Gary at the Christmas market—until the fit decided that Leana actually walked away with the sweater of the trip.</div>
+        </figcaption>
+      </figure>
+  </div>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section class="chapter" id="ch-fjellskal">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Dec 13 &middot; 5:06 &ndash; 8:02 PM CET</span>
+          <a class="gps-pill" href="https://maps.app.goo.gl/ZMCjYxAf3iyzmMut8" target="_blank" rel="noopener">&#128205; Fjellsk&aring;l Seafood Restaurant</a>
+        </div>
+        <h2>Birthday Celebration Dinner at Fjellsk&aring;l</h2>
+        <p class="chapter-lead">
+          No, we still weren&rsquo;t done with December 13! To cap off an unforgettable first full day in Norway, we gathered by the harbor at <strong>Fjellsk&aring;l Seafood Restaurant</strong> for a proper birthday celebration dinner. Fresh crab and shellfish pulled straight from the cold fjords anchored a generous coastal spread&mdash;the finest possible finale before strolling back to Torget 1B for the night.
+        </p>
+        
+  <div class="photo-grid grid-single-portrait">
+    
+      <figure class="photo-card " onclick="openLightbox(26)" tabindex="0" role="button" aria-label="Zoom: Birthday Feast at Fjellskål" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(26);}">
+        <div class="photo-frame ratio-3-4">
+          <img src="images/day-1/27-birthday-feast-fjellskal.jpg" data-lb-id="26" alt="Birthday Feast at Fjellskål" loading="lazy" decoding="async" style="object-position:center center;">
+        </div>
+        <figcaption class="photo-meta">
+          <div class="photo-title">Birthday Feast at Fjellskål</div>
+          <div class="photo-caption">Fresh shellfish straight from the Norwegian fjords served with lemon and greens in classic blue-and-white maritime porcelain.</div>
+        </figcaption>
+      </figure>
+  </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 9. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Norway Winter Adventure &middot; Day 1</strong> &mdash; Bergen, Norway &middot; December 11&ndash;13, 2024
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="index.html">&larr; Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-2.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <span class="lb-counter" id="lb-counter">1 / 27</span>
+    <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#10094;</button>
+      <img class="lb-img" id="lb-img" src="" alt="">
+      <button type="button" class="lb-nav next" aria-label="Next photo" onclick="stepLightbox(1)">&#10095;</button>
+    </div>
+    <div class="lb-caption">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+    </div>
+  </div>
+
+  <script>
+    const LIGHTBOX_META = [{"title": "Bags Packed for Norway", "caption": "Kyle and Leana before the long overnight flight out of Los Angeles\u2014ready to trade California sunshine for Arctic winter."}, {"title": "Holiday Cheer at Copenhagen Airport", "caption": "A towering Christmas tree and golden throne in the CPH terminal during our lounge-less layover behind customs checkpoints."}, {"title": "Misty Morning in Bergen", "caption": "Wet cobblestones, historic brick gables of Kj\u00f8ttbasaren, and low clouds rolling down the slopes of Fl\u00f8yen."}, {"title": "Hot Chocolate Toast at Fj\u00e5k", "caption": "Kyle and Leana clinking ceramic mugs at Norway's first bean-to-bar craft chocolate caf\u00e9 to kick off December 13."}, {"title": "Snow-Dusted Hillside Village", "caption": "Multi-level frosted cottages glowing warmly beneath twilight-blue exhibit lighting."}, {"title": "The Town Square Pavilion", "caption": "A candy-trimmed gazebo and illuminated courtyard sparkling at the heart of the gingerbread city."}, {"title": "Grand Hall & Frosted Spruce", "caption": "An intricate multi-story gingerbread landmark overlooking a piped-icing Christmas tree."}, {"title": "Stave Church Under a Full Moon", "caption": "A dragon-gabled Norwegian stave church built from gingerbread and silhouetted against a glowing moon."}, {"title": "Twin-Tower Winter Cottage", "caption": "Peaked snowy roofs, tiny picket fencing, and miniature gingerbread pumpkins tucked in the blue mist."}, {"title": "Inside Pepperkakebyen", "caption": "Kyle and Leana posing in front of the starry Gingerbread Town backdrop after exploring hundreds of sweet creations."}, {"title": "Godt Br\u00f8d Organic Bakery", "caption": "Leana and Pauline bundled up outside the cozy Vetrlidsallmenningen corner bakehouse just steps from the funicular."}, {"title": "Fueling Up for the Mountain", "caption": "A hearty seeded organic sourdough sandwich layered with crisp veggies and Norwegian cheese."}, {"title": "320 Meters Into the Mist", "caption": "The Fl\u00f8yen summit signpost pointing toward Nordkapp and the North Pole\u2014completely wrapped in ethereal fog."}, {"title": "Fl\u00f8ien Station in the Fog", "caption": "Warm fairy lights glowing across the upper funicular station as clouds drifted through the evergreens."}, {"title": "Guardian of Trollskogen", "caption": "A carved wooden forest witch and tree-stump throne emerging from the moss and misty pines."}, {"title": "Rope Bridge in the Trees", "caption": "Kyle climbing across the suspended forest rope bridge\u2014adults happily invited to join the fun."}, {"title": "Stepping Through a Fairytale", "caption": "Leana balancing along the wooden stepping posts in the quiet, fog-draped woods."}, {"title": "Summit Caf\u00e9 Warm-Up", "caption": "Gary and Pauline clinking mugs of sorely needed hot chocolate beside a twinkling Christmas tree."}, {"title": "Our Visiting Bird Friend", "caption": "A bold Eurasian magpie hopping right onto the rain-slicked caf\u00e9 table while Fl\u00f8yen's giant troll loomed in the mist behind."}, {"title": "Welcome to Bergen Julemarked", "caption": "Leana, Pauline, and Gary beneath the glowing holiday arch as Bergen rain turned the pavement into a mirror."}, {"title": "Warming Up With a Market Mug", "caption": "Leana smiling inside the shelter with a festive red Bergen Julemarked mug."}, {"title": "Bratwurst og Raclette", "caption": "The cozy timber market chalet crowned with an unmistakable giant sausage sculpture on the roof."}, {"title": "Enormous Sausages Out of the Rain", "caption": "Gary and Kyle digging into loaded bratwursts inside the jam-packed dining hall while rain streaked the windows."}, {"title": "Twilight Over Lille Lungeg\u00e5rdsvannet", "caption": "Leana by the water's edge with the glowing floating Christmas tree and twinkling hillside lights across the lake."}, {"title": "Rain-Slicked Holiday Lights", "caption": "Leana striking a playful pose along the glistening evening streets of downtown Bergen."}, {"title": "\u201cGary\u2019s\u201d Gorgeous Norwegian Sweater", "caption": "Bought by Gary at the Christmas market\u2014until the fit decided that Leana actually walked away with the sweater of the trip."}, {"title": "Birthday Feast at Fjellsk\u00e5l", "caption": "Fresh shellfish straight from the Norwegian fjords served with lemon and greens in classic blue-and-white maritime porcelain."}];
+    let lbIndex = 0;
+
+    function carouselGo(id, index) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const total = parseInt(el.dataset.total, 10);
+      const next = ((index % total) + total) % total;
+      el.dataset.current = String(next);
+      el.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === next));
+      el.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === next));
+      const counter = document.getElementById(id + '-counter');
+      if (counter) counter.textContent = (next + 1) + ' / ' + total;
+    }
+
+    function carouselStep(id, delta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = parseInt(el.dataset.current || '0', 10);
+      carouselGo(id, cur + delta);
+    }
+
+    document.querySelectorAll('.carousel-card').forEach(card => {
+      let startX = 0;
+      const vp = card.querySelector('.carousel-viewport');
+      vp.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      vp.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) carouselStep(card.id, dx < 0 ? 1 : -1);
+      }, { passive: true });
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbCounter = document.getElementById('lb-counter');
+
+    function renderLightbox() {
+      const item = LIGHTBOX_META[lbIndex];
+      const srcEl = document.querySelector('img[data-lb-id="' + lbIndex + '"]');
+      if (!item || !srcEl) return;
+      lbImg.src = srcEl.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbDesc.textContent = item.caption;
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + LIGHTBOX_META.length;
+    }
+
+    function openLightbox(index) {
+      lbIndex = ((index % LIGHTBOX_META.length) + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      lbIndex = ((lbIndex + delta) % LIGHTBOX_META.length + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+    }
+
+    lb.addEventListener('click', e => {
+      if (e.target === lb) closeLightbox();
+    });
+
+    let lbTouchX = 0;
+    lb.addEventListener('touchstart', e => { lbTouchX = e.changedTouches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - lbTouchX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    // Interactive Leaflet Route Map
+    const MAP_STOPS = [{"num": 1, "name": "Torget 1B Airbnb", "lat": 60.39458, "lng": 5.32641, "time": "Dec 12 · 9:51 PM CET", "note": "Harborfront home base—after the 7-Eleven key hunt, green-door alley maze, and hauling 8 suitcases up a 3-story spiral staircase.", "maps_url": "https://www.google.com/maps/search/?api=1&query=60.3945775,5.3264083"}, {"num": 2, "name": "Fjåk Chocolate Café", "lat": 60.39405, "lng": 5.32799, "time": "Dec 13 · 9:45 AM – 10:19 AM CET", "note": "Kicking off our first morning in Bergen with rich craft hot chocolate at Norway's first bean-to-bar chocolate café.", "maps_url": "https://www.google.com/maps/search/?api=1&query=60.3940483,5.3279875"}, {"num": 3, "name": "Pepperkakebyen", "lat": 60.3944, "lng": 5.32952, "time": "Dec 13 · 10:21 AM – 11:18 AM CET", "note": "Wandering the glowing streets of the world's largest gingerbread town.", "maps_url": "https://www.google.com/maps/search/?api=1&query=60.3943957,5.3295181"}, {"num": 4, "name": "Godt Brød & Fløibanen", "lat": 60.39643, "lng": 5.32857, "time": "Dec 13 · 11:21 AM – 11:57 AM CET", "note": "Organic Norwegian pastries at Godt Brød right before boarding the Fløibanen funicular.", "maps_url": "https://www.google.com/maps/search/?api=1&query=60.396425,5.328569"}, {"num": 5, "name": "Mount Fløyen Summit", "lat": 60.3946, "lng": 5.34274, "time": "Dec 13 · Afternoon", "note": "Foggy mountaintop trails, mossy evergreens, and whimsical troll carvings in the enchanted forest.", "maps_url": "https://www.google.com/maps/search/?api=1&query=60.3946001,5.3427353"}, {"num": 6, "name": "Bergen Julemarked", "lat": 60.39097, "lng": 5.32677, "time": "Dec 13 · Late Afternoon", "note": "Classic west-coast rain, festive market stalls, sausages, and sweater shopping by Lille Lungegårdsvannet.", "maps_url": "https://www.google.com/maps/search/?api=1&query=60.3909667,5.326772"}, {"num": 7, "name": "Fjellskål Seafood Restaurant", "lat": 60.39445, "lng": 5.32375, "time": "Dec 13 · Evening", "note": "Celebratory Norwegian fjord seafood feast on the Fish Market pier for Kyle's birthday.", "maps_url": "https://maps.app.goo.gl/ZMCjYxAf3iyzmMut8"}];
+    let routeMap = null;
+    let routeBounds = null;
+    let streetLayer = null;
+    let topoLayer = null;
+    const mapMarkers = [];
+
+    function initRouteMap() {
+      if (typeof L === 'undefined') return;
+      const mapEl = document.getElementById('day-route-map');
+      if (!mapEl) return;
+
+      routeMap = L.map('day-route-map', {
+        scrollWheelZoom: false
+      });
+
+      streetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      });
+      topoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      });
+      streetLayer.addTo(routeMap);
+
+      const latlngs = [];
+      MAP_STOPS.forEach((stop) => {
+        const ll = [stop.lat, stop.lng];
+        latlngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="custom-map-pin">${stop.num}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const popupHtml = `
+          <div class="popup-time">${stop.time}</div>
+          <div class="popup-title">${stop.num}. ${stop.name}</div>
+          <div class="popup-note">${stop.note}</div>
+          <a class="popup-link" href="${stop.maps_url}" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+        `;
+
+        const marker = L.marker(ll, { icon }).addTo(routeMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+
+      L.polyline(latlngs, {
+        color: '#2E7D7B',
+        weight: 3.5,
+        opacity: 0.85,
+        dashArray: '7, 8'
+      }).addTo(routeMap);
+
+      routeBounds = L.latLngBounds(latlngs);
+      routeMap.fitBounds(routeBounds, { padding: [36, 36], maxZoom: 15 });
+    }
+
+    function focusMapStop(idx) {
+      if (!routeMap || !mapMarkers[idx]) return;
+      const stop = MAP_STOPS[idx];
+      routeMap.setView([stop.lat, stop.lng], 16, { animate: true });
+      mapMarkers[idx].openPopup();
+    }
+
+    function resetMapView() {
+      if (!routeMap || !routeBounds) return;
+      routeMap.closePopup();
+      routeMap.fitBounds(routeBounds, { padding: [36, 36], maxZoom: 15, animate: true });
+    }
+
+    function setMapLayer(mode) {
+      if (!routeMap || !streetLayer || !topoLayer) return;
+      const btnStreet = document.getElementById('btn-map-street');
+      const btnTopo = document.getElementById('btn-map-topo');
+      if (mode === 'topo') {
+        if (routeMap.hasLayer(streetLayer)) routeMap.removeLayer(streetLayer);
+        if (!routeMap.hasLayer(topoLayer)) topoLayer.addTo(routeMap);
+        if (btnStreet) btnStreet.classList.remove('active');
+        if (btnTopo) btnTopo.classList.add('active');
+      } else {
+        if (routeMap.hasLayer(topoLayer)) routeMap.removeLayer(topoLayer);
+        if (!routeMap.hasLayer(streetLayer)) streetLayer.addTo(routeMap);
+        if (btnTopo) btnTopo.classList.remove('active');
+        if (btnStreet) btnStreet.classList.add('active');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initRouteMap);
+  </script>
+</body>
+</html>
