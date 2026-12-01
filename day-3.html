@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3 · Harbor Mist, Locked Sweaters, &amp; Spiral Stairs — Norway Winter Adventure</title>
+  <link rel="preload" as="image" href="images/day-3/01-harbor-tall-ship-statsraad-lehmkuhl.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #F4F8FA;
+      --surface: #FFFFFF;
+      --primary: #1A3B4C;
+      --accent: #2E7D7B;
+      --accent-soft: #E7F4F3;
+      --badge-bg: #E6F0F5;
+      --border: #DCE6EC;
+      --hero-fallback: #0F232E;
+      --eyebrow: #C8EAE8;
+      --text: #1E2D36;
+      --muted: #5A6E7A;
+      --shadow: 0 6px 22px rgba(26, 59, 76, 0.07);
+      --shadow-hover: 0 12px 30px rgba(26, 59, 76, 0.13);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: #C8EAE8;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      text-decoration: none;
+    }
+    .trip-brand:hover {
+      color: #C8EAE8;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .arc-stop:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.50) 0%, rgba(15, 35, 46, 0.76) 65%, rgba(15, 35, 46, 0.92) 100%), url('images/day-3/01-harbor-tall-ship-statsraad-lehmkuhl.jpg');
+      background-size: cover;
+      background-position: center 46%;
+      color: #FFFFFF;
+      padding: 64px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 820px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 740px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.9;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      white-space: nowrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 34px 20px 56px;
+    }
+
+    /* Aurora Tracker Banner */
+    .aurora-banner {
+      background: linear-gradient(135deg, #102634 0%, #1A3B4C 58%, #215760 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 22px;
+      border: 1px solid rgba(200, 234, 232, 0.22);
+    }
+    .aurora-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .aurora-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #7CE8D5;
+      background: rgba(124, 232, 213, 0.14);
+      border: 1px solid rgba(124, 232, 213, 0.35);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 58px;
+      text-align: center;
+    }
+    .aurora-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .aurora-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C8EAE8;
+    }
+    .aurora-unit {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .aurora-right {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+    .aurora-phase {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.13);
+      color: #E7F4F3;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .aurora-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.45;
+    }
+
+    /* 4. Interactive Daily Route Map */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 38px;
+      scroll-margin-top: 68px;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .map-reset-btn {
+      background: var(--badge-bg);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .map-reset-btn:hover,
+    .map-reset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #day-route-map {
+      width: 100%;
+      height: 360px;
+      background: #E6F0F5;
+      z-index: 1;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 13px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 35, 46, 0.35);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 35, 46, 0.18);
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .popup-time {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .popup-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 5. Chronological Timeline Chapters */
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 24px;
+      width: 2px;
+      background: var(--border);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 52px;
+      scroll-margin-top: 68px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .gps-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .chapter-lead {
+      color: var(--text);
+      font-size: 0.98rem;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+    .chapter-lead strong {
+      color: var(--primary);
+    }
+
+    /* 6. Photo Grids */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .photo-grid:last-child { margin-bottom: 0; }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-asym { grid-template-columns: 1.35fr 1fr; }
+
+    .photo-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .photo-frame {
+      width: 100%;
+      overflow: hidden;
+      background: #14191F;
+    }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+    .photo-meta {
+      padding: 13px 16px 15px;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 7. Swipeable Carousels */
+    .carousel-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .carousel-card:last-child { margin-bottom: 0; }
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .carousel-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .carousel-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .carousel-counter {
+      flex-shrink: 0;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .carousel-viewport {
+      position: relative;
+      background: #14191F;
+    }
+    .carousel-slide {
+      display: none;
+    }
+    .carousel-slide.active {
+      display: block;
+    }
+    .carousel-stage {
+      width: 100%;
+      height: clamp(280px, 52vw, 490px);
+      background: #14191F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .carousel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .carousel-caption {
+      background: var(--surface);
+      padding: 14px 18px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .carousel-nav {
+      position: absolute;
+      top: clamp(120px, 23vw, 225px);
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 35, 46, 0.72);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+      z-index: 3;
+    }
+    .carousel-nav:hover {
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .carousel-nav.prev { left: 12px; }
+    .carousel-nav.next { right: 12px; }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px 14px;
+      background: var(--surface);
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    /* 8. Ad-Free Video Card */
+    .video-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: 22px;
+      margin-bottom: 22px;
+    }
+    .video-card:last-child { margin-bottom: 0; }
+    .video-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .video-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .video-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .video-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .video-poster {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #14191F;
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.34) 0%, rgba(15, 35, 46, 0.72) 100%), url('images/day-3/00-harbor-cruise-video-poster.jpg');
+      background-size: cover;
+      background-position: center;
+      text-decoration: none;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .video-poster-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      gap: 12px;
+      transition: background 0.22s ease;
+    }
+    .video-poster:hover .video-poster-inner {
+      background: rgba(15, 35, 46, 0.22);
+    }
+    .video-play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 4px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .video-poster:hover .video-play-btn {
+      transform: scale(1.08);
+      background: #36918E;
+    }
+    .video-poster-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      max-width: 540px;
+    }
+    .video-poster-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+    }
+    .video-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .video-footer a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .video-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* 9. Styled Traveler Thought Boxes */
+    .thoughts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+      margin-bottom: 22px;
+    }
+    .thoughts-grid.single { grid-template-columns: 1fr; }
+    .thoughts-grid:last-child { margin-bottom: 0; }
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .thought-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .thought-author {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .thought-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .thought-body {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.58;
+    }
+
+    /* 10. Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 20, 27, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lb-close:hover { background: var(--accent); }
+    .lb-counter {
+      position: absolute;
+      top: 22px;
+      left: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .lb-img {
+      max-width: calc(100vw - 110px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+    .lb-nav {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-nav:hover { background: var(--accent); }
+    .lb-caption {
+      max-width: 760px;
+      text-align: center;
+      color: #FFFFFF;
+      margin-top: 16px;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .lb-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* 11. Footer Navigation */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 768px) {
+      .stats-strip { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-asym, .thoughts-grid { grid-template-columns: 1fr; }
+      .zoom-hint { display: none; }
+      .timeline { padding-left: 24px; }
+      .timeline::before { left: 6px; }
+      .chapter-dot { left: -24px; width: 12px; height: 12px; }
+      #day-route-map { height: 290px; }
+      .carousel-stage { height: 320px; }
+      .carousel-nav { top: 160px; width: 34px; height: 34px; font-size: 0.92rem; }
+      .lb-img { max-width: calc(100vw - 28px); max-height: 68vh; }
+      .lb-nav { position: absolute; bottom: -56px; }
+      .lb-nav.prev { left: calc(50% - 54px); }
+      .lb-nav.next { right: calc(50% - 54px); }
+      .lb-caption { margin-top: 66px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="../index.html">&larr; All Books</a>
+        <a class="trip-brand" href="index.html">Norway Winter Adventure &middot; 2024&ndash;2025</a>
+      </div>
+      <div class="arc-stops" aria-label="Trip route stages">
+        <a class="arc-stop active" href="day-1.html">Bergen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-4.html">Fl&aring;m</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-6.html">Oslo</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-10.html">R&oslash;ros &amp; Savalen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-14.html">Troms&oslash;</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-16.html">Alta</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Norway &middot; Day 03 &middot; Dec 15, 2024</span>
+      <h1>Harbor Mist, Forbidden Sweaters, &amp; Three Flights of Stairs</h1>
+      <p class="hero-subtitle">While a persistent vacation travel bug kept Kyle curled up in bed, Leana, Gary, and Pauline braved Bergen&rsquo;s rainy harbor on a small cruise boat, delivered a fish-market salmon sushi care package, rode the train to a locked Sunday sweater factory in Dale, and hauled Egon dinner up three flights of spiral stairs.</p>
+      <div class="route-pills">
+        <span class="route-pill">Torget 1B Sickbed</span>
+        <span class="route-pill">Bergen Harbor Cruise</span>
+        <span class="route-pill">Fish Market Salmon Sushi</span>
+        <span class="route-pill">Dale of Norway Factory Outlet</span>
+        <span class="route-pill">Bergen Station &amp; Egon Dinner</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Window</span>
+          <span class="stat-value">Dec 15 &middot; 9:27 AM&ndash;Evening</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">Torget 1B Airbnb, Bergen</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation Bar -->
+  <nav class="sticky-nav" aria-label="Day 3 chapters">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#ch-cruise">1. Harbor Cruise &amp; Sushi</a>
+        <a class="chapter-link" href="#ch-dale">2. Dale of Norway Outlet</a>
+        <a class="chapter-link" href="#ch-return">3. Bergen Station &amp; Egon</a>
+      </div>
+      <div class="zoom-hint">&#128269; Tap any photo to zoom</div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Northern Lights Tracker -->
+    <aside class="aurora-banner" id="aurora-tracker" aria-label="Northern Lights sighting counter">
+      <div class="aurora-left">
+        <span class="aurora-number">3</span>
+        <div class="aurora-text-group">
+          <span class="aurora-label">&#10024; Northern Lights Tracker</span>
+          <span class="aurora-unit">Days Without a Northern Lights Sighting</span>
+        </div>
+      </div>
+      <div class="aurora-right">
+        <span class="aurora-phase">Part 1 &middot; Christmas Wonderland &middot; Bergen</span>
+        <p class="aurora-sub">Counting up each day since landing in Norway&hellip; Will we ever catch the northern lights dancing across the sky?</p>
+      </div>
+    </aside>
+
+    <!-- 4. Interactive Daily Route Map -->
+    <section class="map-card" id="route-map" aria-label="Day 3 interactive route map">
+      <div class="map-header">
+        <div>
+          <div class="map-title">Day 3 Route Map &middot; Bergen Harbor &amp; Dale Excursion</div>
+          <div class="map-sub">Click any numbered pin or stop below to inspect timestamps and open in Google Maps</div>
+        </div>
+        <div class="map-controls">
+          <button type="button" id="map-btn-street" class="map-reset-btn active" onclick="setMapBasemap('street')">Street</button>
+          <button type="button" id="map-btn-topo" class="map-reset-btn" onclick="setMapBasemap('topo')">Topo</button>
+          <button type="button" class="map-reset-btn" onclick="resetMapView()">Reset View</button>
+        </div>
+      </div>
+      <div id="day-route-map"></div>
+      <div class="map-stops-bar">
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num">1</span>Torget 1B Airbnb</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num">2</span>Bergen Harbor Cruise</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num">3</span>Bergen Station</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num">4</span>Dale of Norway Outlet</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(4)"><span class="pill-num">5</span>Egon Restaurant</button>
+      </div>
+    </section>
+
+    <!-- 5. Chronological Timeline Chapters -->
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-cruise">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">9:27 AM &ndash; 11:45 AM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.39444,5.32319" target="_blank" rel="noopener">&#128205; Bergen Harbor &amp; Waterfront</a>
+        </div>
+        <h2>The Vacation Bug &amp; a Misty Harbor Cruise</h2>
+        <p class="chapter-lead">
+          Day three arrived with a familiar curse. After arming Leana with the trusty Fujifilm X-T4, Kyle stayed curled up in bed while Leana, Gary, and Pauline headed down to the pier for a little harbor cruise on a small sightseeing boat. Cozy tables and warm beverages inside the cabin sheltered everyone from the steady Bergen rain as the boat glided past the three-masted tall ship <strong>Statsraad Lehmkuhl</strong> and the fog-draped wooden gables of <strong>Bryggen</strong>. Afterward, Leana swung back to Torget 1B with a care package of fresh Norwegian sushi packed with bright orange salmon straight from the local fish market—devoured immediately before Kyle curled right back up under the covers.
+        </p>
+
+        <div class="thoughts-grid single">
+          <aside class="thought-box">
+            <div class="thought-header">
+              <span class="thought-author">Kyle&rsquo;s Thoughts</span>
+              <span class="thought-tag">The Vacation Bug</span>
+            </div>
+            <p class="thought-body">Whenever I go on vacation, I catch a travel bug. It happened in Peru, France, New Zealand, Germany, Alaska, and, now, Norway. It is a special kind of illness that starts the moment I leave the plane and persists for at least a week, making me slightly sniffly, a little extra tired, and with a desire to take at least one day curled up in bed. Today was that day for me!</p>
+          </aside>
+        </div>
+
+        <div class="photo-grid grid-3">
+          <figure class="photo-card" onclick="openLightbox(0)" tabindex="0" role="button" aria-label="Zoom: Tall Ship Statsraad Lehmkuhl in Bergen Harbor" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(0);}">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-3/01-harbor-tall-ship-statsraad-lehmkuhl.jpg" data-lb-id="0" alt="Tall Ship Statsraad Lehmkuhl in Bergen Harbor" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Tall Ship Statsraad Lehmkuhl</div>
+              <div class="photo-caption">Bergen&rsquo;s storied three-masted barque moored along the foggy waterfront during the morning harbor cruise.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(1)" tabindex="0" role="button" aria-label="Zoom: Bryggen's Historic Wharf From the Water" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-3/02-bryggen-wharf-from-harbor.jpg" data-lb-id="1" alt="Bryggen's Historic Wharf From the Water" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Bryggen From the Water</div>
+              <div class="photo-caption">Colorful gabled storefronts lining V&aring;gen harbor beneath low mist clinging to Mount Fl&oslash;yen.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(2)" tabindex="0" role="button" aria-label="Zoom: Bergen Waterfront Through the Rain" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(2);}">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-3/03-bergen-waterfront-in-the-mist.jpg" data-lb-id="2" alt="Bergen Waterfront Through the Rain" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Shelter From the Rain</div>
+              <div class="photo-caption">Warm cabin reflections framing damp stone quays and fog-shrouded hillsides out on the harbor.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-grid grid-asym">
+          <figure class="photo-card" onclick="openLightbox(4)" tabindex="0" role="button" aria-label="Zoom: Fresh Norwegian Salmon Sushi Care Package" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(4);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-3/05-fresh-norwegian-salmon-sushi.jpg" data-lb-id="4" alt="Fresh Norwegian Salmon Sushi Care Package" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Fish Market Salmon Sushi Care Package</div>
+              <div class="photo-caption">Bright orange Norwegian salmon nigiri, maki rolls, and fish-shaped soy sauce bottles delivered straight from the fish market to Kyle&rsquo;s sickbed.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(3)" tabindex="0" role="button" aria-label="Zoom: Rain-Slicked Cobblestones in Downtown Bergen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(3);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-3/04-walking-rainy-bergen-streets.jpg" data-lb-id="3" alt="Rain-Slicked Cobblestones in Downtown Bergen" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Rain-Slicked Bergen Streets</div>
+              <div class="photo-caption">Pauline and Leana striding across wet cobblestones as low clouds rolled down the hillside.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Mobile-Friendly Drive Video Launch Card -->
+        <div class="video-card">
+          <div class="video-header">
+            <div>
+              <div class="video-heading">Gliding Past Statsraad Lehmkuhl &amp; Bryggen</div>
+              <div class="video-sub">Captured from inside the warm cabin during Sunday morning&rsquo;s misty harbor cruise</div>
+            </div>
+            <span class="video-badge">Video Clip &middot; 0:25</span>
+          </div>
+          <a class="video-poster" href="https://drive.google.com/file/d/1eXFFUy5em76tLZkejmMbWV2d5BvG0RZK/view" target="_blank" rel="noopener" aria-label="Watch video: Gliding Past Statsraad Lehmkuhl and Bryggen">
+            <div class="video-poster-inner">
+              <div class="video-play-btn" aria-hidden="true">&#9654;</div>
+              <div class="video-poster-title">Gliding Past Statsraad Lehmkuhl &amp; Bryggen</div>
+              <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
+            </div>
+          </a>
+          <div class="video-footer">
+            <span>Opens directly in Google Drive for smooth playback on phones &amp; desktop</span>
+            <a href="https://drive.google.com/file/d/1eXFFUy5em76tLZkejmMbWV2d5BvG0RZK/view" target="_blank" rel="noopener">Watch in Google Drive &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-dale">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">12:45 PM &ndash; 2:45 PM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.58619,5.81865" target="_blank" rel="noopener">&#128205; Dale of Norway Factory Outlet, Dale</a>
+        </div>
+        <h2>The Train to Dale &amp; Forbidden Woolen Delights</h2>
+        <p class="chapter-lead">
+          With Kyle safely tucked back into bed after his salmon sushi lunch, Leana, Gary, and Pauline boarded a regional Vy train at <strong>Bergen Station</strong> for a quick one-hour ride through misty valleys and steep fjord walls to the tiny village of <strong>Dale</strong>. Home to one pizza parlor, one caf&eacute;, and one sit-down restaurant, the station exists largely to serve workers and sweater pilgrims visiting the <strong>Dale of Norway</strong> factory, museum, and outlet. Yet arriving on a Sunday in December offered an immediate reminder that Norway takes its Christmas season seriously: the station was eerily quiet, the factory doors were locked tight, and the only soul on duty was a lone wooden troll standing sentry beside windows lined with sweaters as far as the eye could see—a treasure trove of forbidden woolen delights that foiled Gary&rsquo;s sweater hunt once again.
+        </p>
+
+        <!-- Carousel: Dale of Norway Factory & Museum Excursion -->
+        <div class="carousel-card" id="carousel-dale" data-total="7" data-current="0">
+          <div class="carousel-header">
+            <div>
+              <div class="carousel-heading">Sunday Excursion to Dale of Norway</div>
+              <div class="carousel-sub">From Bergen Station&rsquo;s holiday lights to the locked Fabrikkutsalg doors in Dale</div>
+            </div>
+            <span class="carousel-counter" id="carousel-dale-counter">1 / 7</span>
+          </div>
+          <div class="carousel-viewport">
+            <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-dale', -1)">&#10094;</button>
+            <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-dale', 1)">&#10095;</button>
+
+            <div class="carousel-slide active">
+              <div class="carousel-stage" onclick="openLightbox(5)">
+                <img src="images/day-3/06-bergen-station-christmas-lights-1.jpg" data-lb-id="5" alt="Festive Lights at Bergen Station" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Festive Lights at Bergen Station</div>
+                <div class="photo-caption">Leana, Gary, and Pauline posing behind the illuminated golden BERGEN letters beneath the arched glass roof of Bergen stasjon.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(6)">
+                <img src="images/day-3/07-bergen-station-christmas-lights-2.jpg" data-lb-id="6" alt="Heart of Bergen Before the Train to Dale" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Heart of Bergen Before Departure</div>
+                <div class="photo-caption">Gathering inside the glowing wire heart between sparkling Christmas trees while the Vy regional train waited on Track 2.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(7)">
+                <img src="images/day-3/08-dale-station-footpath-in-fog.jpg" data-lb-id="7" alt="Arrival in Foggy Dale" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Arrival in Foggy Dale</div>
+                <div class="photo-caption">Walking the rain-slicked footpath beside the tracks after the one-hour train ride into the quiet mountain valley of Dale.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(8)">
+                <img src="images/day-3/09-dale-of-norway-factory-outlet-exterior.jpg" data-lb-id="8" alt="Dale of Norway Factory Outlet" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Dale of Norway Factory Outlet</div>
+                <div class="photo-caption">The crisp white Dale of Norway Factory Outlet tower set against steep, mist-draped cliffs in the village of Dale.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(9)">
+                <img src="images/day-3/10-dale-fabrikkutsalg-in-the-mist.jpg" data-lb-id="9" alt="Fabrikkutsalg & Curved Factory Roofs" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Fabrikkutsalg &amp; Curved Factory Roofs</div>
+                <div class="photo-caption">Stepping across the rain-slicked courtyard toward the Fabrikkutsalg entrance—only to discover the factory doors locked tight for Sunday.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(10)">
+                <img src="images/day-3/11-wooden-troll-sentry-at-locked-doors.jpg" data-lb-id="10" alt="Lone Wooden Troll on Sunday Guard Duty" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Lone Wooden Troll on Sunday Guard Duty</div>
+                <div class="photo-caption">A carved wooden troll standing watch beside the locked glass doors while racks of intricate Norwegian wool sweaters gleamed just inside.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(11)">
+                <img src="images/day-3/12-dale-factory-outlet-storefront.jpg" data-lb-id="11" alt="Window-Shopping Forbidden Woolen Delights" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Window-Shopping Forbidden Woolen Delights</div>
+                <div class="photo-caption">Peering through the spotless Fabrikkutsalg storefront at walls lined with patterned knitwear—so close, yet locked away for the Sunday holiday.</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-dale', 0)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-dale', 1)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-dale', 2)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-dale', 3)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-dale', 4)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 6" onclick="carouselGo('carousel-dale', 5)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 7" onclick="carouselGo('carousel-dale', 6)"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-return">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">3:30 PM &ndash; Evening CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.39028,5.33333" target="_blank" rel="noopener">&#128205; Bergen Station</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.39535,5.32578" target="_blank" rel="noopener">&#128205; Egon Restaurant</a>
+        </div>
+        <h2>Back to Bergen, Egon Takeout, &amp; All Three Flights of Stairs</h2>
+        <p class="chapter-lead">
+          A quick 45-minute ride back through the same scenic Norwegian countryside returned the Hardgraves to <strong>Bergen Station</strong> just as blue twilight settled over the glass-vaulted platforms. Leana checked on the status of our tickets for tomorrow&rsquo;s early train voyage to <strong>Voss</strong> before everyone walked back under glowing overhead street lights to pick up dinner from <strong>Egon</strong> beneath the brick arches of Kj&oslash;ttbasaren. Carrying dinner back to the room meant tackling all <strong>three flights of spiral stairs</strong> once again—and turning in early ahead of a very early start tomorrow morning.
+        </p>
+
+        <div class="photo-grid grid-3">
+          <figure class="photo-card" onclick="openLightbox(12)" tabindex="0" role="button" aria-label="Zoom: Back at Bergen Station on the Vy Train" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(12);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-3/13-vy-train-back-at-bergen-station.jpg" data-lb-id="12" alt="Back at Bergen Station on the Vy Train" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Back at Bergen Station</div>
+              <div class="photo-caption">Returning on the green Vy regional train at dusk, right before checking our tickets for Monday&rsquo;s early departure to Voss.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(13)" tabindex="0" role="button" aria-label="Zoom: Twilight Walk Under Bergen's Fairy Lights" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-3/14-twilight-stroll-back-to-torget.jpg" data-lb-id="13" alt="Twilight Walk Under Bergen's Fairy Lights" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Twilight Walk Under Fairy Lights</div>
+              <div class="photo-caption">Pauline and Leana strolling down a glistening Bergen lane beneath warm holiday lights at blue hour.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(14)" tabindex="0" role="button" aria-label="Zoom: Egon Restaurant Beneath Historic Kjøttbasaren" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(14);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-3/15-egon-restaurant-and-starbucks-facade.jpg" data-lb-id="14" alt="Egon Restaurant Beneath Historic Kjøttbasaren" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Dinner Pickup at Egon</div>
+              <div class="photo-caption">Picking up a warm takeout dinner at Egon beneath Kj&oslash;ttbasaren&rsquo;s brick arches before carrying it up all three flights of spiral stairs.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 11. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Norway Winter Adventure &middot; Day 3</strong> &mdash; Bergen &amp; Dale, Norway &middot; December 15, 2024
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="day-2.html">&larr; Previous Day</a>
+        <a class="footer-pill" href="index.html">Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-4.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <span class="lb-counter" id="lb-counter">1 / 15</span>
+    <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#10094;</button>
+      <img class="lb-img" id="lb-img" src="" alt="">
+      <button type="button" class="lb-nav next" aria-label="Next photo" onclick="stepLightbox(1)">&#10095;</button>
+    </div>
+    <div class="lb-caption">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+    </div>
+  </div>
+
+  <script>
+    const LIGHTBOX_META = [{"title": "Tall Ship Statsraad Lehmkuhl in Bergen Harbor", "caption": "Passing Bergen's storied three-masted barque moored along the foggy waterfront during the morning harbor cruise."}, {"title": "Bryggen's Historic Wharf From the Water", "caption": "Gabled timber storefronts and docked boats lining V\u00e5gen harbor beneath low mist clinging to Mount Fl\u00f8yen."}, {"title": "Bergen Waterfront Through the Rain", "caption": "Warm window reflections framing the damp stone quays and fog-shrouded hillsides from inside the boat cabin."}, {"title": "Rain-Slicked Cobblestones in Downtown Bergen", "caption": "Pauline and Leana striding across wet Bergen streets toward V\u00e5gsallmenningen with mist swallowing the hillside ahead."}, {"title": "Fresh Norwegian Salmon Sushi Care Package", "caption": "Bright orange Norwegian salmon nigiri, maki rolls, and fish-shaped soy sauce bottles delivered straight from the fish market to Kyle's sickbed."}, {"title": "Festive Lights at Bergen Station", "caption": "Leana, Gary, and Pauline posing behind the illuminated golden BERGEN letters beneath the arched glass roof of Bergen stasjon."}, {"title": "Heart of Bergen Before the Train to Dale", "caption": "Gathering inside the glowing wire heart between sparkling Christmas trees while the Vy regional train waited on Track 2."}, {"title": "Arrival in Foggy Dale", "caption": "Walking the rain-slicked footpath beside the tracks after the one-hour train ride into the quiet mountain valley of Dale."}, {"title": "Dale of Norway Factory Outlet", "caption": "The crisp white Dale of Norway Factory Outlet tower set against steep, mist-draped cliffs in the village of Dale."}, {"title": "Fabrikkutsalg & Curved Factory Roofs", "caption": "Stepping across the rain-slicked courtyard toward the Fabrikkutsalg entrance\u2014only to discover the factory doors locked tight for Sunday."}, {"title": "Lone Wooden Troll on Sunday Guard Duty", "caption": "A carved wooden troll standing watch beside the locked glass doors while racks of intricate Norwegian wool sweaters gleamed just inside."}, {"title": "Window-Shopping Forbidden Woolen Delights", "caption": "Peering through the spotless Fabrikkutsalg storefront at walls lined with patterned knitwear\u2014so close, yet locked away for the Sunday holiday."}, {"title": "Back at Bergen Station on the Vy Train", "caption": "Returning to Bergen's vaulted station after the 45-minute ride back through the countryside, ready to double-check Monday's tickets to Voss."}, {"title": "Twilight Walk Under Bergen's Fairy Lights", "caption": "Pauline and Leana walking down a glistening Bergen lane beneath overhead strands of warm holiday lights at dusk."}, {"title": "Egon Restaurant Beneath Historic Kj\u00f8ttbasaren", "caption": "Picking up a hearty takeout dinner from Egon below the brick arches of Kj\u00f8ttbasaren before hauling everything up all three flights of spiral stairs."}];
+    const MAP_STOPS = [{"num": 1, "name": "Torget 1B Airbnb", "time": "9:27 AM & Evening CET", "lat": 60.39458, "lng": 5.32641, "note": "Harborfront basecamp where Kyle stayed curled up fighting the travel bug while Leana, Gary, and Pauline explored.", "chapter": "#ch-cruise"}, {"num": 2, "name": "Bergen Harbor Pier & Cruise", "time": "9:34 AM \u2013 11:24 AM CET", "lat": 60.39444, "lng": 5.32319, "note": "Small-boat harbor cruise past Statsraad Lehmkuhl and Bryggen's misty waterfront, followed by fresh fish-market salmon sushi.", "chapter": "#ch-cruise"}, {"num": 3, "name": "Bergen Station (Bergen stasjon)", "time": "Midday & Afternoon CET", "lat": 60.39028, "lng": 5.33333, "note": "Catching the regional Vy train east to Dale\u2014and later confirming tickets for Monday's early departure to Voss.", "chapter": "#ch-dale"}, {"num": 4, "name": "Dale of Norway Factory Outlet", "time": "Early Afternoon CET", "lat": 60.58619, "lng": 5.81865, "note": "One-hour scenic train ride to Dale, where a lone wooden troll guarded the locked Sunday doors to a treasure trove of wool sweaters.", "chapter": "#ch-dale"}, {"num": 5, "name": "Egon Restaurant (Kj\u00f8ttbasaren)", "time": "Evening CET", "lat": 60.39535, "lng": 5.32578, "note": "Takeout dinner picked up under the glowing arches of Kj\u00f8ttbasaren and carried up all three flights of spiral stairs.", "chapter": "#ch-return"}];
+    let lbIndex = 0;
+
+    // Interactive Leaflet Route Map (Esri Street default + Topo toggle)
+    let routeMap = null;
+    let mapMarkers = [];
+    let routeBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initRouteMap() {
+      if (typeof L === 'undefined') return;
+      routeMap = L.map('day-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(routeMap);
+
+      const latLngs = [];
+      MAP_STOPS.forEach((stop) => {
+        const ll = [stop.lat, stop.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin">' + stop.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + stop.lat + ',' + stop.lng;
+        const popupHtml =
+          '<div class="popup-time">' + stop.time + '</div>' +
+          '<div class="popup-title">' + stop.num + '. ' + stop.name + '</div>' +
+          '<div class="popup-note">' + stop.note + '</div>' +
+          '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(routeMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+
+      L.polyline(latLngs, {
+        color: '#2E7D7B',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '7, 7'
+      }).addTo(routeMap);
+
+      routeBounds = L.latLngBounds(latLngs);
+      routeMap.fitBounds(routeBounds, { padding: [36, 36] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!routeMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) routeMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(routeMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!routeMap || !mapMarkers[index]) return;
+      const stop = MAP_STOPS[index];
+      routeMap.setView([stop.lat, stop.lng], 14, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!routeMap || !routeBounds) return;
+      routeMap.closePopup();
+      routeMap.fitBounds(routeBounds, { padding: [36, 36], animate: true });
+    }
+
+    initRouteMap();
+
+    // Carousels
+    function carouselGo(id, index) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const total = parseInt(el.dataset.total, 10);
+      const next = ((index % total) + total) % total;
+      el.dataset.current = String(next);
+      el.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === next));
+      el.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === next));
+      const counter = document.getElementById(id + '-counter');
+      if (counter) counter.textContent = (next + 1) + ' / ' + total;
+    }
+
+    function carouselStep(id, delta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = parseInt(el.dataset.current || '0', 10);
+      carouselGo(id, cur + delta);
+    }
+
+    document.querySelectorAll('.carousel-card').forEach(card => {
+      let startX = 0;
+      const vp = card.querySelector('.carousel-viewport');
+      vp.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      vp.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) carouselStep(card.id, dx < 0 ? 1 : -1);
+      }, { passive: true });
+    });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbCounter = document.getElementById('lb-counter');
+
+    function renderLightbox() {
+      const item = LIGHTBOX_META[lbIndex];
+      const srcEl = document.querySelector('img[data-lb-id="' + lbIndex + '"]');
+      if (!item || !srcEl) return;
+      lbImg.src = srcEl.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbDesc.textContent = item.caption;
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + LIGHTBOX_META.length;
+    }
+
+    function openLightbox(index) {
+      lbIndex = ((index % LIGHTBOX_META.length) + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      lbIndex = ((lbIndex + delta) % LIGHTBOX_META.length + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+    }
+
+    lb.addEventListener('click', e => {
+      if (e.target === lb) closeLightbox();
+    });
+
+    let lbTouchX = 0;
+    lb.addEventListener('touchstart', e => { lbTouchX = e.changedTouches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - lbTouchX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  </script>
+</body>
+</html>
