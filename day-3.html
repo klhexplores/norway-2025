@@ -549,13 +549,19 @@
       font-size: clamp(1.45rem, 2.7vw, 1.95rem);
       color: var(--primary);
       line-height: 1.25;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .chapter-lead {
       color: var(--text);
       font-size: 0.98rem;
       max-width: 820px;
       margin-bottom: 22px;
+    }
+    .chapter-lead.spaced-top {
+      margin-top: 24px;
+    }
+    .chapter-lead.tight-bottom {
+      margin-bottom: 14px;
     }
     .chapter-lead strong {
       color: var(--primary);
@@ -746,14 +752,14 @@
       transform: scale(1.25);
     }
 
-    /* 8. Ad-Free Video Card */
+    /* 8. Ad-Free Video Launch Card */
     .video-card {
       background: var(--surface);
       border-radius: var(--radius);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       overflow: hidden;
-      margin-top: 22px;
+      margin-top: 18px;
       margin-bottom: 22px;
     }
     .video-card:last-child { margin-bottom: 0; }
@@ -880,8 +886,8 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-top: 22px;
-      margin-bottom: 22px;
+      margin-top: 6px;
+      margin-bottom: 20px;
     }
     .thoughts-grid.single { grid-template-columns: 1fr; }
     .thoughts-grid:last-child { margin-bottom: 0; }
@@ -1114,7 +1120,7 @@
     <div class="hero-inner">
       <span class="hero-eyebrow">Norway &middot; Day 03 &middot; Dec 15, 2024</span>
       <h1>Harbor Mist, Forbidden Sweaters, &amp; Three Flights of Stairs</h1>
-      <p class="hero-subtitle">While a persistent vacation travel bug kept Kyle curled up in bed, Leana, Gary, and Pauline braved Bergen&rsquo;s rainy harbor on a small cruise boat, delivered a fish-market salmon sushi care package, rode the train to a locked Sunday sweater factory in Dale, and hauled Egon dinner up three flights of spiral stairs.</p>
+      <p class="hero-subtitle">While a persistent &ldquo;Vacation Bug&rdquo; kept Kyle curled up in bed, Leana, Gary, and Pauline braved Bergen&rsquo;s rainy harbor on a small cruise boat, delivered a fish-market salmon sushi care package, rode the train to a locked Sunday sweater factory in Dale, and hauled Egon dinner up three flights of spiral stairs.</p>
       <div class="route-pills">
         <span class="route-pill">Torget 1B Sickbed</span>
         <span class="route-pill">Bergen Harbor Cruise</span>
@@ -1124,8 +1130,8 @@
       </div>
       <div class="stats-strip">
         <div class="stat-item">
-          <span class="stat-label">Window</span>
-          <span class="stat-value">Dec 15 &middot; 9:27 AM&ndash;Evening</span>
+          <span class="stat-label">Date</span>
+          <span class="stat-value">Sunday, December 15, 2024</span>
         </div>
         <div class="stat-item">
           <span class="stat-label">Travelers</span>
@@ -1174,7 +1180,7 @@
       <div class="map-header">
         <div>
           <div class="map-title">Day 3 Route Map &middot; Bergen Harbor &amp; Dale Excursion</div>
-          <div class="map-sub">Click any numbered pin or stop below to inspect timestamps and open in Google Maps</div>
+          <div class="map-sub">Click any numbered pin or stop below to inspect notes and open in Google Maps</div>
         </div>
         <div class="map-controls">
           <button type="button" id="map-btn-street" class="map-reset-btn active" onclick="setMapBasemap('street')">Street</button>
@@ -1199,23 +1205,24 @@
       <section class="chapter" id="ch-cruise">
         <span class="chapter-dot" aria-hidden="true"></span>
         <div class="chapter-meta">
-          <span class="time-badge">9:27 AM &ndash; 11:45 AM CET</span>
+          <span class="time-badge">Morning</span>
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.39444,5.32319" target="_blank" rel="noopener">&#128205; Bergen Harbor &amp; Waterfront</a>
         </div>
-        <h2>The Vacation Bug &amp; a Misty Harbor Cruise</h2>
-        <p class="chapter-lead">
-          Day three arrived with a familiar curse. After arming Leana with the trusty Fujifilm X-T4, Kyle stayed curled up in bed while Leana, Gary, and Pauline headed down to the pier for a little harbor cruise on a small sightseeing boat. Cozy tables and warm beverages inside the cabin sheltered everyone from the steady Bergen rain as the boat glided past the three-masted tall ship <strong>Statsraad Lehmkuhl</strong> and the fog-draped wooden gables of <strong>Bryggen</strong>. Afterward, Leana swung back to Torget 1B with a care package of fresh Norwegian sushi packed with bright orange salmon straight from the local fish market—devoured immediately before Kyle curled right back up under the covers.
-        </p>
+        <h2>The &ldquo;Vacation Bug&rdquo; &amp; a Misty Harbor Cruise</h2>
 
         <div class="thoughts-grid single">
           <aside class="thought-box">
             <div class="thought-header">
               <span class="thought-author">Kyle&rsquo;s Thoughts</span>
-              <span class="thought-tag">The Vacation Bug</span>
+              <span class="thought-tag">The &ldquo;Vacation Bug&rdquo;</span>
             </div>
-            <p class="thought-body">Whenever I go on vacation, I catch a travel bug. It happened in Peru, France, New Zealand, Germany, Alaska, and, now, Norway. It is a special kind of illness that starts the moment I leave the plane and persists for at least a week, making me slightly sniffly, a little extra tired, and with a desire to take at least one day curled up in bed. Today was that day for me!</p>
+            <p class="thought-body">A pernicious travel bug lurks in the jetstream, and it leaps at every opportunity to hitch a ride in my respiratory system whenever I go on vacation. It happened in Peru, France, New Zealand, Germany, Alaska, and, now, Norway. It is a special kind of illness that starts the moment I leave the plane and persists for at least a week, making me slightly sniffly, a little extra tired, and with a desire to take at least one day curled up in bed. Today was that day for me!</p>
           </aside>
         </div>
+
+        <p class="chapter-lead">
+          With the infamous travel bug striking Kyle down for the day, he armed Leana with his trusty Fujifilm X-T4, and curled up in bed, wishing Leana, Gary, and Pauline a bon voyage as they headed down to the pier for a little harbor cruise on a small sightseeing boat. Cozy tables and warm beverages inside the cabin sheltered everyone from the steady Bergen rain as the boat glided past the three-masted tall ship <strong>Statsraad Lehmkuhl</strong> and the fog-draped wooden gables of <strong>Bryggen</strong>.
+        </p>
 
         <div class="photo-grid grid-3">
           <figure class="photo-card" onclick="openLightbox(0)" tabindex="0" role="button" aria-label="Zoom: Tall Ship Statsraad Lehmkuhl in Bergen Harbor" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(0);}">
@@ -1249,36 +1256,14 @@
           </figure>
         </div>
 
-        <div class="photo-grid grid-asym">
-          <figure class="photo-card" onclick="openLightbox(4)" tabindex="0" role="button" aria-label="Zoom: Fresh Norwegian Salmon Sushi Care Package" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(4);}">
-            <div class="photo-frame ratio-4-3">
-              <img src="images/day-3/05-fresh-norwegian-salmon-sushi.jpg" data-lb-id="4" alt="Fresh Norwegian Salmon Sushi Care Package" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="photo-meta">
-              <div class="photo-title">Fish Market Salmon Sushi Care Package</div>
-              <div class="photo-caption">Bright orange Norwegian salmon nigiri, maki rolls, and fish-shaped soy sauce bottles delivered straight from the fish market to Kyle&rsquo;s sickbed.</div>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card" onclick="openLightbox(3)" tabindex="0" role="button" aria-label="Zoom: Rain-Slicked Cobblestones in Downtown Bergen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(3);}">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-3/04-walking-rainy-bergen-streets.jpg" data-lb-id="3" alt="Rain-Slicked Cobblestones in Downtown Bergen" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="photo-meta">
-              <div class="photo-title">Rain-Slicked Bergen Streets</div>
-              <div class="photo-caption">Pauline and Leana striding across wet cobblestones as low clouds rolled down the hillside.</div>
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- Mobile-Friendly Drive Video Launch Card -->
+        <!-- Mobile-Friendly Drive Video Launch Card directly beneath the 3 cruise images -->
         <div class="video-card">
           <div class="video-header">
             <div>
               <div class="video-heading">Gliding Past Statsraad Lehmkuhl &amp; Bryggen</div>
               <div class="video-sub">Captured from inside the warm cabin during Sunday morning&rsquo;s misty harbor cruise</div>
             </div>
-            <span class="video-badge">Video Clip &middot; 0:25</span>
+            <span class="video-badge">Video Clip</span>
           </div>
           <a class="video-poster" href="https://drive.google.com/file/d/1eXFFUy5em76tLZkejmMbWV2d5BvG0RZK/view" target="_blank" rel="noopener" aria-label="Watch video: Gliding Past Statsraad Lehmkuhl and Bryggen">
             <div class="video-poster-inner">
@@ -1292,13 +1277,39 @@
             <a href="https://drive.google.com/file/d/1eXFFUy5em76tLZkejmMbWV2d5BvG0RZK/view" target="_blank" rel="noopener">Watch in Google Drive &rarr;</a>
           </div>
         </div>
+
+        <p class="chapter-lead spaced-top">
+          After stepping off the boat, Leana braved all three flights of that narrow spiral staircase to drop off a midday care package for Kyle in his illness: fresh Norwegian sushi loaded with bright orange salmon straight from the <strong>famous Bergen Fish Market</strong>, seasoned with extra love since she brought it up for him—devoured immediately before Kyle curled right back up under the covers.
+        </p>
+
+        <div class="photo-grid grid-asym">
+          <figure class="photo-card" onclick="openLightbox(3)" tabindex="0" role="button" aria-label="Zoom: Fresh Norwegian Salmon Sushi Care Package" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(3);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-3/05-fresh-norwegian-salmon-sushi.jpg" data-lb-id="3" alt="Fresh Norwegian Salmon Sushi Care Package" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Fish Market Salmon Sushi Care Package</div>
+              <div class="photo-caption">Bright orange Norwegian salmon nigiri, maki rolls, and fish-shaped soy sauce bottles carried up the spiral stairs from the famous Bergen Fish Market to Kyle&rsquo;s sickbed.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(4)" tabindex="0" role="button" aria-label="Zoom: Rain-Slicked Cobblestones in Downtown Bergen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(4);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-3/04-walking-rainy-bergen-streets.jpg" data-lb-id="4" alt="Rain-Slicked Cobblestones in Downtown Bergen" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Rain-Slicked Bergen Streets</div>
+              <div class="photo-caption">Pauline and Leana striding across wet cobblestones as low clouds rolled down the hillside.</div>
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <!-- Chapter 2 -->
       <section class="chapter" id="ch-dale">
         <span class="chapter-dot" aria-hidden="true"></span>
         <div class="chapter-meta">
-          <span class="time-badge">12:45 PM &ndash; 2:45 PM CET</span>
+          <span class="time-badge">Early Afternoon</span>
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.58619,5.81865" target="_blank" rel="noopener">&#128205; Dale of Norway Factory Outlet, Dale</a>
         </div>
         <h2>The Train to Dale &amp; Forbidden Woolen Delights</h2>
@@ -1345,7 +1356,7 @@
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">Arrival in Foggy Dale</div>
-                <div class="photo-caption">Walking the rain-slicked footpath beside the tracks after the one-hour train ride into the quiet mountain valley of Dale.</div>
+                <div class="photo-caption">Gary and Pauline walking the rain-slicked footpath beside the tracks after the one-hour train ride into the quiet mountain valley of Dale.</div>
               </div>
             </div>
 
@@ -1371,21 +1382,21 @@
 
             <div class="carousel-slide">
               <div class="carousel-stage" onclick="openLightbox(10)">
-                <img src="images/day-3/11-wooden-troll-sentry-at-locked-doors.jpg" data-lb-id="10" alt="Lone Wooden Troll on Sunday Guard Duty" loading="lazy" decoding="async">
+                <img src="images/day-3/11-dale-factory-outlet-storefront.jpg" data-lb-id="10" alt="Window-Shopping Forbidden Woolen Delights" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
-                <div class="photo-title">Lone Wooden Troll on Sunday Guard Duty</div>
-                <div class="photo-caption">A carved wooden troll standing watch beside the locked glass doors while racks of intricate Norwegian wool sweaters gleamed just inside.</div>
+                <div class="photo-title">Window-Shopping Forbidden Woolen Delights</div>
+                <div class="photo-caption">Peering through the spotless Fabrikkutsalg storefront at walls lined with patterned knitwear—so close, yet locked away for the Sunday holiday.</div>
               </div>
             </div>
 
             <div class="carousel-slide">
               <div class="carousel-stage" onclick="openLightbox(11)">
-                <img src="images/day-3/12-dale-factory-outlet-storefront.jpg" data-lb-id="11" alt="Window-Shopping Forbidden Woolen Delights" loading="lazy" decoding="async">
+                <img src="images/day-3/12-wooden-troll-sentry-at-locked-doors.jpg" data-lb-id="11" alt="Lone Wooden Troll on Sunday Guard Duty" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
-                <div class="photo-title">Window-Shopping Forbidden Woolen Delights</div>
-                <div class="photo-caption">Peering through the spotless Fabrikkutsalg storefront at walls lined with patterned knitwear—so close, yet locked away for the Sunday holiday.</div>
+                <div class="photo-title">Lone Wooden Troll on Sunday Guard Duty</div>
+                <div class="photo-caption">A carved wooden troll standing watch beside the locked glass doors while racks of intricate Norwegian wool sweaters gleamed just inside.</div>
               </div>
             </div>
           </div>
@@ -1405,13 +1416,16 @@
       <section class="chapter" id="ch-return">
         <span class="chapter-dot" aria-hidden="true"></span>
         <div class="chapter-meta">
-          <span class="time-badge">3:30 PM &ndash; Evening CET</span>
+          <span class="time-badge">Late Afternoon &amp; Evening</span>
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.39028,5.33333" target="_blank" rel="noopener">&#128205; Bergen Station</a>
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.39535,5.32578" target="_blank" rel="noopener">&#128205; Egon Restaurant</a>
         </div>
         <h2>Back to Bergen, Egon Takeout, &amp; All Three Flights of Stairs</h2>
+        <p class="chapter-lead tight-bottom">
+          A quick 45-minute ride back through the same scenic Norwegian countryside returned the Hardgraves to <strong>Bergen Station</strong> just as blue twilight settled over the glass-vaulted platforms. Leana checked on the status of our tickets for tomorrow&rsquo;s early train voyage to <strong>Voss</strong> before everyone walked back under glowing overhead street lights to pick up dinner from <strong>Egon</strong> beneath the brick arches of Kj&oslash;ttbasaren, carrying it up all <strong>three flights of spiral stairs</strong> for our dinner.
+        </p>
         <p class="chapter-lead">
-          A quick 45-minute ride back through the same scenic Norwegian countryside returned the Hardgraves to <strong>Bergen Station</strong> just as blue twilight settled over the glass-vaulted platforms. Leana checked on the status of our tickets for tomorrow&rsquo;s early train voyage to <strong>Voss</strong> before everyone walked back under glowing overhead street lights to pick up dinner from <strong>Egon</strong> beneath the brick arches of Kj&oslash;ttbasaren. Carrying dinner back to the room meant tackling all <strong>three flights of spiral stairs</strong> once again—and turning in early ahead of a very early start tomorrow morning.
+          We had an early start tomorrow morning to catch our train east—an early start I may have been a little too eager to <strong>get a jump on</strong>.
         </p>
 
         <div class="photo-grid grid-3">
@@ -1481,8 +1495,8 @@
   </div>
 
   <script>
-    const LIGHTBOX_META = [{"title": "Tall Ship Statsraad Lehmkuhl in Bergen Harbor", "caption": "Passing Bergen's storied three-masted barque moored along the foggy waterfront during the morning harbor cruise."}, {"title": "Bryggen's Historic Wharf From the Water", "caption": "Gabled timber storefronts and docked boats lining V\u00e5gen harbor beneath low mist clinging to Mount Fl\u00f8yen."}, {"title": "Bergen Waterfront Through the Rain", "caption": "Warm window reflections framing the damp stone quays and fog-shrouded hillsides from inside the boat cabin."}, {"title": "Rain-Slicked Cobblestones in Downtown Bergen", "caption": "Pauline and Leana striding across wet Bergen streets toward V\u00e5gsallmenningen with mist swallowing the hillside ahead."}, {"title": "Fresh Norwegian Salmon Sushi Care Package", "caption": "Bright orange Norwegian salmon nigiri, maki rolls, and fish-shaped soy sauce bottles delivered straight from the fish market to Kyle's sickbed."}, {"title": "Festive Lights at Bergen Station", "caption": "Leana, Gary, and Pauline posing behind the illuminated golden BERGEN letters beneath the arched glass roof of Bergen stasjon."}, {"title": "Heart of Bergen Before the Train to Dale", "caption": "Gathering inside the glowing wire heart between sparkling Christmas trees while the Vy regional train waited on Track 2."}, {"title": "Arrival in Foggy Dale", "caption": "Walking the rain-slicked footpath beside the tracks after the one-hour train ride into the quiet mountain valley of Dale."}, {"title": "Dale of Norway Factory Outlet", "caption": "The crisp white Dale of Norway Factory Outlet tower set against steep, mist-draped cliffs in the village of Dale."}, {"title": "Fabrikkutsalg & Curved Factory Roofs", "caption": "Stepping across the rain-slicked courtyard toward the Fabrikkutsalg entrance\u2014only to discover the factory doors locked tight for Sunday."}, {"title": "Lone Wooden Troll on Sunday Guard Duty", "caption": "A carved wooden troll standing watch beside the locked glass doors while racks of intricate Norwegian wool sweaters gleamed just inside."}, {"title": "Window-Shopping Forbidden Woolen Delights", "caption": "Peering through the spotless Fabrikkutsalg storefront at walls lined with patterned knitwear\u2014so close, yet locked away for the Sunday holiday."}, {"title": "Back at Bergen Station on the Vy Train", "caption": "Returning to Bergen's vaulted station after the 45-minute ride back through the countryside, ready to double-check Monday's tickets to Voss."}, {"title": "Twilight Walk Under Bergen's Fairy Lights", "caption": "Pauline and Leana walking down a glistening Bergen lane beneath overhead strands of warm holiday lights at dusk."}, {"title": "Egon Restaurant Beneath Historic Kj\u00f8ttbasaren", "caption": "Picking up a hearty takeout dinner from Egon below the brick arches of Kj\u00f8ttbasaren before hauling everything up all three flights of spiral stairs."}];
-    const MAP_STOPS = [{"num": 1, "name": "Torget 1B Airbnb", "time": "9:27 AM & Evening CET", "lat": 60.39458, "lng": 5.32641, "note": "Harborfront basecamp where Kyle stayed curled up fighting the travel bug while Leana, Gary, and Pauline explored.", "chapter": "#ch-cruise"}, {"num": 2, "name": "Bergen Harbor Pier & Cruise", "time": "9:34 AM \u2013 11:24 AM CET", "lat": 60.39444, "lng": 5.32319, "note": "Small-boat harbor cruise past Statsraad Lehmkuhl and Bryggen's misty waterfront, followed by fresh fish-market salmon sushi.", "chapter": "#ch-cruise"}, {"num": 3, "name": "Bergen Station (Bergen stasjon)", "time": "Midday & Afternoon CET", "lat": 60.39028, "lng": 5.33333, "note": "Catching the regional Vy train east to Dale\u2014and later confirming tickets for Monday's early departure to Voss.", "chapter": "#ch-dale"}, {"num": 4, "name": "Dale of Norway Factory Outlet", "time": "Early Afternoon CET", "lat": 60.58619, "lng": 5.81865, "note": "One-hour scenic train ride to Dale, where a lone wooden troll guarded the locked Sunday doors to a treasure trove of wool sweaters.", "chapter": "#ch-dale"}, {"num": 5, "name": "Egon Restaurant (Kj\u00f8ttbasaren)", "time": "Evening CET", "lat": 60.39535, "lng": 5.32578, "note": "Takeout dinner picked up under the glowing arches of Kj\u00f8ttbasaren and carried up all three flights of spiral stairs.", "chapter": "#ch-return"}];
+    const LIGHTBOX_META = [{"title": "Tall Ship Statsraad Lehmkuhl in Bergen Harbor", "caption": "Passing Bergen's storied three-masted barque moored along the foggy waterfront during the morning harbor cruise."}, {"title": "Bryggen's Historic Wharf From the Water", "caption": "Gabled timber storefronts and docked boats lining V\u00e5gen harbor beneath low mist clinging to Mount Fl\u00f8yen."}, {"title": "Bergen Waterfront Through the Rain", "caption": "Warm window reflections framing the damp stone quays and fog-shrouded hillsides from inside the boat cabin."}, {"title": "Fresh Norwegian Salmon Sushi Care Package", "caption": "Bright orange Norwegian salmon nigiri, maki rolls, and fish-shaped soy sauce bottles delivered straight from the famous Bergen fish market up the spiral stairs to Kyle's sickbed."}, {"title": "Rain-Slicked Cobblestones in Downtown Bergen", "caption": "Pauline and Leana striding across wet Bergen streets toward V\u00e5gsallmenningen with mist swallowing the hillside ahead."}, {"title": "Festive Lights at Bergen Station", "caption": "Leana, Gary, and Pauline posing behind the illuminated golden BERGEN letters beneath the arched glass roof of Bergen stasjon."}, {"title": "Heart of Bergen Before the Train to Dale", "caption": "Gathering inside the glowing wire heart between sparkling Christmas trees while the Vy regional train waited on Track 2."}, {"title": "Arrival in Foggy Dale", "caption": "Walking the rain-slicked footpath beside the tracks after the one-hour train ride into the quiet mountain valley of Dale."}, {"title": "Dale of Norway Factory Outlet", "caption": "The crisp white Dale of Norway Factory Outlet tower set against steep, mist-draped cliffs in the village of Dale."}, {"title": "Fabrikkutsalg & Curved Factory Roofs", "caption": "Stepping across the rain-slicked courtyard toward the Fabrikkutsalg entrance\u2014only to discover the factory doors locked tight for Sunday."}, {"title": "Window-Shopping Forbidden Woolen Delights", "caption": "Peering through the spotless Fabrikkutsalg storefront at walls lined with patterned knitwear\u2014so close, yet locked away for the Sunday holiday."}, {"title": "Lone Wooden Troll on Sunday Guard Duty", "caption": "A carved wooden troll standing watch beside the locked glass doors while racks of intricate Norwegian wool sweaters gleamed just inside."}, {"title": "Back at Bergen Station on the Vy Train", "caption": "Returning to Bergen's vaulted station after the 45-minute ride back through the countryside, ready to double-check Monday's tickets to Voss."}, {"title": "Twilight Walk Under Bergen's Fairy Lights", "caption": "Pauline and Leana walking down a glistening Bergen lane beneath overhead strands of warm holiday lights at dusk."}, {"title": "Egon Restaurant Beneath Historic Kj\u00f8ttbasaren", "caption": "Picking up a hearty takeout dinner from Egon below the brick arches of Kj\u00f8ttbasaren before hauling everything up all three flights of spiral stairs."}];
+    const MAP_STOPS = [{"num": 1, "name": "Torget 1B Airbnb", "time": "Morning & Evening", "lat": 60.39458, "lng": 5.32641, "note": "Harborfront basecamp where Kyle stayed curled up fighting the \"Vacation Bug\" while Leana, Gary, and Pauline explored.", "chapter": "#ch-cruise"}, {"num": 2, "name": "Bergen Harbor Pier & Cruise", "time": "Morning", "lat": 60.39444, "lng": 5.32319, "note": "Small-boat harbor cruise past Statsraad Lehmkuhl and Bryggen's misty waterfront, followed by fresh salmon sushi from the famous Bergen fish market.", "chapter": "#ch-cruise"}, {"num": 3, "name": "Bergen Station (Bergen stasjon)", "time": "Midday & Late Afternoon", "lat": 60.39028, "lng": 5.33333, "note": "Catching the regional Vy train east to Dale\u2014and later confirming tickets for Monday's early departure to Voss.", "chapter": "#ch-dale"}, {"num": 4, "name": "Dale of Norway Factory Outlet", "time": "Early Afternoon", "lat": 60.58619, "lng": 5.81865, "note": "One-hour scenic train ride to Dale, where a lone wooden troll guarded the locked Sunday doors to a treasure trove of wool sweaters.", "chapter": "#ch-dale"}, {"num": 5, "name": "Egon Restaurant (Kj\u00f8ttbasaren)", "time": "Evening", "lat": 60.39535, "lng": 5.32578, "note": "Takeout dinner picked up under the glowing arches of Kj\u00f8ttbasaren and carried up all three flights of spiral stairs.", "chapter": "#ch-return"}];
     let lbIndex = 0;
 
     // Interactive Leaflet Route Map (Esri Street default + Topo toggle)
