@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Day 4 · Staircase Survival, Brunost Waffles, &amp; Silent Fjords — Norway Winter Adventure</title>
-  <link rel="preload" as="image" href="images/day-4/16-naeroyfjord-monolithic-walls.jpg">
+  <link rel="preload" as="image" href="images/day-4/15-naeroyfjord-monolithic-walls.jpg">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
@@ -115,7 +115,7 @@
     .hero {
       position: relative;
       background-color: var(--hero-fallback);
-      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.46) 0%, rgba(15, 35, 46, 0.74) 65%, rgba(15, 35, 46, 0.92) 100%), url('images/day-4/16-naeroyfjord-monolithic-walls.jpg');
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.46) 0%, rgba(15, 35, 46, 0.74) 65%, rgba(15, 35, 46, 0.92) 100%), url('images/day-4/15-naeroyfjord-monolithic-walls.jpg');
       background-size: cover;
       background-position: center 48%;
       color: #FFFFFF;
@@ -754,6 +754,15 @@
     }
 
     /* 8. Ad-Free Video Launch Cards */
+    .video-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: 14px;
+      margin-bottom: 22px;
+    }
     .video-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -761,14 +770,9 @@
       margin-top: 18px;
       margin-bottom: 22px;
     }
-    .video-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+    .video-grid .video-card {
+      margin-top: 0;
+      margin-bottom: 0;
     }
     .video-header {
       display: flex;
@@ -802,14 +806,17 @@
       color: #FFFFFF;
       overflow: hidden;
     }
+    .video-poster.clip-valley {
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/05-snow-dusted-valley-lake.jpg');
+    }
     .video-poster.clip-1 {
-      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/16-naeroyfjord-monolithic-walls.jpg');
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/15-naeroyfjord-monolithic-walls.jpg');
     }
     .video-poster.clip-2 {
       background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/17-naeroyfjord-cascading-waterfall.jpg');
     }
     .video-poster.clip-3 {
-      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/20-kyle-leana-bow-selfie.jpg');
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/19-kyle-leana-bow-selfie.jpg');
     }
     .video-poster-inner {
       position: absolute;
@@ -1204,38 +1211,57 @@
           </aside>
         </div>
 
+        <!-- Staircase Carousel between Kyle's Thoughts and top paragraph -->
+        <div class="carousel-card" id="carousel-stairs" data-total="2" data-current="0">
+          <div class="carousel-header">
+            <div>
+              <div class="carousel-heading">The Three-Story Spiral Staircase Slide</div>
+              <div class="carousel-sub">From suitcase-wedged tumble to a wall-stopping turtle slide &amp; thumbs-up</div>
+            </div>
+            <span class="carousel-counter" id="carousel-stairs-counter">1 / 2</span>
+          </div>
+          <div class="carousel-viewport">
+            <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-stairs', -1)">&#10094;</button>
+            <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-stairs', 1)">&#10095;</button>
+
+            <div class="carousel-slide active">
+              <div class="carousel-stage" onclick="openLightbox(0)">
+                <img src="images/day-4/01-spiral-staircase-tumble.jpg" data-lb-id="0" alt="The Spiral Staircase Ambush" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">The Spiral Staircase Ambush</div>
+                <div class="photo-caption">Grabbing two enormous suitcases at once in a pre-dawn rush proved to be an immediate tactical error.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(1)">
+                <img src="images/day-4/02-staircase-landing-thumbs-up.jpg" data-lb-id="1" alt="Thump at the Landing (Still Alive!)" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Thump at the Landing (Still Alive!)</div>
+                <div class="photo-caption">Sliding to a stop against the wall like a traveling turtle—and flashing a reassuring thumbs-up back up the stairs.</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-stairs', 0)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-stairs', 1)"></button>
+          </div>
+        </div>
+
         <p class="chapter-lead">
-          A short taxi ride later, with all limbs and luggage somehow still accounted for, we arrived at <strong>Bergen Station</strong> ready for <strong>MULTI-MODAL TRANSIT</strong>! Our itinerary for the day strung together three classic Norwegian modes of transport: a regional train east to the mountain town of <strong>Voss</strong>, a connecting coach bus to the fjord outpost of <strong>Gudvangen</strong>, and an electric ferry through the N&aelig;r&oslash;yfjord to the hamlet of <strong>Fl&aring;m</strong>.
+          After spending a good 15 minutes catching my breath on the landing while the rest of my travel companions took the luggage down the stairs without using them as a slide, we made it out of the alley and to our waiting cab—only to realize that there was NO WAY four of us and all of our luggage would fit in the cab. With a freshly twisted and quite swollen ankle, I was in no shape to power-walk to the train station, nor were Leana&rsquo;s parents. And so it was that Leana, keeper of the itinerary and holder of the only working phone, volunteered to jog to the train station to meet us there in time to catch our train! It was a nail-biting few minutes, but she arrived, looking glorious as ever, only a few minutes after our cab. Ready for <strong>MULTI-MODAL TRANSIT</strong>, our itinerary for the day strung together three classic Norwegian modes of transport: a regional train east to the mountain town of <strong>Voss</strong>, a connecting coach bus to the fjord outpost of <strong>Gudvangen</strong>, and an electric ferry through the N&aelig;r&oslash;yfjord to the hamlet of <strong>Fl&aring;m</strong>.
         </p>
 
-        <div class="photo-grid grid-3">
-          <figure class="photo-card" onclick="openLightbox(0)" tabindex="0" role="button" aria-label="Zoom: The Spiral Staircase Ambush" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(0);}">
-            <div class="photo-frame ratio-16-9">
-              <img src="images/day-4/01-spiral-staircase-tumble.jpg" data-lb-id="0" alt="The Spiral Staircase Ambush" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="photo-meta">
-              <div class="photo-title">The Spiral Staircase Ambush</div>
-              <div class="photo-caption">Grabbing two enormous suitcases at once in a pre-dawn rush proved to be an immediate tactical error.</div>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card" onclick="openLightbox(1)" tabindex="0" role="button" aria-label="Zoom: Thump at the Landing (Still Alive!)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}">
-            <div class="photo-frame ratio-16-9">
-              <img src="images/day-4/02-staircase-landing-thumbs-up.jpg" data-lb-id="1" alt="Thump at the Landing (Still Alive!)" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="photo-meta">
-              <div class="photo-title">Thump at the Landing (Still Alive!)</div>
-              <div class="photo-caption">Sliding to a stop against the wall like a traveling turtle—and flashing a reassuring thumbs-up back up the stairs.</div>
-            </figcaption>
-          </figure>
-
+        <div class="photo-grid grid-1">
           <figure class="photo-card" onclick="openLightbox(2)" tabindex="0" role="button" aria-label="Zoom: Morning Train East to Voss" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(2);}">
             <div class="photo-frame ratio-3-4">
               <img src="images/day-4/03-vy-train-pauline-and-gary.jpg" data-lb-id="2" alt="Morning Train East to Voss" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-meta">
               <div class="photo-title">Aboard the Vy Train to Voss</div>
-              <div class="photo-caption">Pauline and Gary relaxing with warm drinks once we traded the spiral staircase for smooth Norwegian rails.</div>
+              <div class="photo-caption">Pauline and Gary relaxing with warm drinks once we all made it onto the train in one piece.</div>
             </figcaption>
           </figure>
         </div>
@@ -1253,11 +1279,8 @@
         <p class="chapter-lead tight-bottom">
           The train ride was over before we knew it, and we waved goodbye to <strong>Voss</strong> from the window of our connecting bus before we really even had a chance to say hello. The mountain road north toward <strong>Gudvangen</strong> was bordered by expansive snowscapes and a rushing river still fighting off the winter freeze, punctuated by the dramatic 110-meter multi-tiered cascade of <strong>Tvindefossen</strong> plunging down over hulking boulders just beside the highway.
         </p>
-        <p class="chapter-lead">
-          We arrived at <strong>Gudvangen</strong>, the launching point for our voyage through N&aelig;r&oslash;yfjord on one of Norway&rsquo;s new fully electric boats. Before embarking, we stepped inside <strong>Gudvangen Fjordtell</strong>, which looks for all the world like it was ready to host a Viking party—complete with expansive wooden banquet tables, a roaring fire pit, and, most importantly, Norwegian waffles with <strong>brunost</strong>. Brunost (literally &ldquo;brown cheese&rdquo;) is a spreadable, slightly sweet, nutty whey cheese used as a topping on all sorts of Norwegian treats, and snowflake-shaped Norwegian waffles—soft and foldable like crepes—are the ideal vessel. To my shame, I devoured my first Norwegian waffle so fast that I neglected to take a picture; therefore, the part of this first waffle will be played by a highly photogenic waffle from a Christmas market later in the trip!
-        </p>
 
-        <!-- Carousel 1: Voss to Gudvangen Road & Waterfall -->
+        <!-- Carousel 1: Voss to Gudvangen Road & Waterfall between paragraph 1 and paragraph 2 -->
         <div class="carousel-card" id="carousel-voss-road" data-total="4" data-current="0">
           <div class="carousel-header">
             <div>
@@ -1318,6 +1341,24 @@
           </div>
         </div>
 
+        <!-- VID_20241216_102249386 under the Voss -> Tvindefossen carousel -->
+        <div class="video-card">
+          <div class="video-header">
+            <div class="video-heading">Valley Road &amp; Winter Scenery (VID_20241216_102249386)</div>
+            <div class="video-sub">Snow-dusted mountain slopes and rushing valley waters on the way toward Gudvangen</div>
+          </div>
+          <a class="video-poster clip-valley" href="https://drive.google.com/file/d/1ca9hbBKqo04-j-2Zbddbp8cRu9mowhEA/view" target="_blank" rel="noopener" aria-label="Watch video: Valley Road and Winter Scenery">
+            <div class="video-poster-inner">
+              <div class="video-play-btn" aria-hidden="true">&#9654;</div>
+              <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
+            </div>
+          </a>
+        </div>
+
+        <p class="chapter-lead">
+          We arrived at <strong>Gudvangen</strong>, the launching point for our voyage through N&aelig;r&oslash;yfjord on one of Norway&rsquo;s new fully electric boats. Before embarking, we stepped inside <strong>Gudvangen Fjordtell</strong>, which looks for all the world like it was ready to host a Viking party—complete with expansive wooden banquet tables, a roaring fire pit, and, most importantly, Norwegian waffles with <strong>brunost</strong>. Brunost (literally &ldquo;brown cheese&rdquo;) is a spreadable, slightly sweet, nutty whey cheese used as a topping on all sorts of Norwegian treats, and snowflake-shaped Norwegian waffles—soft and foldable like crepes—are the ideal vessel. To my shame, I devoured my first Norwegian waffle so fast that I neglected to take a picture; therefore, the part of this first waffle will be played by a highly photogenic waffle from a Christmas market later in the trip!
+        </p>
+
         <!-- Photo Grid: Gudvangen Fjordtell & Brunost Waffle Stand-In -->
         <div class="photo-grid grid-2">
           <figure class="photo-card" onclick="openLightbox(7)" tabindex="0" role="button" aria-label="Zoom: Welcome to Gudvangen Fjordtell" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(7);}">
@@ -1346,7 +1387,7 @@
             </div>
             <figcaption class="photo-meta">
               <div class="photo-title">The Brunost Waffle Stand-In</div>
-              <div class="photo-caption">Playing the role of the missing Gudvangen waffle: a photogenic folded waffle topped with brunost steps in to play the part!</div>
+              <div class="photo-caption">Playing the role of the missing Gudvangen waffle: a photogenic folded waffle topped with brunost under holiday lights later in the trip!</div>
             </figcaption>
           </figure>
 
@@ -1412,22 +1453,22 @@
           </figure>
         </div>
 
-        <!-- Carousel 2: Fjord Landscapes & Bow Selfies -->
-        <div class="carousel-card" id="carousel-fjord" data-total="10" data-current="0">
+        <!-- Carousel 2: Fjord Landscapes & Bow Selfies (9 slides; blurry sheer cliffs photo removed) -->
+        <div class="carousel-card" id="carousel-fjord" data-total="9" data-current="0">
           <div class="carousel-header">
             <div>
               <div class="carousel-heading">Silent Passage Through N&aelig;r&oslash;yfjord</div>
               <div class="carousel-sub">Monolithic cliffs, echoing waterfalls, panoramic windows, and obligatory bow selfies</div>
             </div>
-            <span class="carousel-counter" id="carousel-fjord-counter">1 / 10</span>
+            <span class="carousel-counter" id="carousel-fjord-counter">1 / 9</span>
           </div>
           <div class="carousel-viewport">
             <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-fjord', -1)">&#10094;</button>
             <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-fjord', 1)">&#10095;</button>
 
             <div class="carousel-slide active">
-              <div class="carousel-stage" onclick="openLightbox(15)">
-                <img src="images/day-4/16-naeroyfjord-monolithic-walls.jpg" data-lb-id="15" alt="Monolithic Walls of the Nærøyfjord" loading="lazy" decoding="async">
+              <div class="carousel-stage" onclick="openLightbox(14)">
+                <img src="images/day-4/15-naeroyfjord-monolithic-walls.jpg" data-lb-id="14" alt="Monolithic Walls of the Nærøyfjord" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">Monolithic Walls of the N&aelig;r&oslash;yfjord</div>
@@ -1436,8 +1477,8 @@
             </div>
 
             <div class="carousel-slide">
-              <div class="carousel-stage" onclick="openLightbox(14)">
-                <img src="images/day-4/15-kyle-leana-panoramic-cabin.jpg" data-lb-id="14" alt="Panoramic Windows on Legacy of the Fjords" loading="lazy" decoding="async">
+              <div class="carousel-stage" onclick="openLightbox(15)">
+                <img src="images/day-4/16-kyle-leana-panoramic-cabin.jpg" data-lb-id="15" alt="Panoramic Windows on Legacy of the Fjords" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">Panoramic Lounge Views</div>
@@ -1457,17 +1498,7 @@
 
             <div class="carousel-slide">
               <div class="carousel-stage" onclick="openLightbox(17)">
-                <img src="images/day-4/18-naeroyfjord-steep-cliffs.jpg" data-lb-id="17" alt="Sheer Cliffs Rising From the Fjord" loading="lazy" decoding="async">
-              </div>
-              <div class="carousel-caption">
-                <div class="photo-title">Sheer Cliffs Rising From the Fjord</div>
-                <div class="photo-caption">Snow-dusted ledges dropping straight into the dark, mirror-still waters of the UNESCO fjord.</div>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="carousel-stage" onclick="openLightbox(18)">
-                <img src="images/day-4/19-naeroyfjord-snow-peaks-waterfall.jpg" data-lb-id="18" alt="Snow-Capped Peaks & Ribbon Cascades" loading="lazy" decoding="async">
+                <img src="images/day-4/18-naeroyfjord-snow-peaks-waterfall.jpg" data-lb-id="17" alt="Snow-Capped Peaks & Ribbon Cascades" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">Snow-Capped Peaks &amp; Ribbon Cascades</div>
@@ -1476,8 +1507,8 @@
             </div>
 
             <div class="carousel-slide">
-              <div class="carousel-stage" onclick="openLightbox(19)">
-                <img src="images/day-4/20-kyle-leana-bow-selfie.jpg" data-lb-id="19" alt="Obligatory Bow Selfie on Nærøyfjord" loading="lazy" decoding="async">
+              <div class="carousel-stage" onclick="openLightbox(18)">
+                <img src="images/day-4/19-kyle-leana-bow-selfie.jpg" data-lb-id="18" alt="Obligatory Bow Selfie on Nærøyfjord" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">Obligatory Bow Selfie on N&aelig;r&oslash;yfjord</div>
@@ -1486,8 +1517,8 @@
             </div>
 
             <div class="carousel-slide">
-              <div class="carousel-stage" onclick="openLightbox(20)">
-                <img src="images/day-4/21-kyle-leana-bow-portrait.jpg" data-lb-id="20" alt="On Deck With the Fujifilm X-T4" loading="lazy" decoding="async">
+              <div class="carousel-stage" onclick="openLightbox(19)">
+                <img src="images/day-4/20-kyle-leana-bow-portrait.jpg" data-lb-id="19" alt="On Deck With the Fujifilm X-T4" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">On Deck With the Fujifilm X-T4</div>
@@ -1496,8 +1527,8 @@
             </div>
 
             <div class="carousel-slide">
-              <div class="carousel-stage" onclick="openLightbox(21)">
-                <img src="images/day-4/22-kyle-leana-camera-selfie.jpg" data-lb-id="21" alt="Double-Camera Fjord Selfie" loading="lazy" decoding="async">
+              <div class="carousel-stage" onclick="openLightbox(20)">
+                <img src="images/day-4/21-kyle-leana-camera-selfie.jpg" data-lb-id="20" alt="Double-Camera Fjord Selfie" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">Double-Camera Fjord Selfie</div>
@@ -1506,8 +1537,8 @@
             </div>
 
             <div class="carousel-slide">
-              <div class="carousel-stage" onclick="openLightbox(22)">
-                <img src="images/day-4/23-leana-pauline-poncho-selfie.jpg" data-lb-id="22" alt="Braving the Fjord Breeze on Deck" loading="lazy" decoding="async">
+              <div class="carousel-stage" onclick="openLightbox(21)">
+                <img src="images/day-4/22-leana-pauline-poncho-selfie.jpg" data-lb-id="21" alt="Braving the Fjord Breeze on Deck" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">Braving the Fjord Breeze on Deck</div>
@@ -1516,8 +1547,8 @@
             </div>
 
             <div class="carousel-slide">
-              <div class="carousel-stage" onclick="openLightbox(23)">
-                <img src="images/day-4/24-leana-pauline-windy-poncho.jpg" data-lb-id="23" alt="Wind-Whipped Poncho on the Bow" loading="lazy" decoding="async">
+              <div class="carousel-stage" onclick="openLightbox(22)">
+                <img src="images/day-4/23-leana-pauline-windy-poncho.jpg" data-lb-id="22" alt="Wind-Whipped Poncho on the Bow" loading="lazy" decoding="async">
               </div>
               <div class="carousel-caption">
                 <div class="photo-title">Wind-Whipped Poncho on the Bow</div>
@@ -1535,15 +1566,14 @@
             <button type="button" class="carousel-dot" aria-label="Go to slide 7" onclick="carouselGo('carousel-fjord', 6)"></button>
             <button type="button" class="carousel-dot" aria-label="Go to slide 8" onclick="carouselGo('carousel-fjord', 7)"></button>
             <button type="button" class="carousel-dot" aria-label="Go to slide 9" onclick="carouselGo('carousel-fjord', 8)"></button>
-            <button type="button" class="carousel-dot" aria-label="Go to slide 10" onclick="carouselGo('carousel-fjord', 9)"></button>
           </div>
         </div>
 
-        <!-- Fjord Video Launch Cards -->
-        <div class="video-grid">
+        <!-- Fjord Video Launch Cards (C0234 & C0235) -->
+        <div class="video-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
           <div class="video-card">
             <div class="video-header">
-              <div class="video-heading">Fjord Clip 1 &middot; Glass-Still N&aelig;r&oslash;yfjord</div>
+              <div class="video-heading">Fjord Clip 1 &middot; Glass-Still N&aelig;r&oslash;yfjord (C0234)</div>
               <div class="video-sub">Gliding silently beneath towering snow-dusted fjord cliffs</div>
             </div>
             <a class="video-poster clip-1" href="https://drive.google.com/file/d/1QO8z0WE5FUO5o5lqHtXcvVxWxgKTO7wR/view" target="_blank" rel="noopener" aria-label="Watch video: Fjord Clip 1">
@@ -1556,23 +1586,10 @@
 
           <div class="video-card">
             <div class="video-header">
-              <div class="video-heading">Fjord Clip 2 &middot; Cascading Cliff Waterfalls</div>
+              <div class="video-heading">Fjord Clip 2 &middot; Cascading Cliff Waterfalls (C0235)</div>
               <div class="video-sub">Listening to waterfalls echo across the quiet water</div>
             </div>
             <a class="video-poster clip-2" href="https://drive.google.com/file/d/1NiyTJaVRbF_HW9NZmdAAwNj1aYYFSSJp/view" target="_blank" rel="noopener" aria-label="Watch video: Fjord Clip 2">
-              <div class="video-poster-inner">
-                <div class="video-play-btn" aria-hidden="true">&#9654;</div>
-                <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="video-card">
-            <div class="video-header">
-              <div class="video-heading">Fjord Clip 3 &middot; Bow Deck Panorama</div>
-              <div class="video-sub">Sweeping winter views from the deck of <em>Legacy of the Fjords</em></div>
-            </div>
-            <a class="video-poster clip-3" href="https://drive.google.com/file/d/1ca9hbBKqo04-j-2Zbddbp8cRu9mowhEA/view" target="_blank" rel="noopener" aria-label="Watch video: Fjord Clip 3">
               <div class="video-poster-inner">
                 <div class="video-play-btn" aria-hidden="true">&#9654;</div>
                 <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
@@ -1590,18 +1607,12 @@
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.86295,7.11435" target="_blank" rel="noopener">&#128205; Fl&aring;msbrygga &amp; &AElig;gir BrewPub</a>
         </div>
         <h2>Arrival in Fl&aring;m &amp; Viking Feast at &AElig;gir BrewPub</h2>
-        <p class="chapter-lead tight-bottom">
-          At the end of our voyage, we stepped ashore in <strong>Fl&aring;m</strong>! Fl&aring;m is a fascinating town, partially because only one or two people we met there were actually from Fl&aring;m. Norway has a fantastic seasonal work-visa program that brings residents from across Europe and beyond to work in its tourism industry—many of the folks we chatted with had come for the summer season and decided to stay right through winter, making it a delight to swap stories about where everyone was from.
-        </p>
-        <p class="chapter-lead">
-          From the main port of Fl&aring;m, you can see&hellip; well&hellip; all of Fl&aring;m. It is not a large place, but it is deeply charming. After a quick check-in at our hotel, <strong>Fl&aring;msbrygga</strong>, and a cursory stroll past the glowing holiday light train on the plaza, we settled in for dinner at <strong>&AElig;gir BrewPub</strong>. This fantastically Norse-themed timber hall had a roaring central fireplace keeping the winter chill at bay and intricate Viking wood carvings all around. They were packed to the gills—practically every winter traveler in Fl&aring;m seemed to be staying at the same hotel—but our wonderful bartender, visiting from France, kept the food, drinks, and good cheer flowing all evening.
-        </p>
 
-        <!-- Flåm Arrival & Flåmsbrygga Grid -->
+        <!-- Shifted 3-photo arrival / holiday train / Flåmsbrygga grid right under the header -->
         <div class="photo-grid grid-3">
-          <figure class="photo-card" onclick="openLightbox(24)" tabindex="0" role="button" aria-label="Zoom: Arrival in Charming Flåm" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(24);}">
+          <figure class="photo-card" onclick="openLightbox(23)" tabindex="0" role="button" aria-label="Zoom: Arrival in Charming Flåm" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(23);}">
             <div class="photo-frame ratio-4-3">
-              <img src="images/day-4/25-flam-visitor-center-arrival.jpg" data-lb-id="24" alt="Arrival in Charming Flåm" loading="lazy" decoding="async">
+              <img src="images/day-4/24-flam-visitor-center-arrival.jpg" data-lb-id="23" alt="Arrival in Charming Flåm" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-meta">
               <div class="photo-title">Arrival in Charming Fl&aring;m</div>
@@ -1609,9 +1620,9 @@
             </figcaption>
           </figure>
 
-          <figure class="photo-card" onclick="openLightbox(25)" tabindex="0" role="button" aria-label="Zoom: Flåm's Illuminated Holiday Train" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(25);}">
+          <figure class="photo-card" onclick="openLightbox(24)" tabindex="0" role="button" aria-label="Zoom: Flåm's Illuminated Holiday Train" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(24);}">
             <div class="photo-frame ratio-4-3">
-              <img src="images/day-4/26-flam-illuminated-light-train.jpg" data-lb-id="25" alt="Flåm's Illuminated Holiday Train" loading="lazy" decoding="async">
+              <img src="images/day-4/25-flam-illuminated-light-train.jpg" data-lb-id="24" alt="Flåm's Illuminated Holiday Train" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-meta">
               <div class="photo-title">Illuminated Holiday Train</div>
@@ -1619,9 +1630,9 @@
             </figcaption>
           </figure>
 
-          <figure class="photo-card" onclick="openLightbox(26)" tabindex="0" role="button" aria-label="Zoom: Norse Carvings at Flåmsbrygga & Furukroa" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(26);}">
+          <figure class="photo-card" onclick="openLightbox(25)" tabindex="0" role="button" aria-label="Zoom: Norse Carvings at Flåmsbrygga & Furukroa" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(25);}">
             <div class="photo-frame ratio-4-3">
-              <img src="images/day-4/27-flamsbrygga-furukroa-norse-carvings.jpg" data-lb-id="26" alt="Norse Carvings at Flåmsbrygga & Furukroa" loading="lazy" decoding="async">
+              <img src="images/day-4/26-flamsbrygga-furukroa-norse-carvings.jpg" data-lb-id="25" alt="Norse Carvings at Flåmsbrygga & Furukroa" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-meta">
               <div class="photo-title">Fl&aring;msbrygga &amp; Norse Carvings</div>
@@ -1630,37 +1641,76 @@
           </figure>
         </div>
 
-        <!-- Ægir BrewPub Dinner Grid -->
-        <div class="photo-grid grid-3">
-          <figure class="photo-card" onclick="openLightbox(27)" tabindex="0" role="button" aria-label="Zoom: Crispy-Skinned Arctic Char at Ægir BrewPub" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(27);}">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-4/28-aegir-brewpub-arctic-char-roe.jpg" data-lb-id="28" alt="Crispy-Skinned Arctic Char at Ægir BrewPub" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="photo-meta">
-              <div class="photo-title">Crispy-Skinned Fish &amp; Trout Roe</div>
-              <div class="photo-caption">Pan-seared Norwegian fish crowned with golden trout roe and fresh pea shoots over roasted vegetables.</div>
-            </figcaption>
-          </figure>
+        <p class="chapter-lead tight-bottom">
+          At the end of our voyage, we stepped ashore in <strong>Fl&aring;m</strong>! Fl&aring;m is a fascinating town, partially because only one or two people we met there were actually from Fl&aring;m. Norway has a fantastic seasonal work-visa program that brings residents from across Europe and beyond to work in its tourism industry—many of the folks we chatted with had come for the summer season and decided to stay right through winter, making it a delight to swap stories about where everyone was from.
+        </p>
 
-          <figure class="photo-card" onclick="openLightbox(28)" tabindex="0" role="button" aria-label="Zoom: Slow-Braised Shank & Lingonberries" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(28);}">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-4/29-aegir-brewpub-braised-shank.jpg" data-lb-id="29" alt="Slow-Braised Shank & Lingonberries" loading="lazy" decoding="async">
+        <!-- C0235 between the first and second paragraph of this section -->
+        <div class="video-card">
+          <div class="video-header">
+            <div class="video-heading">Fjord &amp; Harbor Clip (C0235)</div>
+            <div class="video-sub">Capturing the quiet winter waters and mountain cliffs along the fjord approach</div>
+          </div>
+          <a class="video-poster clip-3" href="https://drive.google.com/file/d/1NiyTJaVRbF_HW9NZmdAAwNj1aYYFSSJp/view" target="_blank" rel="noopener" aria-label="Watch video: C0235">
+            <div class="video-poster-inner">
+              <div class="video-play-btn" aria-hidden="true">&#9654;</div>
+              <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
             </div>
-            <figcaption class="photo-meta">
-              <div class="photo-title">Slow-Braised Shank &amp; Lingonberries</div>
-              <div class="photo-caption">Rich, fall-off-the-bone meat glazed in caramelized onion gravy with creamy mashed potatoes and tart lingonberries.</div>
-            </figcaption>
-          </figure>
+          </a>
+        </div>
 
-          <figure class="photo-card" onclick="openLightbox(29)" tabindex="0" role="button" aria-label="Zoom: Candlelit Viking Feast in Flåm" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(29);}">
-            <div class="photo-frame ratio-3-4">
-              <img src="images/day-4/30-aegir-brewpub-dinner-spread.jpg" data-lb-id="30" alt="Candlelit Viking Feast in Flåm" loading="lazy" decoding="async">
+        <p class="chapter-lead">
+          From the main port of Fl&aring;m, you can see&hellip; well&hellip; all of Fl&aring;m. It is not a large place, but it is deeply charming. After a quick check-in at our hotel, <strong>Fl&aring;msbrygga</strong>, and a cursory stroll past the glowing holiday light train on the plaza, we settled in for dinner at <strong>&AElig;gir BrewPub</strong>. This fantastically Norse-themed timber hall had a roaring central fireplace keeping the winter chill at bay and intricate Viking wood carvings all around. They were packed to the gills—practically every winter traveler in Fl&aring;m seemed to be staying at the same hotel—but our wonderful bartender, visiting from France, kept the food, drinks, and good cheer flowing all evening.
+        </p>
+
+        <!-- Ægir BrewPub Food Carousel at the bottom -->
+        <div class="carousel-card" id="carousel-aegir-food" data-total="3" data-current="0">
+          <div class="carousel-header">
+            <div>
+              <div class="carousel-heading">Dinner &amp; Drinks at &AElig;gir BrewPub</div>
+              <div class="carousel-sub">Crispy-skinned fish with trout roe, slow-braised shank, and candlelit winter comfort</div>
             </div>
-            <figcaption class="photo-meta">
-              <div class="photo-title">Candlelit Comfort at &AElig;gir</div>
-              <div class="photo-caption">Braised red cabbage, mashed potatoes, lingonberries, and warm candlelight after a long day of multi-modal fjord travel.</div>
-            </figcaption>
-          </figure>
+            <span class="carousel-counter" id="carousel-aegir-food-counter">1 / 3</span>
+          </div>
+          <div class="carousel-viewport">
+            <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-aegir-food', -1)">&#10094;</button>
+            <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-aegir-food', 1)">&#10095;</button>
+
+            <div class="carousel-slide active">
+              <div class="carousel-stage" onclick="openLightbox(26)">
+                <img src="images/day-4/27-aegir-brewpub-arctic-char-roe.jpg" data-lb-id="26" alt="Crispy-Skinned Arctic Char at Ægir BrewPub" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Crispy-Skinned Fish &amp; Trout Roe</div>
+                <div class="photo-caption">Pan-seared Norwegian fish crowned with golden trout roe and fresh pea shoots over roasted vegetables.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(27)">
+                <img src="images/day-4/28-aegir-brewpub-braised-shank.jpg" data-lb-id="27" alt="Slow-Braised Shank & Lingonberries" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Slow-Braised Shank &amp; Lingonberries</div>
+                <div class="photo-caption">Rich, fall-off-the-bone meat glazed in caramelized onion gravy with creamy mashed potatoes and tart lingonberries.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(28)">
+                <img src="images/day-4/29-aegir-brewpub-dinner-spread.jpg" data-lb-id="28" alt="Candlelit Viking Feast in Flåm" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Candlelit Comfort at &AElig;gir</div>
+                <div class="photo-caption">Braised red cabbage, mashed potatoes, lingonberries, and warm candlelight after a long day of multi-modal fjord travel.</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-aegir-food', 0)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-aegir-food', 1)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-aegir-food', 2)"></button>
+          </div>
         </div>
       </section>
 
@@ -1684,7 +1734,7 @@
 
   <!-- 10. Full-Screen Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <span class="lb-counter" id="lb-counter">1 / 30</span>
+    <span class="lb-counter" id="lb-counter">1 / 29</span>
     <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
     <div class="lb-stage">
       <button type="button" class="lb-nav prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#10094;</button>
@@ -1698,8 +1748,8 @@
   </div>
 
   <script>
-    const LIGHTBOX_META = [{"title": "The Spiral Staircase Ambush", "caption": "Attempting to sprint down Torget 1B's three-story spiral staircase with two enormous suitcases\u2014moments after Kyle's foot wedged between the bags."}, {"title": "Thump at the Landing (Still Alive!)", "caption": "Sliding down the stairs like a traveling turtle to a solid stop against the wall\u2014with just enough wherewithal left to flash Leana and Gary a reassuring thumbs-up."}, {"title": "Morning Train East to Voss", "caption": "Pauline and Gary settled into their Vy train seats with hot drinks after a quick taxi dash from Torget 1B to Bergen Station."}, {"title": "Passing Through Voss", "caption": "Waving goodbye to the hillside VOSS sign almost as soon as we arrived, hopping straight from the train onto our mountain bus toward Gudvangen."}, {"title": "Snowscapes Along the Valley Road", "caption": "Snow-dusted fields, red lakeside cabins, and a rushing river still fighting off the winter freeze on the drive toward Gudvangen."}, {"title": "Tvindefossen Waterfall Along the E16", "caption": "Approaching the 110-meter-tall stepped cascade of Tvindefossen just north of Voss, spilling in white ribbons down dark bedrock."}, {"title": "Tvindefossen Cascading Over Hulking Boulders", "caption": "A closer look at Tvindefossen's multi-tiered curtain of water plunging down the rocky cliffside along the route to Gudvangen."}, {"title": "Welcome to Gudvangen Fjordtell", "caption": "The runic-lettered sign topped with a glowing sleigh and reindeer welcoming travelers to Gudvangen at the head of the N\u00e6r\u00f8yfjord."}, {"title": "Roaring Fire Pit Inside Gudvangen Fjordtell", "caption": "A blazing central hearth stacked with birch logs warming the timber-beamed hall before our fjord voyage."}, {"title": "Brunost Waffle Stand-In (A Photogenic Ringer!)", "caption": "Since Kyle devoured the first Gudvangen brunost waffle too fast to photograph, a photogenic folded waffle topped with brunost steps in to play the part!"}, {"title": "Warm Drinks on the Viking Banquet Tables", "caption": "A whipped-cream-topped Irish coffee waiting on one of Gudvangen Fjordtell's long wooden banquet tables beside the glass roof."}, {"title": "Leana in the Timber Banquet Hall", "caption": "Leana warming up beneath the glass-and-timber roof in her Norwegian wool sweater, with our electric ferry docked just outside the windows."}, {"title": "Legacy of the Fjords Docked at Gudvangen", "caption": "Our all-electric carbon-fiber catamaran, Legacy of the Fjords, plugged into shore power at the Gudvangen pier before casting off into N\u00e6r\u00f8yfjord."}, {"title": "Ready to Embark at Gudvangen Pier", "caption": "Kyle, Gary, and Pauline gathered on the rain-slicked dock with our suitcases beside Gudvangen Kaf\u00e9 & Bakeri before boarding."}, {"title": "Panoramic Windows on Legacy of the Fjords", "caption": "Kyle and Leana inside the glass-wrapped lounge as towering snow-dusted fjord walls slipped silently past outside."}, {"title": "Monolithic Walls of the N\u00e6r\u00f8yfjord", "caption": "Gliding through the narrow, glacier-carved corridor of UNESCO-listed N\u00e6r\u00f8yfjord beneath thick, ethereal gray clouds."}, {"title": "Waterfalls Echoing Across Silent Waters", "caption": "With zero diesel engine rumble from the electric motors, the rush of mountain waterfalls carried clearly across the still fjord."}, {"title": "Sheer Cliffs Rising From the Fjord", "caption": "Steep rock walls climbing more than a thousand meters straight out of the dark water along the narrowest stretch of the passage."}, {"title": "Snow-Capped Peaks & Ribbon Cascades", "caption": "High winter snowfields feeding thin silver waterfalls down the mossy cliffs above N\u00e6r\u00f8yfjord."}, {"title": "Obligatory Bow Selfie on N\u00e6r\u00f8yfjord", "caption": "Kyle and Leana out on the open bow railing with misty mountains and a tiny fjord-side village tucked along the shore behind us."}, {"title": "On Deck With the Fujifilm X-T4", "caption": "Standing at the bow of Legacy of the Fjords as fog drifted low across the snow-dusted peaks."}, {"title": "Double-Camera Fjord Selfie", "caption": "Kyle hoisting the X-T4 overhead for a wide-angle bow selfie framed by towering granite walls."}, {"title": "Braving the Fjord Breeze on Deck", "caption": "Leana and Pauline bundled into hoods and a white Legacy of the Fjords poncho out on the breezy observation deck."}, {"title": "Wind-Whipped Poncho on the Bow", "caption": "Pauline's white ferry poncho catching the fjord wind while Leana leaned in for a laugh at the bow railing."}, {"title": "Arrival in Charming Fl\u00e5m", "caption": "Stepping ashore at Fl\u00e5m's red timber Tickets & Visitor Center beneath snow-streaked mountain walls."}, {"title": "Fl\u00e5m's Illuminated Holiday Train", "caption": "A glowing wire-frame locomotive sparkling on the cobblestone plaza outside the Fl\u00e5m Utsalg outlet."}, {"title": "Norse Carvings at Fl\u00e5msbrygga & Furukroa", "caption": "Leana, Gary, and Pauline outside our fjordside hotel complex, flanked by intricate Viking and Yggdrasil wood carvings."}, {"title": "Crispy-Skinned Arctic Char at \u00c6gir BrewPub", "caption": "Pan-seared Norwegian fish topped with golden trout roe and fresh pea shoots over roasted root vegetables and grains."}, {"title": "Slow-Braised Shank & Lingonberries", "caption": "Hearty winter comfort food at \u00c6gir BrewPub: tender braised meat with creamy mashed potatoes, braised red cabbage, caramelized onions, and bright lingonberries."}, {"title": "Candlelit Viking Feast in Fl\u00e5m", "caption": "Settling into \u00c6gir BrewPub's bustling Norse timber dining room for a warm, celebratory meal after our multi-modal journey across the fjords."}];
-    const MAP_STOPS = [{"num": 1, "name": "Torget 1B & Bergen Station", "time": "Early Morning", "lat": 60.39028, "lng": 5.33333, "note": "Survived the three-story spiral staircase tumble with two suitcases and caught a taxi to Bergen stasjon for the morning train east.", "chapter": "#ch-stairs"}, {"num": 2, "name": "Voss Station", "time": "Mid-Morning", "lat": 60.62903, "lng": 6.41068, "note": "Quick rail-to-bus transfer in Voss\u2014barely enough time to wave goodbye before climbing into the snowy mountains.", "chapter": "#ch-gudvangen"}, {"num": 3, "name": "Tvindefossen Waterfall", "time": "Late Morning", "lat": 60.72545, "lng": 6.48988, "note": "Multi-tiered 110-meter waterfall cascading over hulking boulders along the snowy E16 river valley.", "chapter": "#ch-gudvangen"}, {"num": 4, "name": "Gudvangen Fjordtell & Pier", "time": "Midday", "lat": 60.88068, "lng": 6.83884, "note": "Viking-style banquet hall, roaring fire pit, and our first Norwegian waffles with brunost before boarding.", "chapter": "#ch-gudvangen"}, {"num": 5, "name": "N\u00e6r\u00f8yfjord (Legacy of the Fjords)", "time": "Afternoon", "lat": 60.9462, "lng": 6.9685, "note": "Silent all-electric catamaran cruise through UNESCO-listed glacier-carved fjord walls.", "chapter": "#ch-fjord"}, {"num": 6, "name": "Fl\u00e5msbrygga & \u00c6gir BrewPub, Fl\u00e5m", "time": "Late Afternoon & Evening", "lat": 60.86295, "lng": 7.11435, "note": "Checked into Fl\u00e5msbrygga and wrapped up the day with a Norse-themed dinner at \u00c6gir BrewPub.", "chapter": "#ch-flam"}];
+    const LIGHTBOX_META = [{"title": "The Spiral Staircase Ambush", "caption": "Attempting to sprint down Torget 1B's three-story spiral staircase with two enormous suitcases\u2014moments after Kyle's foot wedged between the bags."}, {"title": "Thump at the Landing (Still Alive!)", "caption": "Sliding down the stairs like a traveling turtle to a solid stop against the wall\u2014with just enough wherewithal left to flash Leana and Gary a reassuring thumbs-up."}, {"title": "Morning Train East to Voss", "caption": "Pauline and Gary settled into their Vy train seats with hot drinks after Leana's heroic jog to the station and our cab ride from Torget 1B."}, {"title": "Passing Through Voss", "caption": "Waving goodbye to the hillside VOSS sign almost as soon as we arrived, hopping straight from the train onto our mountain bus toward Gudvangen."}, {"title": "Snowscapes Along the Valley Road", "caption": "Snow-dusted fields, red lakeside cabins, and a rushing river still fighting off the winter freeze on the drive toward Gudvangen."}, {"title": "Tvindefossen Waterfall Along the E16", "caption": "Approaching the 110-meter-tall stepped cascade of Tvindefossen just north of Voss, spilling in white ribbons down dark bedrock."}, {"title": "Tvindefossen Cascading Over Hulking Boulders", "caption": "A closer look at Tvindefossen's multi-tiered curtain of water plunging down the rocky cliffside along the route to Gudvangen."}, {"title": "Welcome to Gudvangen Fjordtell", "caption": "The runic-lettered sign topped with a glowing sleigh and reindeer welcoming travelers to Gudvangen at the head of the N\u00e6r\u00f8yfjord."}, {"title": "Roaring Fire Pit Inside Gudvangen Fjordtell", "caption": "A blazing central hearth stacked with birch logs warming the timber-beamed hall before our fjord voyage."}, {"title": "Brunost Waffle Stand-In (A Photogenic Ringer!)", "caption": "Since Kyle devoured the first Gudvangen brunost waffle too fast to photograph, a photogenic folded waffle topped with brunost steps in to play the part!"}, {"title": "Warm Drinks on the Viking Banquet Tables", "caption": "A whipped-cream-topped Irish coffee waiting on one of Gudvangen Fjordtell's long wooden banquet tables beside the glass roof."}, {"title": "Leana in the Timber Banquet Hall", "caption": "Leana warming up beneath the glass-and-timber roof in her Norwegian wool sweater, with our electric ferry docked just outside the windows."}, {"title": "Legacy of the Fjords Docked at Gudvangen", "caption": "Our all-electric carbon-fiber catamaran, Legacy of the Fjords, plugged into shore power at the Gudvangen pier before casting off into N\u00e6r\u00f8yfjord."}, {"title": "Ready to Embark at Gudvangen Pier", "caption": "Kyle, Gary, and Pauline gathered on the rain-slicked dock with our suitcases beside Gudvangen Kaf\u00e9 & Bakeri before boarding."}, {"title": "Monolithic Walls of the N\u00e6r\u00f8yfjord", "caption": "Gliding through the narrow, glacier-carved corridor of UNESCO-listed N\u00e6r\u00f8yfjord beneath thick, ethereal gray clouds."}, {"title": "Panoramic Windows on Legacy of the Fjords", "caption": "Kyle and Leana inside the glass-wrapped lounge as towering snow-dusted fjord walls slipped silently past outside."}, {"title": "Waterfalls Echoing Across Silent Waters", "caption": "With zero diesel engine rumble from the electric motors, the rush of mountain waterfalls carried clearly across the still fjord."}, {"title": "Snow-Capped Peaks & Ribbon Cascades", "caption": "High winter snowfields feeding thin silver waterfalls down the mossy cliffs above N\u00e6r\u00f8yfjord."}, {"title": "Obligatory Bow Selfie on N\u00e6r\u00f8yfjord", "caption": "Kyle and Leana out on the open bow railing with misty mountains and a tiny fjord-side village tucked along the shore behind us."}, {"title": "On Deck With the Fujifilm X-T4", "caption": "Standing at the bow of Legacy of the Fjords as fog drifted low across the snow-dusted peaks."}, {"title": "Double-Camera Fjord Selfie", "caption": "Kyle hoisting the X-T4 overhead for a wide-angle bow selfie framed by towering granite walls."}, {"title": "Braving the Fjord Breeze on Deck", "caption": "Leana and Pauline bundled into hoods and a white Legacy of the Fjords poncho out on the breezy observation deck."}, {"title": "Wind-Whipped Poncho on the Bow", "caption": "Pauline's white ferry poncho catching the fjord wind while Leana leaned in for a laugh at the bow railing."}, {"title": "Arrival in Charming Fl\u00e5m", "caption": "Stepping ashore at Fl\u00e5m's red timber Tickets & Visitor Center beneath snow-streaked mountain walls."}, {"title": "Fl\u00e5m's Illuminated Holiday Train", "caption": "A glowing wire-frame locomotive sparkling on the cobblestone plaza outside the Fl\u00e5m Utsalg outlet."}, {"title": "Norse Carvings at Fl\u00e5msbrygga & Furukroa", "caption": "Leana, Gary, and Pauline outside our fjordside hotel complex, flanked by intricate Viking and Yggdrasil wood carvings."}, {"title": "Crispy-Skinned Arctic Char at \u00c6gir BrewPub", "caption": "Pan-seared Norwegian fish topped with golden trout roe and fresh pea shoots over roasted root vegetables and grains."}, {"title": "Slow-Braised Shank & Lingonberries", "caption": "Hearty winter comfort food at \u00c6gir BrewPub: tender braised meat with creamy mashed potatoes, braised red cabbage, caramelized onions, and bright lingonberries."}, {"title": "Candlelit Viking Feast in Fl\u00e5m", "caption": "Settling into \u00c6gir BrewPub's bustling Norse timber dining room for a warm, celebratory meal after our multi-modal journey across the fjords."}];
+    const MAP_STOPS = [{"num": 1, "name": "Torget 1B & Bergen Station", "time": "Early Morning", "lat": 60.39028, "lng": 5.33333, "note": "Survived the three-story spiral staircase tumble with two suitcases, squeezed into a cab after Leana jogged ahead to Bergen stasjon, and caught the train east.", "chapter": "#ch-stairs"}, {"num": 2, "name": "Voss Station", "time": "Mid-Morning", "lat": 60.62903, "lng": 6.41068, "note": "Quick rail-to-bus transfer in Voss\u2014barely enough time to wave goodbye before climbing into the snowy mountains.", "chapter": "#ch-gudvangen"}, {"num": 3, "name": "Tvindefossen Waterfall", "time": "Late Morning", "lat": 60.72545, "lng": 6.48988, "note": "Multi-tiered 110-meter waterfall cascading over hulking boulders along the snowy E16 river valley.", "chapter": "#ch-gudvangen"}, {"num": 4, "name": "Gudvangen Fjordtell & Pier", "time": "Midday", "lat": 60.88068, "lng": 6.83884, "note": "Viking-style banquet hall, roaring fire pit, and our first Norwegian waffles with brunost before boarding.", "chapter": "#ch-gudvangen"}, {"num": 5, "name": "N\u00e6r\u00f8yfjord (Legacy of the Fjords)", "time": "Afternoon", "lat": 60.9462, "lng": 6.9685, "note": "Silent all-electric catamaran cruise through UNESCO-listed glacier-carved fjord walls.", "chapter": "#ch-fjord"}, {"num": 6, "name": "Fl\u00e5msbrygga & \u00c6gir BrewPub, Fl\u00e5m", "time": "Late Afternoon & Evening", "lat": 60.86295, "lng": 7.11435, "note": "Checked into Fl\u00e5msbrygga and wrapped up the day with a Norse-themed dinner at \u00c6gir BrewPub.", "chapter": "#ch-flam"}];
     let lbIndex = 0;
 
     // Interactive Leaflet Route Map (Esri Street default + Topo toggle)
