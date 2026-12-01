@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 4 · Staircase Survival, Brunost Waffles, &amp; Silent Fjords — Norway Winter Adventure</title>
+  <link rel="preload" as="image" href="images/day-4/16-naeroyfjord-monolithic-walls.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #F4F8FA;
+      --surface: #FFFFFF;
+      --primary: #1A3B4C;
+      --accent: #2E7D7B;
+      --accent-soft: #E7F4F3;
+      --badge-bg: #E6F0F5;
+      --border: #DCE6EC;
+      --hero-fallback: #0F232E;
+      --eyebrow: #C8EAE8;
+      --text: #1E2D36;
+      --muted: #5A6E7A;
+      --shadow: 0 6px 22px rgba(26, 59, 76, 0.07);
+      --shadow-hover: 0 12px 30px rgba(26, 59, 76, 0.13);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: #C8EAE8;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      text-decoration: none;
+    }
+    .trip-brand:hover {
+      color: #C8EAE8;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .arc-stop:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.46) 0%, rgba(15, 35, 46, 0.74) 65%, rgba(15, 35, 46, 0.92) 100%), url('images/day-4/16-naeroyfjord-monolithic-walls.jpg');
+      background-size: cover;
+      background-position: center 48%;
+      color: #FFFFFF;
+      padding: 64px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 840px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.9;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      white-space: nowrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 34px 20px 56px;
+    }
+
+    /* Aurora Tracker Banner */
+    .aurora-banner {
+      background: linear-gradient(135deg, #102634 0%, #1A3B4C 58%, #215760 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 22px;
+      border: 1px solid rgba(200, 234, 232, 0.22);
+    }
+    .aurora-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .aurora-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #7CE8D5;
+      background: rgba(124, 232, 213, 0.14);
+      border: 1px solid rgba(124, 232, 213, 0.35);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 58px;
+      text-align: center;
+    }
+    .aurora-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .aurora-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C8EAE8;
+    }
+    .aurora-unit {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .aurora-right {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+    .aurora-phase {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.13);
+      color: #E7F4F3;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .aurora-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.45;
+    }
+
+    /* 4. Interactive Daily Route Map */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 38px;
+      scroll-margin-top: 68px;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .map-reset-btn {
+      background: var(--badge-bg);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .map-reset-btn:hover,
+    .map-reset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #day-route-map {
+      width: 100%;
+      height: 360px;
+      background: #E6F0F5;
+      z-index: 1;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 13px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 35, 46, 0.35);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 35, 46, 0.18);
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .popup-time {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .popup-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 5. Chronological Timeline Chapters */
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 24px;
+      width: 2px;
+      background: var(--border);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 52px;
+      scroll-margin-top: 68px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .gps-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .chapter-lead {
+      color: var(--text);
+      font-size: 0.98rem;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+    .chapter-lead.spaced-top {
+      margin-top: 24px;
+    }
+    .chapter-lead.tight-bottom {
+      margin-bottom: 14px;
+    }
+    .chapter-lead strong {
+      color: var(--primary);
+    }
+
+    /* 6. Photo Grids */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .photo-grid:last-child { margin-bottom: 0; }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-asym { grid-template-columns: 1.35fr 1fr; }
+
+    .photo-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .photo-frame {
+      width: 100%;
+      overflow: hidden;
+      background: #14191F;
+    }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-16-9 { aspect-ratio: 16 / 9; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+    .photo-meta {
+      padding: 13px 16px 15px;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 7. Swipeable Carousels */
+    .carousel-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .carousel-card:last-child { margin-bottom: 0; }
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .carousel-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .carousel-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .carousel-counter {
+      flex-shrink: 0;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .carousel-viewport {
+      position: relative;
+      background: #14191F;
+    }
+    .carousel-slide {
+      display: none;
+    }
+    .carousel-slide.active {
+      display: block;
+    }
+    .carousel-stage {
+      width: 100%;
+      height: clamp(280px, 52vw, 490px);
+      background: #14191F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .carousel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .carousel-caption {
+      background: var(--surface);
+      padding: 14px 18px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .carousel-nav {
+      position: absolute;
+      top: clamp(120px, 23vw, 225px);
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 35, 46, 0.72);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+      z-index: 3;
+    }
+    .carousel-nav:hover {
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .carousel-nav.prev { left: 12px; }
+    .carousel-nav.next { right: 12px; }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px 14px;
+      background: var(--surface);
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    /* 8. Ad-Free Video Launch Cards */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+      margin-bottom: 22px;
+    }
+    .video-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .video-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+    .video-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .video-poster {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #14191F;
+      background-size: cover;
+      background-position: center;
+      text-decoration: none;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+    .video-poster.clip-1 {
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/16-naeroyfjord-monolithic-walls.jpg');
+    }
+    .video-poster.clip-2 {
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/17-naeroyfjord-cascading-waterfall.jpg');
+    }
+    .video-poster.clip-3 {
+      background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.32) 0%, rgba(15, 35, 46, 0.76) 100%), url('images/day-4/20-kyle-leana-bow-selfie.jpg');
+    }
+    .video-poster-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      gap: 10px;
+      transition: background 0.22s ease;
+    }
+    .video-poster:hover .video-poster-inner {
+      background: rgba(15, 35, 46, 0.22);
+    }
+    .video-play-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 3px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .video-poster:hover .video-play-btn {
+      transform: scale(1.08);
+      background: #36918E;
+    }
+    .video-poster-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    /* 9. Styled Traveler Thought Boxes */
+    .thoughts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 6px;
+      margin-bottom: 22px;
+    }
+    .thoughts-grid.single { grid-template-columns: 1fr; }
+    .thoughts-grid:last-child { margin-bottom: 0; }
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .thought-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .thought-author {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .thought-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .thought-body {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.58;
+    }
+    .thought-body + .thought-body {
+      margin-top: 10px;
+    }
+
+    /* 10. Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 20, 27, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lb-close:hover { background: var(--accent); }
+    .lb-counter {
+      position: absolute;
+      top: 22px;
+      left: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .lb-img {
+      max-width: calc(100vw - 110px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+    .lb-nav {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-nav:hover { background: var(--accent); }
+    .lb-caption {
+      max-width: 760px;
+      text-align: center;
+      color: #FFFFFF;
+      margin-top: 16px;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .lb-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* 11. Footer Navigation */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 768px) {
+      .stats-strip { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-asym, .thoughts-grid, .video-grid { grid-template-columns: 1fr; }
+      .zoom-hint { display: none; }
+      .timeline { padding-left: 24px; }
+      .timeline::before { left: 6px; }
+      .chapter-dot { left: -24px; width: 12px; height: 12px; }
+      #day-route-map { height: 290px; }
+      .carousel-stage { height: 320px; }
+      .carousel-nav { top: 160px; width: 34px; height: 34px; font-size: 0.92rem; }
+      .lb-img { max-width: calc(100vw - 28px); max-height: 68vh; }
+      .lb-nav { position: absolute; bottom: -56px; }
+      .lb-nav.prev { left: calc(50% - 54px); }
+      .lb-nav.next { right: calc(50% - 54px); }
+      .lb-caption { margin-top: 66px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="../index.html">&larr; All Books</a>
+        <a class="trip-brand" href="index.html">Norway Winter Adventure &middot; 2024&ndash;2025</a>
+      </div>
+      <div class="arc-stops" aria-label="Trip route stages">
+        <a class="arc-stop" href="day-1.html">Bergen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop active" href="day-4.html">Fl&aring;m</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-6.html">Oslo</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-10.html">R&oslash;ros &amp; Savalen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-14.html">Troms&oslash;</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-16.html">Alta</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Norway &middot; Day 04 &middot; Dec 16, 2024</span>
+      <h1>Staircase Survival, Brunost Waffles, &amp; Silent Fjords</h1>
+      <p class="hero-subtitle">After surviving a pre-dawn luggage slide down three flights of spiral stairs in Bergen, we conquered multi-modal transit by train, mountain bus, and the whisper-quiet electric catamaran <em>Legacy of the Fjords</em> into the heart of Fl&aring;m.</p>
+      <div class="route-pills">
+        <span class="route-pill">Torget 1B Staircase</span>
+        <span class="route-pill">Bergen &rarr; Voss Train</span>
+        <span class="route-pill">Tvindefossen &amp; Gudvangen</span>
+        <span class="route-pill">N&aelig;r&oslash;yfjord Electric Cruise</span>
+        <span class="route-pill">Fl&aring;msbrygga &amp; &AElig;gir BrewPub</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Date</span>
+          <span class="stat-value">Monday, December 16, 2024</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">Fl&aring;msbrygga Hotel, Fl&aring;m</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation Bar -->
+  <nav class="sticky-nav" aria-label="Day 4 chapters">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#ch-stairs">1. Spiral Staircase &amp; Train</a>
+        <a class="chapter-link" href="#ch-gudvangen">2. Voss, Waterfalls, &amp; Gudvangen</a>
+        <a class="chapter-link" href="#ch-fjord">3. Silent Fjord Cruise</a>
+        <a class="chapter-link" href="#ch-flam">4. Fl&aring;m &amp; &AElig;gir BrewPub</a>
+      </div>
+      <div class="zoom-hint">&#128269; Tap any photo to zoom</div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Northern Lights Tracker -->
+    <aside class="aurora-banner" id="aurora-tracker" aria-label="Northern Lights sighting counter">
+      <div class="aurora-left">
+        <span class="aurora-number">4</span>
+        <div class="aurora-text-group">
+          <span class="aurora-label">&#10024; Northern Lights Tracker</span>
+          <span class="aurora-unit">Days Without a Northern Lights Sighting</span>
+        </div>
+      </div>
+      <div class="aurora-right">
+        <span class="aurora-phase">Part 1 &middot; Christmas Wonderland &middot; Fl&aring;m</span>
+        <p class="aurora-sub">Counting up each day since landing in Norway&hellip; Will we ever catch the northern lights dancing across the sky?</p>
+      </div>
+    </aside>
+
+    <!-- 4. Interactive Daily Route Map -->
+    <section class="map-card" id="route-map" aria-label="Day 4 interactive route map">
+      <div class="map-header">
+        <div>
+          <div class="map-title">Day 4 Route Map &middot; Bergen to Fl&aring;m Across the Fjords</div>
+          <div class="map-sub">Click any numbered pin or stop below to inspect notes and open in Google Maps</div>
+        </div>
+        <div class="map-controls">
+          <button type="button" id="map-btn-street" class="map-reset-btn active" onclick="setMapBasemap('street')">Street</button>
+          <button type="button" id="map-btn-topo" class="map-reset-btn" onclick="setMapBasemap('topo')">Topo</button>
+          <button type="button" id="map-btn-reset" class="map-reset-btn" onclick="resetMapView()">Reset View</button>
+        </div>
+      </div>
+      <div id="day-route-map"></div>
+      <div class="map-stops-bar">
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(0)"><span class="pill-num">1</span>Bergen Station</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(1)"><span class="pill-num">2</span>Voss</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(2)"><span class="pill-num">3</span>Tvindefossen</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(3)"><span class="pill-num">4</span>Gudvangen</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(4)"><span class="pill-num">5</span>N&aelig;r&oslash;yfjord</button>
+        <button type="button" class="map-stop-pill" onclick="focusMapStop(5)"><span class="pill-num">6</span>Fl&aring;m &amp; &AElig;gir</button>
+      </div>
+    </section>
+
+    <!-- 5. Chronological Timeline Chapters -->
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-stairs">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Early Morning</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.39028,5.33333" target="_blank" rel="noopener">&#128205; Torget 1B &rarr; Bergen Station</a>
+        </div>
+        <h2>The Spiral Staircase Incident &amp; Multi-Modal Transit</h2>
+
+        <div class="thoughts-grid single">
+          <aside class="thought-box">
+            <div class="thought-header">
+              <span class="thought-author">Kyle&rsquo;s Thoughts</span>
+              <span class="thought-tag">Traveling Turtle Mode</span>
+            </div>
+            <p class="thought-body">Ahh, what a way to start the day. Sleep-deprived from waking up early and in a grumpy rush to get all of the luggage down the stairs (like the spry, able-bodied man that I am [I am not actually very spry]), I took it upon myself to grab two enormous suitcases, one in each hand, and attempt to run them down the stairs so we would not miss our cab. This was a mistake.</p>
+            <p class="thought-body">In my haste, I managed to get my foot wedged between the suitcases and lost my footing. I twisted on my ankle, fell on my back, and slid like a traveling turtle down the staircase to the landing below, still clutching a suitcase in each hand. I thumped to a stop when I hit the wall. I looked back up the staircase, mildly surprised that I had survived the ordeal, and saw the horror on Leana and Gary&rsquo;s faces as they stared down at me. I was able to muster the wherewithal to give them a thumbs-up to assure them that I had not gone to join the great aurora in the sky prematurely.</p>
+          </aside>
+        </div>
+
+        <p class="chapter-lead">
+          A short taxi ride later, with all limbs and luggage somehow still accounted for, we arrived at <strong>Bergen Station</strong> ready for <strong>MULTI-MODAL TRANSIT</strong>! Our itinerary for the day strung together three classic Norwegian modes of transport: a regional train east to the mountain town of <strong>Voss</strong>, a connecting coach bus to the fjord outpost of <strong>Gudvangen</strong>, and an electric ferry through the N&aelig;r&oslash;yfjord to the hamlet of <strong>Fl&aring;m</strong>.
+        </p>
+
+        <div class="photo-grid grid-3">
+          <figure class="photo-card" onclick="openLightbox(0)" tabindex="0" role="button" aria-label="Zoom: The Spiral Staircase Ambush" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(0);}">
+            <div class="photo-frame ratio-16-9">
+              <img src="images/day-4/01-spiral-staircase-tumble.jpg" data-lb-id="0" alt="The Spiral Staircase Ambush" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">The Spiral Staircase Ambush</div>
+              <div class="photo-caption">Grabbing two enormous suitcases at once in a pre-dawn rush proved to be an immediate tactical error.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(1)" tabindex="0" role="button" aria-label="Zoom: Thump at the Landing (Still Alive!)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}">
+            <div class="photo-frame ratio-16-9">
+              <img src="images/day-4/02-staircase-landing-thumbs-up.jpg" data-lb-id="1" alt="Thump at the Landing (Still Alive!)" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Thump at the Landing (Still Alive!)</div>
+              <div class="photo-caption">Sliding to a stop against the wall like a traveling turtle—and flashing a reassuring thumbs-up back up the stairs.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(2)" tabindex="0" role="button" aria-label="Zoom: Morning Train East to Voss" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(2);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-4/03-vy-train-pauline-and-gary.jpg" data-lb-id="2" alt="Morning Train East to Voss" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Aboard the Vy Train to Voss</div>
+              <div class="photo-caption">Pauline and Gary relaxing with warm drinks once we traded the spiral staircase for smooth Norwegian rails.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-gudvangen">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Late Morning &amp; Midday</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.72545,6.48988" target="_blank" rel="noopener">&#128205; Tvindefossen</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.88068,6.83884" target="_blank" rel="noopener">&#128205; Gudvangen Fjordtell</a>
+        </div>
+        <h2>Voss, Tvindefossen, &amp; Brunost Waffles at Gudvangen</h2>
+        <p class="chapter-lead tight-bottom">
+          The train ride was over before we knew it, and we waved goodbye to <strong>Voss</strong> from the window of our connecting bus before we really even had a chance to say hello. The mountain road north toward <strong>Gudvangen</strong> was bordered by expansive snowscapes and a rushing river still fighting off the winter freeze, punctuated by the dramatic 110-meter multi-tiered cascade of <strong>Tvindefossen</strong> plunging down over hulking boulders just beside the highway.
+        </p>
+        <p class="chapter-lead">
+          We arrived at <strong>Gudvangen</strong>, the launching point for our voyage through N&aelig;r&oslash;yfjord on one of Norway&rsquo;s new fully electric boats. Before embarking, we stepped inside <strong>Gudvangen Fjordtell</strong>, which looks for all the world like it was ready to host a Viking party—complete with expansive wooden banquet tables, a roaring fire pit, and, most importantly, Norwegian waffles with <strong>brunost</strong>. Brunost (literally &ldquo;brown cheese&rdquo;) is a spreadable, slightly sweet, nutty whey cheese used as a topping on all sorts of Norwegian treats, and snowflake-shaped Norwegian waffles—soft and foldable like crepes—are the ideal vessel. To my shame, I devoured my first Norwegian waffle so fast that I neglected to take a picture; therefore, the part of this first waffle will be played by a highly photogenic waffle from a Christmas market later in the trip!
+        </p>
+
+        <!-- Carousel 1: Voss to Gudvangen Road & Waterfall -->
+        <div class="carousel-card" id="carousel-voss-road" data-total="4" data-current="0">
+          <div class="carousel-header">
+            <div>
+              <div class="carousel-heading">From Voss Through the Snowy Valley to Tvindefossen</div>
+              <div class="carousel-sub">Passing the hillside Voss sign, snow-dusted lakeshores, and cascading Tvindefossen</div>
+            </div>
+            <span class="carousel-counter" id="carousel-voss-road-counter">1 / 4</span>
+          </div>
+          <div class="carousel-viewport">
+            <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-voss-road', -1)">&#10094;</button>
+            <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-voss-road', 1)">&#10095;</button>
+
+            <div class="carousel-slide active">
+              <div class="carousel-stage" onclick="openLightbox(3)">
+                <img src="images/day-4/04-voss-hillside-sign.jpg" data-lb-id="3" alt="Passing Through Voss" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Waving Goodbye to Voss</div>
+                <div class="photo-caption">Spotting the orange VOSS hillside sign as our bus pulled out of town toward the mountains.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(4)">
+                <img src="images/day-4/05-snow-dusted-valley-lake.jpg" data-lb-id="4" alt="Snowscapes Along the Valley Road" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Snowscapes Along the Valley Road</div>
+                <div class="photo-caption">Snow-dusted pastures, a red boathouse, and dark mountain water along the winter corridor north of Voss.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(5)">
+                <img src="images/day-4/06-tvindefossen-waterfall-roadside.jpg" data-lb-id="5" alt="Tvindefossen Waterfall Along the E16" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Tvindefossen Waterfall Along the E16</div>
+                <div class="photo-caption">Approaching the famous 110-meter waterfall fanning across stepped dark rock beside the snow-lined road.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(6)">
+                <img src="images/day-4/07-tvindefossen-waterfall-closeup.jpg" data-lb-id="6" alt="Tvindefossen Cascading Over Hulking Boulders" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Tvindefossen Cascading Over Hulking Boulders</div>
+                <div class="photo-caption">White ribbons of water tumbling down the jagged cliff face in the crisp winter air.</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-voss-road', 0)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-voss-road', 1)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-voss-road', 2)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-voss-road', 3)"></button>
+          </div>
+        </div>
+
+        <!-- Photo Grid: Gudvangen Fjordtell & Brunost Waffle Stand-In -->
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(7)" tabindex="0" role="button" aria-label="Zoom: Welcome to Gudvangen Fjordtell" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(7);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-4/08-gudvangen-fjordtell-sign.jpg" data-lb-id="7" alt="Welcome to Gudvangen Fjordtell" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Welcome to Gudvangen Fjordtell</div>
+              <div class="photo-caption">A-frame timber beams, runic lettering, and a glowing rooftop sleigh framing the steep cliffs of Gudvangen.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(8)" tabindex="0" role="button" aria-label="Zoom: Roaring Fire Pit Inside Gudvangen Fjordtell" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(8);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-4/09-gudvangen-fjordtell-firepit.jpg" data-lb-id="8" alt="Roaring Fire Pit Inside Gudvangen Fjordtell" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Viking Hearth &amp; Fire Pit</div>
+              <div class="photo-caption">A crackling wood-fired hearth at the center of the lounge keeping the fjord chill at bay.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(9)" tabindex="0" role="button" aria-label="Zoom: Brunost Waffle Stand-In" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(9);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-4/10-brunost-waffle-stand-in.jpg" data-lb-id="9" alt="Brunost Waffle Stand-In" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">The Brunost Waffle Stand-In</div>
+              <div class="photo-caption">Playing the role of the missing Gudvangen waffle: a photogenic folded waffle topped with brunost steps in to play the part!</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(10)" tabindex="0" role="button" aria-label="Zoom: Warm Drinks on the Viking Banquet Tables" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(10);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-4/11-gudvangen-irish-coffee-banquet-table.jpg" data-lb-id="10" alt="Warm Drinks on the Viking Banquet Tables" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Banquet Tables &amp; Warm Mug</div>
+              <div class="photo-caption">A whipped-cream-topped Irish coffee along the long wooden banquet tables inside Gudvangen Fjordtell.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(11)" tabindex="0" role="button" aria-label="Zoom: Leana in the Timber Banquet Hall" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(11);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-4/12-leana-banquet-hall-gudvangen.jpg" data-lb-id="11" alt="Leana in the Timber Banquet Hall" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Fueling Up Before Boarding</div>
+              <div class="photo-caption">Leana in her patterned Norwegian wool sweater beside the banquet table, with our electric ferry waiting at the pier outside.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-fjord">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Afternoon</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.94620,6.96850" target="_blank" rel="noopener">&#128205; N&aelig;r&oslash;yfjord (UNESCO World Heritage)</a>
+        </div>
+        <h2>Gliding Silently Through N&aelig;r&oslash;yfjord on <em>Legacy of the Fjords</em></h2>
+        <p class="chapter-lead tight-bottom">
+          Bellies full of carbohydrates, we walked down to the pier and boarded the <strong>Legacy of the Fjords</strong>, Oslo! This carbon-fiber modern marvel is 100% battery-electric and recharges at each port, with massive floor-to-ceiling panoramic glass windows ideal for sightseeing over the course of the multi-hour voyage.
+        </p>
+        <p class="chapter-lead">
+          Carved over millions of years by massive Ice Age glaciers grinding deep U-shaped troughs through ancient bedrock—and later flooded when the ice retreated and the sea rushed in—the <strong>N&aelig;r&oslash;yfjord</strong> is a UNESCO World Heritage branch of the Sognefjord whose sheer cliffs tower up to 1,400 meters high while narrowing to just 250 meters wide at Bakka. Because our catamaran runs purely on electric motors, it makes no sound at all as it slips silently between those monolithic walls. You can hear distant waterfalls echoing off the rock as you stand out on the bow taking obligatory selfies while thick clouds overhead cast an ethereal gray glow across the still water.
+        </p>
+
+        <!-- Boarding Pair -->
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(12)" tabindex="0" role="button" aria-label="Zoom: Legacy of the Fjords Docked at Gudvangen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(12);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-4/13-legacy-of-the-fjords-docked.jpg" data-lb-id="12" alt="Legacy of the Fjords Docked at Gudvangen" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title"><em>Legacy of the Fjords</em> Charging at the Pier</div>
+              <div class="photo-caption">Plugged into shore power in Gudvangen before casting off on a zero-emission run through N&aelig;r&oslash;yfjord.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(13)" tabindex="0" role="button" aria-label="Zoom: Ready to Embark at Gudvangen Pier" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-4/14-gudvangen-pier-luggage-group.jpg" data-lb-id="13" alt="Ready to Embark at Gudvangen Pier" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">All Hands &amp; Suitcases on the Pier</div>
+              <div class="photo-caption">Kyle, Gary, and Pauline lined up with the luggage beside Gudvangen Kaf&eacute; &amp; Bakeri before boarding.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Carousel 2: Fjord Landscapes & Bow Selfies -->
+        <div class="carousel-card" id="carousel-fjord" data-total="10" data-current="0">
+          <div class="carousel-header">
+            <div>
+              <div class="carousel-heading">Silent Passage Through N&aelig;r&oslash;yfjord</div>
+              <div class="carousel-sub">Monolithic cliffs, echoing waterfalls, panoramic windows, and obligatory bow selfies</div>
+            </div>
+            <span class="carousel-counter" id="carousel-fjord-counter">1 / 10</span>
+          </div>
+          <div class="carousel-viewport">
+            <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-fjord', -1)">&#10094;</button>
+            <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-fjord', 1)">&#10095;</button>
+
+            <div class="carousel-slide active">
+              <div class="carousel-stage" onclick="openLightbox(15)">
+                <img src="images/day-4/16-naeroyfjord-monolithic-walls.jpg" data-lb-id="15" alt="Monolithic Walls of the Nærøyfjord" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Monolithic Walls of the N&aelig;r&oslash;yfjord</div>
+                <div class="photo-caption">Gliding silently between towering glacier-carved cliffs beneath thick, ethereal gray winter clouds.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(14)">
+                <img src="images/day-4/15-kyle-leana-panoramic-cabin.jpg" data-lb-id="14" alt="Panoramic Windows on Legacy of the Fjords" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Panoramic Lounge Views</div>
+                <div class="photo-caption">Kyle and Leana framed by the catamaran&rsquo;s massive floor-to-ceiling windows as snow-dusted ridges drifted past.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(16)">
+                <img src="images/day-4/17-naeroyfjord-cascading-waterfall.jpg" data-lb-id="16" alt="Waterfalls Echoing Across Silent Waters" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Waterfalls Echoing Across Silent Waters</div>
+                <div class="photo-caption">Without engine noise, you could hear waterfalls rushing down the granite slopes long before rounding each bend.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(17)">
+                <img src="images/day-4/18-naeroyfjord-steep-cliffs.jpg" data-lb-id="17" alt="Sheer Cliffs Rising From the Fjord" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Sheer Cliffs Rising From the Fjord</div>
+                <div class="photo-caption">Snow-dusted ledges dropping straight into the dark, mirror-still waters of the UNESCO fjord.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(18)">
+                <img src="images/day-4/19-naeroyfjord-snow-peaks-waterfall.jpg" data-lb-id="18" alt="Snow-Capped Peaks & Ribbon Cascades" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Snow-Capped Peaks &amp; Ribbon Cascades</div>
+                <div class="photo-caption">High alpine snowfields feeding a silver thread of water down the vertical rock wall.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(19)">
+                <img src="images/day-4/20-kyle-leana-bow-selfie.jpg" data-lb-id="19" alt="Obligatory Bow Selfie on Nærøyfjord" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Obligatory Bow Selfie on N&aelig;r&oslash;yfjord</div>
+                <div class="photo-caption">Kyle and Leana out on the open bow railing with a tiny white fjord-side village nestled at the foot of the mountains.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(20)">
+                <img src="images/day-4/21-kyle-leana-bow-portrait.jpg" data-lb-id="20" alt="On Deck With the Fujifilm X-T4" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">On Deck With the Fujifilm X-T4</div>
+                <div class="photo-caption">Pausing at the bow rail while mist rolled softly down the fjord walls behind us.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(21)">
+                <img src="images/day-4/22-kyle-leana-camera-selfie.jpg" data-lb-id="21" alt="Double-Camera Fjord Selfie" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Double-Camera Fjord Selfie</div>
+                <div class="photo-caption">Hoisting the X-T4 overhead for a wide-angle bow selfie framed by towering granite walls.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(22)">
+                <img src="images/day-4/23-leana-pauline-poncho-selfie.jpg" data-lb-id="22" alt="Braving the Fjord Breeze on Deck" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Braving the Fjord Breeze on Deck</div>
+                <div class="photo-caption">Leana and Pauline bundled into hoods and a white <em>Legacy of the Fjords</em> poncho on the open observation deck.</div>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(23)">
+                <img src="images/day-4/24-leana-pauline-windy-poncho.jpg" data-lb-id="23" alt="Wind-Whipped Poncho on the Bow" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Wind-Whipped Poncho on the Bow</div>
+                <div class="photo-caption">Pauline&rsquo;s poncho catching the crisp fjord breeze while Leana leaned in for a laugh at the railing.</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="Go to slide 1" onclick="carouselGo('carousel-fjord', 0)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 2" onclick="carouselGo('carousel-fjord', 1)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 3" onclick="carouselGo('carousel-fjord', 2)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 4" onclick="carouselGo('carousel-fjord', 3)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 5" onclick="carouselGo('carousel-fjord', 4)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 6" onclick="carouselGo('carousel-fjord', 5)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 7" onclick="carouselGo('carousel-fjord', 6)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 8" onclick="carouselGo('carousel-fjord', 7)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 9" onclick="carouselGo('carousel-fjord', 8)"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 10" onclick="carouselGo('carousel-fjord', 9)"></button>
+          </div>
+        </div>
+
+        <!-- Fjord Video Launch Cards -->
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-header">
+              <div class="video-heading">Fjord Clip 1 &middot; Glass-Still N&aelig;r&oslash;yfjord</div>
+              <div class="video-sub">Gliding silently beneath towering snow-dusted fjord cliffs</div>
+            </div>
+            <a class="video-poster clip-1" href="https://drive.google.com/file/d/1QO8z0WE5FUO5o5lqHtXcvVxWxgKTO7wR/view" target="_blank" rel="noopener" aria-label="Watch video: Fjord Clip 1">
+              <div class="video-poster-inner">
+                <div class="video-play-btn" aria-hidden="true">&#9654;</div>
+                <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="video-card">
+            <div class="video-header">
+              <div class="video-heading">Fjord Clip 2 &middot; Cascading Cliff Waterfalls</div>
+              <div class="video-sub">Listening to waterfalls echo across the quiet water</div>
+            </div>
+            <a class="video-poster clip-2" href="https://drive.google.com/file/d/1NiyTJaVRbF_HW9NZmdAAwNj1aYYFSSJp/view" target="_blank" rel="noopener" aria-label="Watch video: Fjord Clip 2">
+              <div class="video-poster-inner">
+                <div class="video-play-btn" aria-hidden="true">&#9654;</div>
+                <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="video-card">
+            <div class="video-header">
+              <div class="video-heading">Fjord Clip 3 &middot; Bow Deck Panorama</div>
+              <div class="video-sub">Sweeping winter views from the deck of <em>Legacy of the Fjords</em></div>
+            </div>
+            <a class="video-poster clip-3" href="https://drive.google.com/file/d/1ca9hbBKqo04-j-2Zbddbp8cRu9mowhEA/view" target="_blank" rel="noopener" aria-label="Watch video: Fjord Clip 3">
+              <div class="video-poster-inner">
+                <div class="video-play-btn" aria-hidden="true">&#9654;</div>
+                <span class="video-poster-cta">Tap to Watch Video &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter" id="ch-flam">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Late Afternoon &amp; Evening</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.86295,7.11435" target="_blank" rel="noopener">&#128205; Fl&aring;msbrygga &amp; &AElig;gir BrewPub</a>
+        </div>
+        <h2>Arrival in Fl&aring;m &amp; Viking Feast at &AElig;gir BrewPub</h2>
+        <p class="chapter-lead tight-bottom">
+          At the end of our voyage, we stepped ashore in <strong>Fl&aring;m</strong>! Fl&aring;m is a fascinating town, partially because only one or two people we met there were actually from Fl&aring;m. Norway has a fantastic seasonal work-visa program that brings residents from across Europe and beyond to work in its tourism industry—many of the folks we chatted with had come for the summer season and decided to stay right through winter, making it a delight to swap stories about where everyone was from.
+        </p>
+        <p class="chapter-lead">
+          From the main port of Fl&aring;m, you can see&hellip; well&hellip; all of Fl&aring;m. It is not a large place, but it is deeply charming. After a quick check-in at our hotel, <strong>Fl&aring;msbrygga</strong>, and a cursory stroll past the glowing holiday light train on the plaza, we settled in for dinner at <strong>&AElig;gir BrewPub</strong>. This fantastically Norse-themed timber hall had a roaring central fireplace keeping the winter chill at bay and intricate Viking wood carvings all around. They were packed to the gills—practically every winter traveler in Fl&aring;m seemed to be staying at the same hotel—but our wonderful bartender, visiting from France, kept the food, drinks, and good cheer flowing all evening.
+        </p>
+
+        <!-- Flåm Arrival & Flåmsbrygga Grid -->
+        <div class="photo-grid grid-3">
+          <figure class="photo-card" onclick="openLightbox(24)" tabindex="0" role="button" aria-label="Zoom: Arrival in Charming Flåm" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(24);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-4/25-flam-visitor-center-arrival.jpg" data-lb-id="24" alt="Arrival in Charming Flåm" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Arrival in Charming Fl&aring;m</div>
+              <div class="photo-caption">Kyle and Pauline outside Fl&aring;m&rsquo;s red timber visitor center beneath snow-streaked mountains.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(25)" tabindex="0" role="button" aria-label="Zoom: Flåm's Illuminated Holiday Train" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(25);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-4/26-flam-illuminated-light-train.jpg" data-lb-id="25" alt="Flåm's Illuminated Holiday Train" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Illuminated Holiday Train</div>
+              <div class="photo-caption">A sparkling wire-frame locomotive glowing on the harbor plaza outside the Fl&aring;m Utsalg shop.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(26)" tabindex="0" role="button" aria-label="Zoom: Norse Carvings at Flåmsbrygga & Furukroa" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(26);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-4/27-flamsbrygga-furukroa-norse-carvings.jpg" data-lb-id="26" alt="Norse Carvings at Flåmsbrygga & Furukroa" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Fl&aring;msbrygga &amp; Norse Carvings</div>
+              <div class="photo-caption">Leana, Gary, and Pauline outside our fjordside stay beneath carved Viking figures and the World Tree Yggdrasil.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Ægir BrewPub Dinner Grid -->
+        <div class="photo-grid grid-3">
+          <figure class="photo-card" onclick="openLightbox(27)" tabindex="0" role="button" aria-label="Zoom: Crispy-Skinned Arctic Char at Ægir BrewPub" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(27);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-4/28-aegir-brewpub-arctic-char-roe.jpg" data-lb-id="28" alt="Crispy-Skinned Arctic Char at Ægir BrewPub" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Crispy-Skinned Fish &amp; Trout Roe</div>
+              <div class="photo-caption">Pan-seared Norwegian fish crowned with golden trout roe and fresh pea shoots over roasted vegetables.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(28)" tabindex="0" role="button" aria-label="Zoom: Slow-Braised Shank & Lingonberries" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(28);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-4/29-aegir-brewpub-braised-shank.jpg" data-lb-id="29" alt="Slow-Braised Shank & Lingonberries" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Slow-Braised Shank &amp; Lingonberries</div>
+              <div class="photo-caption">Rich, fall-off-the-bone meat glazed in caramelized onion gravy with creamy mashed potatoes and tart lingonberries.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(29)" tabindex="0" role="button" aria-label="Zoom: Candlelit Viking Feast in Flåm" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(29);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-4/30-aegir-brewpub-dinner-spread.jpg" data-lb-id="30" alt="Candlelit Viking Feast in Flåm" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Candlelit Comfort at &AElig;gir</div>
+              <div class="photo-caption">Braised red cabbage, mashed potatoes, lingonberries, and warm candlelight after a long day of multi-modal fjord travel.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 11. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Norway Winter Adventure &middot; Day 4</strong> &mdash; Bergen, Voss, Gudvangen, &amp; Fl&aring;m &middot; December 16, 2024
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="day-3.html">&larr; Previous Day</a>
+        <a class="footer-pill" href="index.html">Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-5.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <span class="lb-counter" id="lb-counter">1 / 30</span>
+    <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#10094;</button>
+      <img class="lb-img" id="lb-img" src="" alt="">
+      <button type="button" class="lb-nav next" aria-label="Next photo" onclick="stepLightbox(1)">&#10095;</button>
+    </div>
+    <div class="lb-caption">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+    </div>
+  </div>
+
+  <script>
+    const LIGHTBOX_META = [{"title": "The Spiral Staircase Ambush", "caption": "Attempting to sprint down Torget 1B's three-story spiral staircase with two enormous suitcases\u2014moments after Kyle's foot wedged between the bags."}, {"title": "Thump at the Landing (Still Alive!)", "caption": "Sliding down the stairs like a traveling turtle to a solid stop against the wall\u2014with just enough wherewithal left to flash Leana and Gary a reassuring thumbs-up."}, {"title": "Morning Train East to Voss", "caption": "Pauline and Gary settled into their Vy train seats with hot drinks after a quick taxi dash from Torget 1B to Bergen Station."}, {"title": "Passing Through Voss", "caption": "Waving goodbye to the hillside VOSS sign almost as soon as we arrived, hopping straight from the train onto our mountain bus toward Gudvangen."}, {"title": "Snowscapes Along the Valley Road", "caption": "Snow-dusted fields, red lakeside cabins, and a rushing river still fighting off the winter freeze on the drive toward Gudvangen."}, {"title": "Tvindefossen Waterfall Along the E16", "caption": "Approaching the 110-meter-tall stepped cascade of Tvindefossen just north of Voss, spilling in white ribbons down dark bedrock."}, {"title": "Tvindefossen Cascading Over Hulking Boulders", "caption": "A closer look at Tvindefossen's multi-tiered curtain of water plunging down the rocky cliffside along the route to Gudvangen."}, {"title": "Welcome to Gudvangen Fjordtell", "caption": "The runic-lettered sign topped with a glowing sleigh and reindeer welcoming travelers to Gudvangen at the head of the N\u00e6r\u00f8yfjord."}, {"title": "Roaring Fire Pit Inside Gudvangen Fjordtell", "caption": "A blazing central hearth stacked with birch logs warming the timber-beamed hall before our fjord voyage."}, {"title": "Brunost Waffle Stand-In (A Photogenic Ringer!)", "caption": "Since Kyle devoured the first Gudvangen brunost waffle too fast to photograph, a photogenic folded waffle topped with brunost steps in to play the part!"}, {"title": "Warm Drinks on the Viking Banquet Tables", "caption": "A whipped-cream-topped Irish coffee waiting on one of Gudvangen Fjordtell's long wooden banquet tables beside the glass roof."}, {"title": "Leana in the Timber Banquet Hall", "caption": "Leana warming up beneath the glass-and-timber roof in her Norwegian wool sweater, with our electric ferry docked just outside the windows."}, {"title": "Legacy of the Fjords Docked at Gudvangen", "caption": "Our all-electric carbon-fiber catamaran, Legacy of the Fjords, plugged into shore power at the Gudvangen pier before casting off into N\u00e6r\u00f8yfjord."}, {"title": "Ready to Embark at Gudvangen Pier", "caption": "Kyle, Gary, and Pauline gathered on the rain-slicked dock with our suitcases beside Gudvangen Kaf\u00e9 & Bakeri before boarding."}, {"title": "Panoramic Windows on Legacy of the Fjords", "caption": "Kyle and Leana inside the glass-wrapped lounge as towering snow-dusted fjord walls slipped silently past outside."}, {"title": "Monolithic Walls of the N\u00e6r\u00f8yfjord", "caption": "Gliding through the narrow, glacier-carved corridor of UNESCO-listed N\u00e6r\u00f8yfjord beneath thick, ethereal gray clouds."}, {"title": "Waterfalls Echoing Across Silent Waters", "caption": "With zero diesel engine rumble from the electric motors, the rush of mountain waterfalls carried clearly across the still fjord."}, {"title": "Sheer Cliffs Rising From the Fjord", "caption": "Steep rock walls climbing more than a thousand meters straight out of the dark water along the narrowest stretch of the passage."}, {"title": "Snow-Capped Peaks & Ribbon Cascades", "caption": "High winter snowfields feeding thin silver waterfalls down the mossy cliffs above N\u00e6r\u00f8yfjord."}, {"title": "Obligatory Bow Selfie on N\u00e6r\u00f8yfjord", "caption": "Kyle and Leana out on the open bow railing with misty mountains and a tiny fjord-side village tucked along the shore behind us."}, {"title": "On Deck With the Fujifilm X-T4", "caption": "Standing at the bow of Legacy of the Fjords as fog drifted low across the snow-dusted peaks."}, {"title": "Double-Camera Fjord Selfie", "caption": "Kyle hoisting the X-T4 overhead for a wide-angle bow selfie framed by towering granite walls."}, {"title": "Braving the Fjord Breeze on Deck", "caption": "Leana and Pauline bundled into hoods and a white Legacy of the Fjords poncho out on the breezy observation deck."}, {"title": "Wind-Whipped Poncho on the Bow", "caption": "Pauline's white ferry poncho catching the fjord wind while Leana leaned in for a laugh at the bow railing."}, {"title": "Arrival in Charming Fl\u00e5m", "caption": "Stepping ashore at Fl\u00e5m's red timber Tickets & Visitor Center beneath snow-streaked mountain walls."}, {"title": "Fl\u00e5m's Illuminated Holiday Train", "caption": "A glowing wire-frame locomotive sparkling on the cobblestone plaza outside the Fl\u00e5m Utsalg outlet."}, {"title": "Norse Carvings at Fl\u00e5msbrygga & Furukroa", "caption": "Leana, Gary, and Pauline outside our fjordside hotel complex, flanked by intricate Viking and Yggdrasil wood carvings."}, {"title": "Crispy-Skinned Arctic Char at \u00c6gir BrewPub", "caption": "Pan-seared Norwegian fish topped with golden trout roe and fresh pea shoots over roasted root vegetables and grains."}, {"title": "Slow-Braised Shank & Lingonberries", "caption": "Hearty winter comfort food at \u00c6gir BrewPub: tender braised meat with creamy mashed potatoes, braised red cabbage, caramelized onions, and bright lingonberries."}, {"title": "Candlelit Viking Feast in Fl\u00e5m", "caption": "Settling into \u00c6gir BrewPub's bustling Norse timber dining room for a warm, celebratory meal after our multi-modal journey across the fjords."}];
+    const MAP_STOPS = [{"num": 1, "name": "Torget 1B & Bergen Station", "time": "Early Morning", "lat": 60.39028, "lng": 5.33333, "note": "Survived the three-story spiral staircase tumble with two suitcases and caught a taxi to Bergen stasjon for the morning train east.", "chapter": "#ch-stairs"}, {"num": 2, "name": "Voss Station", "time": "Mid-Morning", "lat": 60.62903, "lng": 6.41068, "note": "Quick rail-to-bus transfer in Voss\u2014barely enough time to wave goodbye before climbing into the snowy mountains.", "chapter": "#ch-gudvangen"}, {"num": 3, "name": "Tvindefossen Waterfall", "time": "Late Morning", "lat": 60.72545, "lng": 6.48988, "note": "Multi-tiered 110-meter waterfall cascading over hulking boulders along the snowy E16 river valley.", "chapter": "#ch-gudvangen"}, {"num": 4, "name": "Gudvangen Fjordtell & Pier", "time": "Midday", "lat": 60.88068, "lng": 6.83884, "note": "Viking-style banquet hall, roaring fire pit, and our first Norwegian waffles with brunost before boarding.", "chapter": "#ch-gudvangen"}, {"num": 5, "name": "N\u00e6r\u00f8yfjord (Legacy of the Fjords)", "time": "Afternoon", "lat": 60.9462, "lng": 6.9685, "note": "Silent all-electric catamaran cruise through UNESCO-listed glacier-carved fjord walls.", "chapter": "#ch-fjord"}, {"num": 6, "name": "Fl\u00e5msbrygga & \u00c6gir BrewPub, Fl\u00e5m", "time": "Late Afternoon & Evening", "lat": 60.86295, "lng": 7.11435, "note": "Checked into Fl\u00e5msbrygga and wrapped up the day with a Norse-themed dinner at \u00c6gir BrewPub.", "chapter": "#ch-flam"}];
+    let lbIndex = 0;
+
+    // Interactive Leaflet Route Map (Esri Street default + Topo toggle)
+    let routeMap = null;
+    let mapMarkers = [];
+    let routeBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initRouteMap() {
+      if (typeof L === 'undefined') return;
+      routeMap = L.map('day-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(routeMap);
+
+      const latLngs = [];
+      MAP_STOPS.forEach((stop) => {
+        const ll = [stop.lat, stop.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin">' + stop.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + stop.lat + ',' + stop.lng;
+        const popupHtml =
+          '<div class="popup-time">' + stop.time + '</div>' +
+          '<div class="popup-title">' + stop.num + '. ' + stop.name + '</div>' +
+          '<div class="popup-note">' + stop.note + '</div>' +
+          '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(routeMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+
+      L.polyline(latLngs, {
+        color: '#2E7D7B',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '7, 7'
+      }).addTo(routeMap);
+
+      routeBounds = L.latLngBounds(latLngs);
+      routeMap.fitBounds(routeBounds, { padding: [36, 36] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!routeMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) routeMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(routeMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!routeMap || !mapMarkers[index]) return;
+      const stop = MAP_STOPS[index];
+      routeMap.setView([stop.lat, stop.lng], 13, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!routeMap || !routeBounds) return;
+      routeMap.closePopup();
+      routeMap.fitBounds(routeBounds, { padding: [36, 36], animate: true });
+    }
+
+    initRouteMap();
+
+    // Carousels
+    function carouselGo(id, index) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const total = parseInt(el.dataset.total, 10);
+      const next = ((index % total) + total) % total;
+      el.dataset.current = String(next);
+      el.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === next));
+      el.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === next));
+      const counter = document.getElementById(id + '-counter');
+      if (counter) counter.textContent = (next + 1) + ' / ' + total;
+    }
+
+    function carouselStep(id, delta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = parseInt(el.dataset.current || '0', 10);
+      carouselGo(id, cur + delta);
+    }
+
+    document.querySelectorAll('.carousel-card').forEach(card => {
+      let startX = 0;
+      const vp = card.querySelector('.carousel-viewport');
+      vp.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      vp.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) carouselStep(card.id, dx < 0 ? 1 : -1);
+      }, { passive: true });
+    });
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbCounter = document.getElementById('lb-counter');
+
+    function renderLightbox() {
+      const item = LIGHTBOX_META[lbIndex];
+      const srcEl = document.querySelector('img[data-lb-id="' + lbIndex + '"]');
+      if (!item || !srcEl) return;
+      lbImg.src = srcEl.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbDesc.textContent = item.caption;
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + LIGHTBOX_META.length;
+    }
+
+    function openLightbox(index) {
+      lbIndex = ((index % LIGHTBOX_META.length) + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      lbIndex = ((lbIndex + delta) % LIGHTBOX_META.length + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+    }
+
+    lb.addEventListener('click', e => {
+      if (e.target === lb) closeLightbox();
+    });
+
+    let lbTouchX = 0;
+    lb.addEventListener('touchstart', e => { lbTouchX = e.changedTouches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - lbTouchX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  </script>
+</body>
+</html>
