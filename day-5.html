@@ -1145,6 +1145,20 @@
       .lb-nav.next { right: calc(50% - 54px); }
       .lb-caption { margin-top: 66px; }
     }
+    /* Fix extra space at the bottom of photo cards */
+.photo-card {
+  height: auto;
+  min-height: 0;
+  align-self: start; /* Prevents grid/flex rows from stretching shorter cards */
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-meta {
+  height: auto;
+  min-height: 0;
+  flex: 0 0 auto; /* Stops the caption box from stretching to fill extra space */
+}
   </style>
 </head>
 <body>
