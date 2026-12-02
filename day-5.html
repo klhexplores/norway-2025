@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 5 &middot; Black Ice, Stegastein Snowballs, &amp; Floating Fjord Sauna &mdash; Norway Winter Adventure</title>
+  <link rel="preload" as="image" href="images/day-5/05-stegastein-aurlandsfjord-panorama.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #F4F8FA;
+      --surface: #FFFFFF;
+      --primary: #1A3B4C;
+      --accent: #2E7D7B;
+      --accent-soft: #E7F4F3;
+      --badge-bg: #E6F0F5;
+      --border: #DCE6EC;
+      --hero-fallback: #0F232E;
+      --eyebrow: #C8EAE8;
+      --text: #1E2D36;
+      --muted: #5A6E7A;
+      --shadow: 0 6px 22px rgba(26, 59, 76, 0.07);
+      --shadow-hover: 0 12px 30px rgba(26, 59, 76, 0.13);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image:
+        linear-gradient(180deg, rgba(15, 35, 46, 0.50) 0%, rgba(15, 35, 46, 0.76) 65%, rgba(15, 35, 46, 0.92) 100%),
+        url('images/day-5/05-stegastein-aurlandsfjord-panorama.jpg');
+      background-size: cover;
+      background-position: center 45%;
+      color: #FFFFFF;
+      padding: 60px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      max-width: 820px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 740px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat-item {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .stat-label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      margin-bottom: 2px;
+    }
+    .stat-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation */
+    .chapter-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .chapter-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chapter-nav-inner::-webkit-scrollbar { display: none; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Northern Lights Tracker Banner */
+    .aurora-card {
+      background: linear-gradient(135deg, #102A38 0%, #1A3B4C 58%, #1E5457 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      border: 1px solid rgba(200, 234, 232, 0.22);
+    }
+    .aurora-copy {
+      flex: 1 1 460px;
+    }
+    .aurora-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--eyebrow);
+      margin-bottom: 4px;
+    }
+    .aurora-copy p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .aurora-counter {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(200, 234, 232, 0.35);
+      border-radius: 12px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 195px;
+    }
+    .aurora-num {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #8CF0E6;
+    }
+    .aurora-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 3px;
+    }
+
+    /* 4. Interactive Route Map Card */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 44px;
+    }
+    .map-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .map-title-group h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .map-title-group p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .map-btn:hover, .map-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    #route-map {
+      width: 100%;
+      height: 360px;
+      background: #E8F0F5;
+    }
+    .map-stops-bar {
+      padding: 12px 16px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .stop-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .stop-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .custom-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* 5. Timeline Chapters */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 16px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--border) 100%);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 54px;
+      scroll-margin-top: 64px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 8px;
+    }
+    .time-badge {
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background 0.16s ease;
+    }
+    .gps-pill:hover {
+      background: #D3ECEA;
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.42rem, 2.8vw, 1.92rem);
+      color: var(--primary);
+      line-height: 1.24;
+      margin-bottom: 12px;
+    }
+    .chapter-lead {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    /* 6. Photo Grids */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-asym { grid-template-columns: 1.35fr 1fr; }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #14191F;
+    }
+    .ratio-pano { aspect-ratio: 21 / 8; }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.025);
+    }
+    .photo-meta {
+      padding: 13px 16px 15px;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-caption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 7. Swipeable Carousel */
+    .carousel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin: 22px 0;
+    }
+    .carousel-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .carousel-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+    .carousel-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .carousel-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .carousel-stage {
+      position: relative;
+      background: #14191F;
+    }
+    .carousel-slide {
+      display: none;
+      cursor: pointer;
+    }
+    .carousel-slide.active {
+      display: block;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: min(64vh, 520px);
+      object-fit: contain;
+      display: block;
+      background: #14191F;
+    }
+    .slide-caption {
+      background: var(--surface);
+      color: var(--text);
+      padding: 13px 18px;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+    .slide-caption strong {
+      color: var(--primary);
+    }
+    .carousel-btn {
+      position: absolute;
+      top: calc(min(64vh, 520px) / 2);
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 35, 46, 0.72);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s ease;
+      z-index: 5;
+    }
+    .carousel-btn:hover {
+      background: var(--accent);
+    }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 11px 16px 14px;
+      background: var(--surface);
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .carousel-dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    /* 8. Ad-Free Video Cards & Interactive Guessing Game */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin: 22px 0;
+      box-shadow: var(--shadow);
+    }
+    .quiz-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .quiz-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.16rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .quiz-card > p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .quiz-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quiz-method {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+    .quiz-method span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .quiz-select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .quiz-btn {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .quiz-btn:hover {
+      background: var(--primary);
+    }
+    .quiz-btn.secondary {
+      background: var(--bg);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .quiz-btn.secondary:hover {
+      background: var(--accent-soft);
+    }
+    .quiz-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .quiz-result.show {
+      display: block;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-poster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: #FFFFFF;
+      min-height: 215px;
+      padding: 24px 18px;
+      background: linear-gradient(150deg, #102531 0%, #1A3B4C 55%, #235B5D 100%);
+      transition: opacity 0.2s ease;
+    }
+    .video-poster:hover {
+      opacity: 0.94;
+    }
+    .play-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .video-poster-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .video-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .video-meta {
+      padding: 12px 15px 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* 9. Styled Traveler Thought Box */
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+    }
+    .thought-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .thought-author {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .thought-tag {
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .thought-box p {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .thought-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 10. Full-Screen Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 18, 24, 0.95);
+      color: #FFFFFF;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .lb-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--eyebrow);
+    }
+    .lb-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFFFFF;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      margin: 10px 0;
+    }
+    .lb-img {
+      max-width: 92vw;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 35, 46, 0.78);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .lb-nav.prev { left: 8px; }
+    .lb-nav.next { right: 8px; }
+    .lb-caption {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+    .lb-desc {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* 11. Footer Navigation */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 26px 20px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+    }
+    .footer-credit {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-pill {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--primary);
+      transition: all 0.16s ease;
+    }
+    .footer-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .grid-asym, .quiz-grid, .video-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+      .ratio-pano { aspect-ratio: 16 / 9; }
+      #route-map { height: 290px; }
+      .timeline { padding-left: 22px; }
+      .chapter-dot { left: -22px; width: 14px; height: 14px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- 1. Journey Arc Top Strip -->
+  <nav class="journey-arc" aria-label="Trip route stages">
+    <div class="journey-arc-inner">
+      <div class="trip-brand">Norway Winter Adventure &middot; Part 1: Christmas Wonderland</div>
+      <div class="arc-stops">
+        <a class="arc-stop" href="day-1.html">Bergen</a>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop active">Fl&aring;m &amp; Aurland</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Oslo</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">R&oslash;ros &amp; Savalen</span>
+        <span class="arc-sep">&rarr;</span>
+        <span class="arc-stop">Troms&oslash; &amp; Alta</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Header -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Day 5 &middot; Tuesday, December 17, 2024 &middot; Fl&aring;m &amp; Aurland, Norway</div>
+      <h1>Black Ice, Stegastein Snowballs, &amp; Floating Fjord Sauna</h1>
+      <p class="hero-subtitle">
+        A peaceful winter morning along Fl&aring;m&rsquo;s empty waterfront interrupted by an echoing black-ice yelp, our first snowball fight 650 meters above the Aurlandsfjord, and three very different cold-plunge entries from a floating sauna.
+      </p>
+      <div class="route-pills">
+        <span class="route-pill">Fl&aring;m Waterfront</span>
+        <span class="route-pill">Aurland Shoe Outpost</span>
+        <span class="route-pill">Stegastein Viewpoint (650 m)</span>
+        <span class="route-pill">Floating Fjord Sauna</span>
+        <span class="route-pill">Fl&aring;m Marina Dinner</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Window</span>
+          <span class="stat-value">Morning &ndash; Evening CET</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">Fl&aring;msbrygga, Fl&aring;m</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation -->
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    <div class="chapter-nav-inner">
+      <div class="nav-links">
+        <a class="nav-link" href="#route-section">Route Map</a>
+        <a class="nav-link" href="#ch-morning">1. Fl&aring;m &amp; Black Ice</a>
+        <a class="nav-link" href="#ch-stegastein">2. Stegastein Viewpoint</a>
+        <a class="nav-link" href="#ch-sauna">3. Floating Fjord Sauna</a>
+        <a class="nav-link" href="#ch-dinner">4. Fjord Fish Stew</a>
+      </div>
+      <div class="zoom-hint">Tap any photo to zoom</div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Northern Lights Tracker -->
+    <section class="aurora-card" aria-label="Northern Lights Tracker">
+      <div class="aurora-copy">
+        <div class="aurora-eyebrow">Northern Lights Tracker &middot; Part 1: Christmas Wonderland</div>
+        <p>
+          Still deep in the fjords during Part 1 of our journey before heading north into the polar night. Will we ever catch the northern lights dancing across the sky?
+        </p>
+      </div>
+      <div class="aurora-counter">
+        <span class="aurora-num">5</span>
+        <span class="aurora-label">Days Without a Northern Lights Sighting</span>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Daily Route Map -->
+    <section class="map-card" id="route-section" aria-label="Interactive Daily Route Map">
+      <div class="map-header">
+        <div class="map-title-group">
+          <h2>Day 5 Route &middot; Fl&aring;m &amp; Stegastein Overlook</h2>
+          <p>Tap any pin or stop pill to explore where we wandered around Fl&aring;m and high above the Aurlandsfjord.</p>
+        </div>
+        <div class="map-controls">
+          <button type="button" class="map-btn active" id="btn-street" onclick="setLayer('street')">Street</button>
+          <button type="button" class="map-btn" id="btn-topo" onclick="setLayer('topo')">Topo</button>
+          <button type="button" class="map-btn" onclick="resetMapView()">Reset View</button>
+        </div>
+      </div>
+      <div id="route-map"></div>
+      <div class="map-stops-bar" id="map-stops-bar"></div>
+    </section>
+
+    <!-- 5. Chronological Timeline Chapters -->
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-morning">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Morning &middot; ~9:30 &ndash; 11:30 AM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=60.86342,7.11495" target="_blank" rel="noopener">&#128205; Fl&aring;m Waterfront</a>
+        </div>
+        <h2>Winter Hibernation in Fl&aring;m &amp; the Black-Ice Symphony</h2>
+        <p class="chapter-lead">
+          After rolling out of bed and grabbing a quick breakfast at <strong>Fl&aring;msbrygga</strong>, we set out to explore Fl&aring;m. We quickly learned that while Fl&aring;m is a massively popular summer cruise destination, in mid-December it serves as more of a quiet landing zone before winter travelers continue on their journeys. Because of the off-season lull, several local attractions—including the local outpost of the famous <strong>Aurland Shoe Factory</strong> (<em>Aurlandskoen</em>, the &Eacute;conomus&eacute;e workshop just down the fjord that created the 1930s Norwegian moccasin credited with inspiring the American penny loafer)—were closed, leaving the streets distinctly empty. Even so, with snow-dusted peaks rising straight out of glassy fjord water, there was plenty of natural beauty to soak in.
+        </p>
+
+        <aside class="thought-box" aria-label="Kyle's Thoughts">
+          <div class="thought-header">
+            <span class="thought-author">Kyle&rsquo;s Thoughts</span>
+            <span class="thought-tag">Black Ice &amp; Surround Sound</span>
+          </div>
+          <p>
+            During our morning walk through what felt like our own private slice of a Norse fjord town, Leana and I split off from her parents for a nice stroll down by the water. During this stroll, I slid on a patch of black ice on my still-tender ankle and let out a new sort of echoing yelp that I did not know I was capable of making as the pain zapped through my body.
+          </p>
+          <p>
+            This yelp reverberated from the mountaintops in a symphonic surround sound of shock. Later, when we met back up with Gary and Pauline, they mentioned they heard some sort of strange animal cry in the morning. It was me. I was the strange animal. That makes sense.
+          </p>
+        </aside>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(0)" tabindex="0" role="button" aria-label="Zoom: Quiet Winter Morning on Flåm Harbor" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(0);}">
+            <div class="photo-frame ratio-pano">
+              <img src="images/day-5/01-flam-harbor-morning-panorama.jpg" data-lb-id="0" alt="Quiet Winter Morning on Flåm Harbor" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Quiet Winter Morning on Fl&aring;m Harbor</div>
+              <div class="photo-caption">Early morning along Fl&aring;m&rsquo;s empty waterfront, with our electric catamaran moored across glassy water beneath snow-dusted peaks.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(1)" tabindex="0" role="button" aria-label="Zoom: Empty Winter Streets of Flåm" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}">
+            <div class="photo-frame ratio-16-10">
+              <img src="images/day-5/02-flam-waterfront-stroll-panorama.jpg" data-lb-id="1" alt="Empty Winter Streets of Flåm" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Empty Winter Streets of Fl&aring;m</div>
+              <div class="photo-caption">Red and yellow timber buildings along the quiet dockside plaza during Fl&aring;m&rsquo;s peaceful December off-season.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(2)" tabindex="0" role="button" aria-label="Zoom: Private Slice of a Norse Fjord Town" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(2);}">
+            <div class="photo-frame ratio-16-10">
+              <img src="images/day-5/03-flam-plaza-and-snow-peaks.jpg" data-lb-id="2" alt="Private Slice of a Norse Fjord Town" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Private Slice of a Norse Fjord Town</div>
+              <div class="photo-caption">Towering snow-dusted mountains framing Fl&aring;m&rsquo;s near-empty plaza shortly after Kyle&rsquo;s echoing black-ice solo concert.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(3)" tabindex="0" role="button" aria-label="Zoom: Harbor, Valley, &amp; Quiet Pier" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(3);}">
+            <div class="photo-frame ratio-pano">
+              <img src="images/day-5/04-flam-harbor-and-valley-panorama.jpg" data-lb-id="3" alt="Harbor, Valley, &amp; Quiet Pier" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Harbor, Valley, &amp; Quiet Pier</div>
+              <div class="photo-caption">A sweeping harbor-to-mountain panorama showing why Fl&aring;m feels like a serene winter landing zone once the summer crowds depart.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-stegastein">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Midday &middot; ~12:00 &ndash; 1:45 PM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=60.90856,7.21210" target="_blank" rel="noopener">&#128205; Stegastein Viewpoint (650 m)</a>
+        </div>
+        <h2>High Above the Aurlandsfjord at Stegastein Viewpoint</h2>
+        <p class="chapter-lead">
+          From Fl&aring;m, we boarded a bus winding up the steep mountain switchbacks to <strong>Stegastein</strong>, the dramatic cantilevered overlook designed by Norwegian <em>arkitekts</em> <strong>Todd Saunders</strong> and <strong>Tommie Wilhelmsen</strong>. Opened in 2006 along the Aurlandsfjellet National Tourist Route (the &ldquo;Snow Road&rdquo;), the steel-and-laminated-pine platform juts <strong>30 meters</strong> straight out from the mountainside and hovers roughly <strong>650 meters</strong> above the deep blue waters of the <strong>Aurlandsfjord</strong> (a branch of the mighty Sognefjord). Up here in the fresh snow, Leana and I broke into our very first snowball fight of the trip while watching fjord vessels like the one we cruised in on glide silently across the water far below.
+        </p>
+
+        <!-- Carousel: Stegastein Overlook & Snowball Fight -->
+        <div class="carousel-card" id="c-stegastein">
+          <div class="carousel-header">
+            <div>
+              <div class="carousel-title">Stegastein Viewpoint &amp; First Snowball Fight</div>
+              <div class="carousel-sub">Swipe or use arrows &middot; Tap any slide to view full-screen</div>
+            </div>
+            <div class="carousel-badge" id="c-stegastein-badge">1 / 9</div>
+          </div>
+          <div class="carousel-stage">
+            <button type="button" class="carousel-btn prev" onclick="stepCarousel('c-stegastein', -1)" aria-label="Previous slide">&#10094;</button>
+            <button type="button" class="carousel-btn next" onclick="stepCarousel('c-stegastein', 1)" aria-label="Next slide">&#10095;</button>
+              <div class="carousel-slide active" onclick="openLightbox(4)">
+                <img src="images/day-5/05-stegastein-aurlandsfjord-panorama.jpg" data-lb-id="4" alt="Aurlandsfjord From 650 Meters Up" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>Aurlandsfjord From 650 Meters Up</strong> &mdash; Looking down the deep blue waters of the Aurlandsfjord from arkitekts Todd Saunders and Tommie Wilhelmsen&#x27;s cantilevered platform.
+                </div>
+              </div>
+              <div class="carousel-slide" onclick="openLightbox(5)">
+                <img src="images/day-5/06-leana-stegastein-glass-railing.jpg" data-lb-id="5" alt="Leana at the Edge of the Sky" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>Leana at the Edge of the Sky</strong> &mdash; Leana soaking in the panoramic fjord views beside Stegastein&#x27;s angled glass barrier, 30 meters out from the mountainside.
+                </div>
+              </div>
+              <div class="carousel-slide" onclick="openLightbox(6)">
+                <img src="images/day-5/07-kyle-leana-stegastein-selfie.jpg" data-lb-id="6" alt="Selfie Over the Aurlandsfjord" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>Selfie Over the Aurlandsfjord</strong> &mdash; Kyle and Leana bundled up in the snow at Stegastein with steep white-capped fjord walls stretching into the distance.
+                </div>
+              </div>
+              <div class="carousel-slide" onclick="openLightbox(7)">
+                <img src="images/day-5/08-leana-pauline-stegastein-viewpoint.jpg" data-lb-id="7" alt="Leana &amp; Pauline Above the Fjord" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>Leana &amp; Pauline Above the Fjord</strong> &mdash; Leana and Pauline smiling along the laminated pine walkway as fellow visitors gaze out over the snow-dusted peaks.
+                </div>
+              </div>
+              <div class="carousel-slide" onclick="openLightbox(8)">
+                <img src="images/day-5/09-family-group-stegastein-tip.jpg" data-lb-id="8" alt="The Whole Crew at Stegastein&#x27;s Tip" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>The Whole Crew at Stegastein&#x27;s Tip</strong> &mdash; Gary, Pauline, Leana, and Kyle gathered right at the glass prow of Stegastein, 650 meters above the Aurlandsfjord.
+                </div>
+              </div>
+              <div class="carousel-slide" onclick="openLightbox(9)">
+                <img src="images/day-5/10-heart-drawn-in-stegastein-snow.jpg" data-lb-id="9" alt="A Heart in the Fresh Snow" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>A Heart in the Fresh Snow</strong> &mdash; A snow heart pressed into the fresh powder along the stone wall near the Stegastein overlook.
+                </div>
+              </div>
+              <div class="carousel-slide" onclick="openLightbox(10)">
+                <img src="images/day-5/11-leana-snowball-fight-flurry.jpg" data-lb-id="10" alt="First Snowball Fight of the Trip" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>First Snowball Fight of the Trip</strong> &mdash; Leana mid-throw in a burst of flying snow along the mountain road by Stegastein during our very first snowball fight in Norway.
+                </div>
+              </div>
+              <div class="carousel-slide" onclick="openLightbox(11)">
+                <img src="images/day-5/12-pauline-gary-snow-walkway.jpg" data-lb-id="11" alt="Pauline &amp; Gary on the Snowy Approach" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>Pauline &amp; Gary on the Snowy Approach</strong> &mdash; Pauline and Gary strolling hand-in-hand back along the snow-covered timber bridge framed by evergreen slopes.
+                </div>
+              </div>
+              <div class="carousel-slide" onclick="openLightbox(12)">
+                <img src="images/day-5/13-ship-in-aurlandsfjord-below.jpg" data-lb-id="12" alt="Passing Fjord Vessel Far Below" loading="lazy" decoding="async">
+                <div class="slide-caption">
+                  <strong>Passing Fjord Vessel Far Below</strong> &mdash; Spotting a sleek fjord vessel gliding across the dark mirror of the Aurlandsfjord—just like the electric boat that brought us into Flåm.
+                </div>
+              </div>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" onclick="goSlide('c-stegastein', 0)" aria-label="Slide 1"></button> <button type="button" class="carousel-dot" onclick="goSlide('c-stegastein', 1)" aria-label="Slide 2"></button> <button type="button" class="carousel-dot" onclick="goSlide('c-stegastein', 2)" aria-label="Slide 3"></button> <button type="button" class="carousel-dot" onclick="goSlide('c-stegastein', 3)" aria-label="Slide 4"></button> <button type="button" class="carousel-dot" onclick="goSlide('c-stegastein', 4)" aria-label="Slide 5"></button> <button type="button" class="carousel-dot" onclick="goSlide('c-stegastein', 5)" aria-label="Slide 6"></button> <button type="button" class="carousel-dot" onclick="goSlide('c-stegastein', 6)" aria-label="Slide 7"></button> <button type="button" class="carousel-dot" onclick="goSlide('c-stegastein', 7)" aria-label="Slide 8"></button> <button type="button" class="carousel-dot" onclick="goSlide('c-stegastein', 8)" aria-label="Slide 9"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-sauna">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Afternoon &middot; ~2:30 &ndash; 4:30 PM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=60.86215,7.11575" target="_blank" rel="noopener">&#128205; Fl&aring;m Floating Fjord Sauna</a>
+        </div>
+        <h2>Coffee Warm-Up &amp; the Floating Fjord Sauna Cold Plunge</h2>
+        <p class="chapter-lead">
+          After a quick stop at a blessedly open coffee shop (complete with a chalkboard advertising the &ldquo;Idiot Sandwich&rdquo;), we headed over to the other side of the tiny town for an immersive experience—literally. Fl&aring;m is home to a set of floating saunas moored right above the chilling salt water of the fjord. The attendant set us up in a blissfully warm private sauna stocked with towels, a ladle to throw water onto the rocks for steam, and a full floor-to-ceiling glass window framing the water and mountains. For the record, I absolutely remembered to bring a bathing suit to a country where the mean temperature is sub-0&deg;C for the duration of our trip, and I am <strong>NOT</strong> wearing bright red Norway-themed moose underwear that I bought from the town shop in these photos.
+        </p>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(13)" tabindex="0" role="button" aria-label="Zoom: Blessedly Open Coffee &amp; Eats in Flåm" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-5/14-leana-flam-coffee-stop.jpg" data-lb-id="13" alt="Blessedly Open Coffee &amp; Eats in Flåm" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Blessedly Open Coffee &amp; Eats in Fl&aring;m</div>
+              <div class="photo-caption">Leana warming up with a hot drink outside a fairy-lit Fl&aring;m caf&eacute;—and enjoying the chalkboard &ldquo;Idiot Sandwich&rdquo; special.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(14)" tabindex="0" role="button" aria-label="Zoom: Floating Fjord Sauna on the Water" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(14);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-5/15-flam-floating-fjord-sauna-exterior.jpg" data-lb-id="14" alt="Floating Fjord Sauna on the Water" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Floating Fjord Sauna on the Water</div>
+              <div class="photo-caption">Our floating sauna moored directly over the icy salt water of the fjord, with its rooftop jump deck and interior plunge ladder.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(15)" tabindex="0" role="button" aria-label="Zoom: Blissfully Warm Inside the Sauna" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(15);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-5/16-gary-kyle-inside-floating-sauna.jpg" data-lb-id="15" alt="Blissfully Warm Inside the Sauna" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Blissfully Warm Inside the Sauna</div>
+              <div class="photo-caption">Gary and Kyle—who definitely packed a proper swimsuit and is 100% NOT wearing bright red moose underwear—enjoying the panoramic glass view.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(16)" tabindex="0" role="button" aria-label="Zoom: Fresh From the Briny Depths" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(16);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-5/17-gary-leana-fjord-cold-plunge.jpg" data-lb-id="16" alt="Fresh From the Briny Depths" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Fresh From the Briny Depths</div>
+              <div class="photo-caption">Gary and Leana beaming out on the fjord deck after braving the freezing salt-water cold plunge.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="chapter-lead">
+          The best part about these saunas being set directly on the fjord is the built-in cold plunge. You can descend down a ladder into the crystal-clear water straight from the interior of the sauna, step outside and hop off the deck, <strong>OR</strong> leap with reckless abandon from the roof into the briny depths.
+        </p>
+
+        <!-- Interactive Cold-Plunge Guessing Game -->
+        <div class="quiz-card" id="plunge-quiz">
+          <div class="quiz-eyebrow">Reader Challenge &middot; Guess Before You Watch</div>
+          <h3>Who Took Which Route Into the Freezing Fjord?</h3>
+          <p>
+            Before you tap the three cold-plunge videos below, match <strong>Kyle</strong>, <strong>Gary</strong>, and <strong>Leana</strong> to their plunge entry method (while Pauline sensibly stayed warm inside):
+          </p>
+          <div class="quiz-grid">
+            <div class="quiz-row">
+              <div class="quiz-method">1. Leap From the Roof<span>Reckless abandon straight off the top deck</span></div>
+              <select class="quiz-select" id="guess-roof" aria-label="Who leaped off the roof?">
+                <option value="">Pick a traveler&hellip;</option>
+                <option value="Kyle">Kyle</option>
+                <option value="Gary">Gary</option>
+                <option value="Leana">Leana</option>
+              </select>
+            </div>
+            <div class="quiz-row">
+              <div class="quiz-method">2. Hop Off the Deck<span>Stepping outside and jumping off the main platform</span></div>
+              <select class="quiz-select" id="guess-deck" aria-label="Who hopped off the deck?">
+                <option value="">Pick a traveler&hellip;</option>
+                <option value="Kyle">Kyle</option>
+                <option value="Gary">Gary</option>
+                <option value="Leana">Leana</option>
+              </select>
+            </div>
+            <div class="quiz-row">
+              <div class="quiz-method">3. Interior Ladder Descent<span>Climbing straight into the fjord from inside</span></div>
+              <select class="quiz-select" id="guess-ladder" aria-label="Who took the interior ladder?">
+                <option value="">Pick a traveler&hellip;</option>
+                <option value="Kyle">Kyle</option>
+                <option value="Gary">Gary</option>
+                <option value="Leana">Leana</option>
+              </select>
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <button type="button" class="quiz-btn" onclick="checkPlungeGuesses()">Check My Guesses</button>
+            <button type="button" class="quiz-btn secondary" onclick="revealPlungeAnswer()">Reveal Who Did What</button>
+          </div>
+          <div class="quiz-result" id="quiz-result" role="status"></div>
+        </div>
+
+        <!-- Three Ad-Free Video Launch Cards -->
+        <div class="video-grid">
+          <div class="video-card">
+            <a class="video-poster" href="https://drive.google.com/file/d/1UwTq_nltAdFpcb9yoYHBp4vNeXVkFEMq/view" target="_blank" rel="noopener">
+              <div class="play-circle">&#9654;</div>
+              <div class="video-poster-title">Cold Plunge Video 1 &middot; The Roof Leap</div>
+              <span class="video-pill">Tap to Watch Video &rarr;</span>
+            </a>
+            <div class="video-meta">
+              <strong>PXL_20241217_144349552.mp4</strong> &mdash; Launching off the sauna roof into the frigid salt water of Fl&aring;m harbor.
+            </div>
+          </div>
+
+          <div class="video-card">
+            <a class="video-poster" href="https://drive.google.com/file/d/1CDqi9VGpvKEz14LznQzyWZYcGNgZhTzI/view" target="_blank" rel="noopener">
+              <div class="play-circle">&#9654;</div>
+              <div class="video-poster-title">Cold Plunge Video 2 &middot; Off the Deck</div>
+              <span class="video-pill">Tap to Watch Video &rarr;</span>
+            </a>
+            <div class="video-meta">
+              <strong>PXL_20241217_145509535.mp4</strong> &mdash; Stepping out onto the wooden sauna platform and jumping straight into the fjord.
+            </div>
+          </div>
+
+          <div class="video-card">
+            <a class="video-poster" href="https://drive.google.com/file/d/1JI6HcCTi09yCeejQRBLK4kHPTCAMy3Ap/view" target="_blank" rel="noopener">
+              <div class="play-circle">&#9654;</div>
+              <div class="video-poster-title">Cold Plunge Video 3 &middot; The Interior Ladder</div>
+              <span class="video-pill">Tap to Watch Video &rarr;</span>
+            </a>
+            <div class="video-meta">
+              <strong>PXL_20241217_153115745.mp4</strong> &mdash; Descending the interior sauna ladder directly into the crystal-clear brine.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter" id="ch-dinner">
+        <div class="chapter-dot"></div>
+        <div class="chapter-meta">
+          <span class="time-badge">Evening &middot; ~5:00 &ndash; 7:00 PM CET</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=60.86235,7.11645" target="_blank" rel="noopener">&#128205; Fl&aring;m Marina Restaurant</a>
+        </div>
+        <h2>Hot Chocolate &amp; Norwegian Fish Stew by the Marina</h2>
+        <p class="chapter-lead">
+          Skin defrosted and bones warmed all the way through after an hour or so alternating between sauna steam and icy fjord water, we got dressed and walked right across the way to <strong>Fl&aring;m Marina Restaurant</strong>. Overlooking the golden dock lights reflecting off the dark harbor, we warmed up with tall glasses of whipped-cream-topped hot chocolate, pan-seared fjord salmon over green pea pur&eacute;e, and bowls of rich, saffron-tinted Norwegian fish stew packed with salmon, white fish, and mussels. As we discovered tonight, Norway really knows its way around a fish stew.
+        </p>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(17)" tabindex="0" role="button" aria-label="Zoom: Dusk Settling Over Flåm Marina" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(17);}">
+            <div class="photo-frame ratio-16-10">
+              <img src="images/day-5/18-flam-marina-night-harbor.jpg" data-lb-id="17" alt="Dusk Settling Over Flåm Marina" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Dusk Settling Over Fl&aring;m Marina</div>
+              <div class="photo-caption">Golden pier lights shimmering across the calm fjord water just outside Fl&aring;m Marina Restaurant.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(18)" tabindex="0" role="button" aria-label="Zoom: Post-Sauna Hot Chocolate" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(18);}">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-5/19-hot-chocolate-whipped-cream.jpg" data-lb-id="18" alt="Post-Sauna Hot Chocolate" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Post-Sauna Hot Chocolate</div>
+              <div class="photo-caption">A tall glass mug of rich hot chocolate crowned with whipped cream—the ideal follow-up to an icy salt-water plunge.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(19)" tabindex="0" role="button" aria-label="Zoom: Creamy Norwegian Fish Stew" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(19);}">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-5/20-norwegian-fish-stew-bowl.jpg" data-lb-id="19" alt="Creamy Norwegian Fish Stew" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Creamy Norwegian Fish Stew</div>
+              <div class="photo-caption">Silky saffron-cream fiskesuppe loaded with salmon, white fish, mussels, and fresh pea shoots.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(20)" tabindex="0" role="button" aria-label="Zoom: Pan-Seared Fjord Salmon" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(20);}">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-5/21-pan-seared-salmon-pea-puree.jpg" data-lb-id="20" alt="Pan-Seared Fjord Salmon" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Pan-Seared Fjord Salmon</div>
+              <div class="photo-caption">Crispy-skinned Norwegian salmon served over bright green pea pur&eacute;e, roasted baby potatoes, asparagus, and herb cream sauce.</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" onclick="openLightbox(21)" tabindex="0" role="button" aria-label="Zoom: Pauline &amp; Gary at Dinner by the Fjord" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(21);}">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-5/22-pauline-gary-dinner-flam.jpg" data-lb-id="21" alt="Pauline &amp; Gary at Dinner by the Fjord" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Pauline &amp; Gary at Dinner by the Fjord</div>
+              <div class="photo-caption">All warmed up by the marina windows on our final night in Fl&aring;m ahead of tomorrow&rsquo;s Fl&aring;msbana climb toward Oslo.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 11. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Norway Winter Adventure &middot; Day 5</strong> &mdash; Fl&aring;m &amp; Aurland, Norway &middot; December 17, 2024
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="day-4.html">&larr; Previous Day</a>
+        <a class="footer-pill" href="index.html">Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-6.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lb-top">
+      <span class="lb-counter" id="lb-counter">1 / 22</span>
+      <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#10094;</button>
+      <img class="lb-img" id="lb-img" src="" alt="">
+      <button type="button" class="lb-nav next" aria-label="Next photo" onclick="stepLightbox(1)">&#10095;</button>
+    </div>
+    <div class="lb-caption">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+    </div>
+  </div>
+
+  <script>
+    const LIGHTBOX_META = [{"title": "Quiet Winter Morning on Fl\u00e5m Harbor", "caption": "Early morning along Fl\u00e5m's empty waterfront, with the catamaran moored across glassy fjord water beneath snow-dusted peaks."}, {"title": "Empty Winter Streets of Fl\u00e5m", "caption": "Wide view of Fl\u00e5m's red and yellow timber buildings and quiet dockside plaza during its peaceful December off-season."}, {"title": "Private Slice of a Norse Fjord Town", "caption": "Looking across Fl\u00e5m's near-empty plaza toward towering snow-dusted mountains\u2014shortly after Kyle's echoing black-ice solo concert."}, {"title": "Harbor, Valley, & Quiet Pier", "caption": "A sweeping harbor-to-mountain panorama showing why Fl\u00e5m feels like a serene winter landing zone once the summer crowds depart."}, {"title": "Aurlandsfjord From 650 Meters Up", "caption": "Looking down the deep blue waters of the Aurlandsfjord from arkitekts Todd Saunders and Tommie Wilhelmsen's cantilevered platform."}, {"title": "Leana at the Edge of the Sky", "caption": "Leana soaking in the panoramic fjord views beside Stegastein's angled glass barrier, 30 meters out from the mountainside."}, {"title": "Selfie Over the Aurlandsfjord", "caption": "Kyle and Leana bundled up in the snow at Stegastein with steep white-capped fjord walls stretching into the distance."}, {"title": "Leana & Pauline Above the Fjord", "caption": "Leana and Pauline smiling along the laminated pine walkway as fellow visitors gaze out over the snow-dusted peaks."}, {"title": "The Whole Crew at Stegastein's Tip", "caption": "Gary, Pauline, Leana, and Kyle gathered right at the glass prow of Stegastein, 650 meters above the Aurlandsfjord."}, {"title": "A Heart in the Fresh Snow", "caption": "A snow heart pressed into the fresh powder along the stone wall near the Stegastein overlook."}, {"title": "First Snowball Fight of the Trip", "caption": "Leana mid-throw in a burst of flying snow along the mountain road by Stegastein during our very first snowball fight in Norway."}, {"title": "Pauline & Gary on the Snowy Approach", "caption": "Pauline and Gary strolling hand-in-hand back along the snow-covered timber bridge framed by evergreen slopes."}, {"title": "Passing Fjord Vessel Far Below", "caption": "Spotting a sleek fjord vessel gliding across the dark mirror of the Aurlandsfjord\u2014just like the electric boat that brought us into Fl\u00e5m."}, {"title": "Blessedly Open Coffee & Eats in Fl\u00e5m", "caption": "Leana warming up with a hot drink outside a fairy-lit Fl\u00e5m caf\u00e9\u2014and enjoying the chalkboard special, the \"Idiot Sandwich.\""}, {"title": "Floating Fjord Sauna on the Water", "caption": "Our private floating sauna moored right over the freezing salt water of the fjord, complete with rooftop jump deck and interior plunge ladder."}, {"title": "Blissfully Warm Inside the Sauna", "caption": "Gary and Kyle\u2014who definitely packed a proper swimsuit and is 100% NOT wearing bright red Norway moose underwear\u2014looking out over the fjord."}, {"title": "Fresh From the Briny Depths", "caption": "Gary and Leana smiling out on the fjord deck after braving the icy salt-water cold plunge against a backdrop of snow-capped peaks."}, {"title": "Dusk Settling Over Fl\u00e5m Marina", "caption": "Golden dock lights reflecting across the glassy black water of the fjord as we walked across the way for dinner."}, {"title": "Post-Sauna Hot Chocolate", "caption": "A tall glass mug of rich hot chocolate piled high with whipped cream\u2014the ideal follow-up to an Arctic salt-water plunge."}, {"title": "Creamy Norwegian Fish Stew", "caption": "Silky saffron-cream fiskesuppe brimming with tender chunks of salmon, white fish, mussels, and fresh pea shoots."}, {"title": "Pan-Seared Fjord Salmon", "caption": "Crispy-skinned Norwegian salmon served over bright green pea pur\u00e9e, roasted baby potatoes, asparagus, and herb cream sauce."}, {"title": "Pauline & Gary at Dinner by the Fjord", "caption": "Pauline and Gary all warmed up at our table across from the marina on our final night in Fl\u00e5m."}];
+    const MAP_STOPS = [{"num": 1, "name": "Fl\u00e5m Waterfront & Harbor Plaza", "time": "Morning", "lat": 60.86342, "lng": 7.11495, "note": "Quiet winter stroll along Fl\u00e5m's empty waterfront\u2014where Kyle slipped on black ice and unleashed a mountain-echoing yelp.", "chapter": "#ch-morning"}, {"num": 2, "name": "Aurland & Aurland Shoe Factory (Outpost)", "time": "Morning", "lat": 60.90595, "lng": 7.1882, "note": "Home of the iconic 1930s Aurland penny loafer\u2014closed for Fl\u00e5m's peaceful winter off-season.", "chapter": "#ch-morning"}, {"num": 3, "name": "Stegastein Viewpoint", "time": "Midday", "lat": 60.90856, "lng": 7.2121, "note": "Cantilevered 30 meters out and 650 meters above the Aurlandsfjord by arkitekts Todd Saunders and Tommie Wilhelmsen\u2014site of our first snowball fight!", "chapter": "#ch-stegastein"}, {"num": 4, "name": "Fl\u00e5m Coffee & Eats Stop", "time": "Early Afternoon", "lat": 60.8631, "lng": 7.1141, "note": "Warm drinks outside a fairy-lit Fl\u00e5m caf\u00e9 featuring the chalkboard \"Idiot Sandwich\" special.", "chapter": "#ch-sauna"}, {"num": 5, "name": "Fl\u00e5m Floating Fjord Sauna", "time": "Afternoon", "lat": 60.86215, "lng": 7.11575, "note": "Floor-to-ceiling fjord views, steaming rocks, and three cold-plunge entries: Kyle off the roof, Gary off the deck, and Leana down the ladder.", "chapter": "#ch-sauna"}, {"num": 6, "name": "Fl\u00e5m Marina Restaurant", "time": "Evening", "lat": 60.86235, "lng": 7.11645, "note": "Post-sauna hot chocolate, creamy Norwegian fish stew, and pan-seared fjord salmon right across from the sauna.", "chapter": "#ch-dinner"}];
+
+    // Cold-Plunge Guessing Game
+    function checkPlungeGuesses() {
+      const roof = document.getElementById('guess-roof').value;
+      const deck = document.getElementById('guess-deck').value;
+      const ladder = document.getElementById('guess-ladder').value;
+      const out = document.getElementById('quiz-result');
+      if (!roof || !deck || !ladder) {
+        out.innerHTML = '<strong>Pick a traveler for all three entry methods first!</strong> (Hint: Pauline sensibly stayed warm inside.)';
+        out.classList.add('show');
+        return;
+      }
+      let score = 0;
+      if (roof === 'Kyle') score++;
+      if (deck === 'Gary') score++;
+      if (ladder === 'Leana') score++;
+      const verdict = score === 3
+        ? '3 / 3 &mdash; Nailed it!'
+        : score + ' / 3 &mdash; Here is how it actually went down:';
+      out.innerHTML = '<strong>' + verdict + '</strong> <strong>Kyle</strong> leaped off the roof with reckless abandon, <strong>Gary</strong> hopped right off the deck, and <strong>Leana</strong> descended the interior ladder straight into the fjord (while <strong>Pauline</strong> sensibly stayed warm inside). Tap the three videos below to watch!';
+      out.classList.add('show');
+    }
+
+    function revealPlungeAnswer() {
+      document.getElementById('guess-roof').value = 'Kyle';
+      document.getElementById('guess-deck').value = 'Gary';
+      document.getElementById('guess-ladder').value = 'Leana';
+      const out = document.getElementById('quiz-result');
+      out.innerHTML = '<strong>Spoiler Revealed:</strong> <strong>Kyle</strong> leaped off the roof with reckless abandon, <strong>Gary</strong> hopped right off the deck, and <strong>Leana</strong> took the interior ladder straight into the fjord&mdash;while <strong>Pauline</strong> sensibly stayed warm inside. Watch the clips below!';
+      out.classList.add('show');
+    }
+
+    // Leaflet Route Map (Esri World Street Map + Topo toggle)
+    let map, streetLayer, topoLayer, bounds, markers = [];
+    function initMap() {
+      streetLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Tiles &copy; Esri', maxZoom: 19 }
+      );
+      topoLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Tiles &copy; Esri', maxZoom: 19 }
+      );
+
+      map = L.map('route-map', {
+        layers: [streetLayer],
+        scrollWheelZoom: false
+      });
+
+      const latlngs = [];
+      const stopsBar = document.getElementById('map-stops-bar');
+
+      MAP_STOPS.forEach((s, idx) => {
+        const ll = [s.lat, s.lng];
+        latlngs.push(ll);
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-pin">' + s.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        const popupHtml =
+          '<div style="min-width:190px;font-family:sans-serif;">' +
+          '<div style="font-size:11px;font-weight:700;color:#2E7D7B;text-transform:uppercase;">Stop ' + s.num + ' &middot; ' + s.time + '</div>' +
+          '<div style="font-size:14px;font-weight:700;color:#1A3B4C;margin:2px 0 5px;">' + s.name + '</div>' +
+          '<div style="font-size:12.5px;color:#334;line-height:1.4;margin-bottom:7px;">' + s.note + '</div>' +
+          '<a href="https://www.google.com/maps/search/?api=1&query=' + s.lat + ',' + s.lng + '" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#2E7D7B;text-decoration:none;">Open in Google Maps &rarr;</a>' +
+          '</div>';
+        const m = L.marker(ll, { icon }).addTo(map).bindPopup(popupHtml);
+        markers.push(m);
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'stop-pill';
+        pill.innerHTML = '<span class="stop-num">' + s.num + '</span>' + s.name;
+        pill.onclick = () => {
+          map.setView(ll, 14, { animate: true });
+          m.openPopup();
+        };
+        stopsBar.appendChild(pill);
+      });
+
+      L.polyline(latlngs, {
+        color: '#2E7D7B',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '7, 7'
+      }).addTo(map);
+
+      bounds = L.latLngBounds(latlngs);
+      map.fitBounds(bounds, { padding: [36, 36] });
+    }
+
+    function setLayer(kind) {
+      if (kind === 'topo') {
+        map.removeLayer(streetLayer);
+        topoLayer.addTo(map);
+        document.getElementById('btn-topo').classList.add('active');
+        document.getElementById('btn-street').classList.remove('active');
+      } else {
+        map.removeLayer(topoLayer);
+        streetLayer.addTo(map);
+        document.getElementById('btn-street').classList.add('active');
+        document.getElementById('btn-topo').classList.remove('active');
+      }
+    }
+
+    function resetMapView() {
+      if (map && bounds) {
+        map.fitBounds(bounds, { padding: [36, 36] });
+        markers.forEach(m => m.closePopup());
+      }
+    }
+
+    // Carousel Controls + Touch Swipe
+    const carouselState = { 'c-stegastein': 0 };
+    function goSlide(id, idx) {
+      const root = document.getElementById(id);
+      const slides = root.querySelectorAll('.carousel-slide');
+      const dots = root.querySelectorAll('.carousel-dot');
+      const total = slides.length;
+      const nextIdx = (idx + total) % total;
+      carouselState[id] = nextIdx;
+      slides.forEach((el, i) => el.classList.toggle('active', i === nextIdx));
+      dots.forEach((el, i) => el.classList.toggle('active', i === nextIdx));
+      const badge = document.getElementById(id + '-badge');
+      if (badge) badge.textContent = (nextIdx + 1) + ' / ' + total;
+    }
+    function stepCarousel(id, delta) {
+      goSlide(id, (carouselState[id] || 0) + delta);
+    }
+
+    // Lightbox Controls + Touch Swipe
+    let currentLb = 0;
+    function openLightbox(idx) {
+      currentLb = (idx + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      const imgEl = document.querySelector('img[data-lb-id="' + currentLb + '"]');
+      if (imgEl) document.getElementById('lb-img').src = imgEl.getAttribute('src');
+      document.getElementById('lb-title').textContent = LIGHTBOX_META[currentLb].title;
+      document.getElementById('lb-desc').textContent = LIGHTBOX_META[currentLb].caption;
+      document.getElementById('lb-counter').textContent = (currentLb + 1) + ' / ' + LIGHTBOX_META.length;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function stepLightbox(delta) {
+      openLightbox(currentLb + delta);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    function attachSwipe(el, onLeft, onRight) {
+      let startX = 0;
+      el.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (dx < -40) onLeft();
+        if (dx > 40) onRight();
+      }, { passive: true });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      const car = document.getElementById('c-stegastein');
+      if (car) attachSwipe(car, () => stepCarousel('c-stegastein', 1), () => stepCarousel('c-stegastein', -1));
+      const lb = document.getElementById('lightbox');
+      if (lb) attachSwipe(lb, () => stepLightbox(1), () => stepLightbox(-1));
+    });
+  </script>
+</body>
+</html>
