@@ -557,9 +557,6 @@
       max-width: 820px;
       margin-bottom: 22px;
     }
-    .chapter-lead.spaced-top {
-      margin-top: 24px;
-    }
     .chapter-lead.tight-bottom {
       margin-bottom: 14px;
     }
@@ -577,7 +574,6 @@
     .grid-1 { grid-template-columns: 1fr; }
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid-asym { grid-template-columns: 1.35fr 1fr; }
 
     .photo-card {
       background: var(--surface);
@@ -603,9 +599,6 @@
       overflow: hidden;
       background: #14191F;
     }
-    .ratio-16-10 { aspect-ratio: 16 / 10; }
-    .ratio-16-9 { aspect-ratio: 16 / 9; }
-    .ratio-3-2 { aspect-ratio: 3 / 2; }
     .ratio-4-3 { aspect-ratio: 4 / 3; }
     .ratio-3-4 { aspect-ratio: 3 / 4; }
 
@@ -765,7 +758,7 @@
     }
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       margin-top: 18px;
       margin-bottom: 22px;
@@ -1062,7 +1055,7 @@
 
     @media (max-width: 768px) {
       .stats-strip { grid-template-columns: 1fr; }
-      .grid-2, .grid-3, .grid-asym, .thoughts-grid, .video-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .thoughts-grid, .video-grid { grid-template-columns: 1fr; }
       .zoom-hint { display: none; }
       .timeline { padding-left: 24px; }
       .timeline::before { left: 6px; }
@@ -1275,7 +1268,7 @@
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.72545,6.48988" target="_blank" rel="noopener">&#128205; Tvindefossen</a>
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&query=60.88068,6.83884" target="_blank" rel="noopener">&#128205; Gudvangen Fjordtell</a>
         </div>
-        <h2>Voss, Tvindefossen, &amp; Brunost Waffles at Gudvangen</h2>
+        <h2>Voss, Tvindefossen, &amp; Gudvangen Fjordtell</h2>
         <p class="chapter-lead tight-bottom">
           The train ride was over before we knew it, and we waved goodbye to <strong>Voss</strong> from the window of our connecting bus before we really even had a chance to say hello. The mountain road north toward <strong>Gudvangen</strong> was bordered by expansive snowscapes and a rushing river still fighting off the winter freeze, punctuated by the dramatic 110-meter multi-tiered cascade of <strong>Tvindefossen</strong> plunging down over hulking boulders just beside the highway.
         </p>
@@ -1356,7 +1349,7 @@
         </div>
 
         <p class="chapter-lead">
-          We arrived at <strong>Gudvangen</strong>, the launching point for our voyage through N&aelig;r&oslash;yfjord on one of Norway&rsquo;s new fully electric boats. Before embarking, we stepped inside <strong>Gudvangen Fjordtell</strong>, which looks for all the world like it was ready to host a Viking party—complete with expansive wooden banquet tables, a roaring fire pit, and, most importantly, Norwegian waffles with <strong>brunost</strong>. Brunost (literally &ldquo;brown cheese&rdquo;) is a spreadable, slightly sweet, nutty whey cheese used as a topping on all sorts of Norwegian treats, and snowflake-shaped Norwegian waffles—soft and foldable like crepes—are the ideal vessel. To my shame, I devoured my first Norwegian waffle so fast that I neglected to take a picture; therefore, the part of this first waffle will be played by a highly photogenic waffle from a Christmas market later in the trip!
+          We arrived at <strong>Gudvangen</strong>, the launching point for our voyage through N&aelig;r&oslash;yfjord on one of Norway&rsquo;s new fully electric boats. Before embarking, we stepped inside <strong>Gudvangen Fjordtell</strong>, which looks for all the world like it was ready to host a Viking party—complete with expansive wooden banquet tables, a roaring fire pit, and, most importantly, Norwegian waffles with <strong>brunost</strong>. Brunost (literally &ldquo;brown cheese&rdquo;) is a spreadable, slightly sweet, nutty cheese used as a topping on a lot of different foods, and Norwegian waffles—vaguely snowflake-shaped and foldable like crepes—are the perfect vessel for this Norwegian delicacy. To my shame, I devoured my first Norwegian waffle so fast that I neglected to take a picture. Therefore, the part of this first waffle will be played by a highly photogenic waffle from a Christmas market later in the trip!
         </p>
 
         <!-- Photo Grid: Gudvangen Fjordtell & Brunost Waffle Stand-In -->
@@ -1381,13 +1374,13 @@
             </figcaption>
           </figure>
 
-          <figure class="photo-card" onclick="openLightbox(9)" tabindex="0" role="button" aria-label="Zoom: Brunost Waffle Stand-In" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(9);}">
-            <div class="photo-frame ratio-4-3">
-              <img src="images/day-4/10-brunost-waffle-stand-in.jpg" data-lb-id="9" alt="Brunost Waffle Stand-In" loading="lazy" decoding="async">
+          <figure class="photo-card" onclick="openLightbox(9)" tabindex="0" role="button" aria-label="Zoom: The Brunost Waffle Stand-In" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(9);}">
+            <div class="photo-frame ratio-3-2">
+              <img src="images/day-4/10-brunost-waffle-stand-in.jpg" data-lb-id="9" alt="The Brunost Waffle Stand-In" loading="lazy" decoding="async">
             </div>
             <figcaption class="photo-meta">
               <div class="photo-title">The Brunost Waffle Stand-In</div>
-              <div class="photo-caption">Playing the role of the missing Gudvangen waffle: a photogenic folded waffle topped with brunost under holiday lights later in the trip!</div>
+              <div class="photo-caption">Playing the part of the missing Gudvangen waffle: a highly photogenic folded waffle with brunost from a Christmas market later in the trip!</div>
             </figcaption>
           </figure>
 
@@ -1453,7 +1446,7 @@
           </figure>
         </div>
 
-        <!-- Carousel 2: Fjord Landscapes & Bow Selfies (9 slides; blurry sheer cliffs photo removed) -->
+        <!-- Carousel 2: Fjord Landscapes & Bow Selfies -->
         <div class="carousel-card" id="carousel-fjord" data-total="9" data-current="0">
           <div class="carousel-header">
             <div>
@@ -1570,7 +1563,7 @@
         </div>
 
         <!-- Fjord Video Launch Cards (C0234 & C0235) -->
-        <div class="video-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <div class="video-grid">
           <div class="video-card">
             <div class="video-header">
               <div class="video-heading">Fjord Clip 1 &middot; Glass-Still N&aelig;r&oslash;yfjord (C0234)</div>
@@ -1748,7 +1741,7 @@
   </div>
 
   <script>
-    const LIGHTBOX_META = [{"title": "The Spiral Staircase Ambush", "caption": "Attempting to sprint down Torget 1B's three-story spiral staircase with two enormous suitcases\u2014moments after Kyle's foot wedged between the bags."}, {"title": "Thump at the Landing (Still Alive!)", "caption": "Sliding down the stairs like a traveling turtle to a solid stop against the wall\u2014with just enough wherewithal left to flash Leana and Gary a reassuring thumbs-up."}, {"title": "Morning Train East to Voss", "caption": "Pauline and Gary settled into their Vy train seats with hot drinks after Leana's heroic jog to the station and our cab ride from Torget 1B."}, {"title": "Passing Through Voss", "caption": "Waving goodbye to the hillside VOSS sign almost as soon as we arrived, hopping straight from the train onto our mountain bus toward Gudvangen."}, {"title": "Snowscapes Along the Valley Road", "caption": "Snow-dusted fields, red lakeside cabins, and a rushing river still fighting off the winter freeze on the drive toward Gudvangen."}, {"title": "Tvindefossen Waterfall Along the E16", "caption": "Approaching the 110-meter-tall stepped cascade of Tvindefossen just north of Voss, spilling in white ribbons down dark bedrock."}, {"title": "Tvindefossen Cascading Over Hulking Boulders", "caption": "A closer look at Tvindefossen's multi-tiered curtain of water plunging down the rocky cliffside along the route to Gudvangen."}, {"title": "Welcome to Gudvangen Fjordtell", "caption": "The runic-lettered sign topped with a glowing sleigh and reindeer welcoming travelers to Gudvangen at the head of the N\u00e6r\u00f8yfjord."}, {"title": "Roaring Fire Pit Inside Gudvangen Fjordtell", "caption": "A blazing central hearth stacked with birch logs warming the timber-beamed hall before our fjord voyage."}, {"title": "Brunost Waffle Stand-In (A Photogenic Ringer!)", "caption": "Since Kyle devoured the first Gudvangen brunost waffle too fast to photograph, a photogenic folded waffle topped with brunost steps in to play the part!"}, {"title": "Warm Drinks on the Viking Banquet Tables", "caption": "A whipped-cream-topped Irish coffee waiting on one of Gudvangen Fjordtell's long wooden banquet tables beside the glass roof."}, {"title": "Leana in the Timber Banquet Hall", "caption": "Leana warming up beneath the glass-and-timber roof in her Norwegian wool sweater, with our electric ferry docked just outside the windows."}, {"title": "Legacy of the Fjords Docked at Gudvangen", "caption": "Our all-electric carbon-fiber catamaran, Legacy of the Fjords, plugged into shore power at the Gudvangen pier before casting off into N\u00e6r\u00f8yfjord."}, {"title": "Ready to Embark at Gudvangen Pier", "caption": "Kyle, Gary, and Pauline gathered on the rain-slicked dock with our suitcases beside Gudvangen Kaf\u00e9 & Bakeri before boarding."}, {"title": "Monolithic Walls of the N\u00e6r\u00f8yfjord", "caption": "Gliding through the narrow, glacier-carved corridor of UNESCO-listed N\u00e6r\u00f8yfjord beneath thick, ethereal gray clouds."}, {"title": "Panoramic Windows on Legacy of the Fjords", "caption": "Kyle and Leana inside the glass-wrapped lounge as towering snow-dusted fjord walls slipped silently past outside."}, {"title": "Waterfalls Echoing Across Silent Waters", "caption": "With zero diesel engine rumble from the electric motors, the rush of mountain waterfalls carried clearly across the still fjord."}, {"title": "Snow-Capped Peaks & Ribbon Cascades", "caption": "High winter snowfields feeding thin silver waterfalls down the mossy cliffs above N\u00e6r\u00f8yfjord."}, {"title": "Obligatory Bow Selfie on N\u00e6r\u00f8yfjord", "caption": "Kyle and Leana out on the open bow railing with misty mountains and a tiny fjord-side village tucked along the shore behind us."}, {"title": "On Deck With the Fujifilm X-T4", "caption": "Standing at the bow of Legacy of the Fjords as fog drifted low across the snow-dusted peaks."}, {"title": "Double-Camera Fjord Selfie", "caption": "Kyle hoisting the X-T4 overhead for a wide-angle bow selfie framed by towering granite walls."}, {"title": "Braving the Fjord Breeze on Deck", "caption": "Leana and Pauline bundled into hoods and a white Legacy of the Fjords poncho out on the breezy observation deck."}, {"title": "Wind-Whipped Poncho on the Bow", "caption": "Pauline's white ferry poncho catching the fjord wind while Leana leaned in for a laugh at the bow railing."}, {"title": "Arrival in Charming Fl\u00e5m", "caption": "Stepping ashore at Fl\u00e5m's red timber Tickets & Visitor Center beneath snow-streaked mountain walls."}, {"title": "Fl\u00e5m's Illuminated Holiday Train", "caption": "A glowing wire-frame locomotive sparkling on the cobblestone plaza outside the Fl\u00e5m Utsalg outlet."}, {"title": "Norse Carvings at Fl\u00e5msbrygga & Furukroa", "caption": "Leana, Gary, and Pauline outside our fjordside hotel complex, flanked by intricate Viking and Yggdrasil wood carvings."}, {"title": "Crispy-Skinned Arctic Char at \u00c6gir BrewPub", "caption": "Pan-seared Norwegian fish topped with golden trout roe and fresh pea shoots over roasted root vegetables and grains."}, {"title": "Slow-Braised Shank & Lingonberries", "caption": "Hearty winter comfort food at \u00c6gir BrewPub: tender braised meat with creamy mashed potatoes, braised red cabbage, caramelized onions, and bright lingonberries."}, {"title": "Candlelit Viking Feast in Fl\u00e5m", "caption": "Settling into \u00c6gir BrewPub's bustling Norse timber dining room for a warm, celebratory meal after our multi-modal journey across the fjords."}];
+    const LIGHTBOX_META = [{"title": "The Spiral Staircase Ambush", "caption": "Attempting to sprint down Torget 1B's three-story spiral staircase with two enormous suitcases\u2014moments after Kyle's foot wedged between the bags."}, {"title": "Thump at the Landing (Still Alive!)", "caption": "Sliding down the stairs like a traveling turtle to a solid stop against the wall\u2014with just enough wherewithal left to flash Leana and Gary a reassuring thumbs-up."}, {"title": "Morning Train East to Voss", "caption": "Pauline and Gary settled into their Vy train seats with hot drinks after Leana's heroic jog to the station and our cab ride from Torget 1B."}, {"title": "Passing Through Voss", "caption": "Waving goodbye to the hillside VOSS sign almost as soon as we arrived, hopping straight from the train onto our mountain bus toward Gudvangen."}, {"title": "Snowscapes Along the Valley Road", "caption": "Snow-dusted fields, red lakeside cabins, and a rushing river still fighting off the winter freeze on the drive toward Gudvangen."}, {"title": "Tvindefossen Waterfall Along the E16", "caption": "Approaching the 110-meter-tall stepped cascade of Tvindefossen just north of Voss, spilling in white ribbons down dark bedrock."}, {"title": "Tvindefossen Cascading Over Hulking Boulders", "caption": "A closer look at Tvindefossen's multi-tiered curtain of water plunging down the rocky cliffside along the route to Gudvangen."}, {"title": "Welcome to Gudvangen Fjordtell", "caption": "The runic-lettered sign topped with a glowing sleigh and reindeer welcoming travelers to Gudvangen at the head of the N\u00e6r\u00f8yfjord."}, {"title": "Roaring Fire Pit Inside Gudvangen Fjordtell", "caption": "A blazing central hearth stacked with birch logs warming the timber-beamed hall before our fjord voyage."}, {"title": "The Brunost Waffle Stand-In", "caption": "Since Kyle devoured his first Norwegian waffle too fast to take a picture, this highly photogenic folded waffle with brunost from a Christmas market later in the trip plays the part!"}, {"title": "Warm Drinks on the Viking Banquet Tables", "caption": "A whipped-cream-topped Irish coffee waiting on one of Gudvangen Fjordtell's long wooden banquet tables beside the glass roof."}, {"title": "Leana in the Timber Banquet Hall", "caption": "Leana warming up beneath the glass-and-timber roof in her Norwegian wool sweater, with our electric ferry docked just outside the windows."}, {"title": "Legacy of the Fjords Docked at Gudvangen", "caption": "Our all-electric carbon-fiber catamaran, Legacy of the Fjords, plugged into shore power at the Gudvangen pier before casting off into N\u00e6r\u00f8yfjord."}, {"title": "Ready to Embark at Gudvangen Pier", "caption": "Kyle, Gary, and Pauline gathered on the rain-slicked dock with our suitcases beside Gudvangen Kaf\u00e9 & Bakeri before boarding."}, {"title": "Monolithic Walls of the N\u00e6r\u00f8yfjord", "caption": "Gliding through the narrow, glacier-carved corridor of UNESCO-listed N\u00e6r\u00f8yfjord beneath thick, ethereal gray clouds."}, {"title": "Panoramic Windows on Legacy of the Fjords", "caption": "Kyle and Leana inside the glass-wrapped lounge as towering snow-dusted fjord walls slipped silently past outside."}, {"title": "Waterfalls Echoing Across Silent Waters", "caption": "With zero diesel engine rumble from the electric motors, the rush of mountain waterfalls carried clearly across the still fjord."}, {"title": "Snow-Capped Peaks & Ribbon Cascades", "caption": "High winter snowfields feeding thin silver waterfalls down the mossy cliffs above N\u00e6r\u00f8yfjord."}, {"title": "Obligatory Bow Selfie on N\u00e6r\u00f8yfjord", "caption": "Kyle and Leana out on the open bow railing with misty mountains and a tiny fjord-side village tucked along the shore behind us."}, {"title": "On Deck With the Fujifilm X-T4", "caption": "Standing at the bow of Legacy of the Fjords as fog drifted low across the snow-dusted peaks."}, {"title": "Double-Camera Fjord Selfie", "caption": "Kyle hoisting the X-T4 overhead for a wide-angle bow selfie framed by towering granite walls."}, {"title": "Braving the Fjord Breeze on Deck", "caption": "Leana and Pauline bundled into hoods and a white Legacy of the Fjords poncho out on the breezy observation deck."}, {"title": "Wind-Whipped Poncho on the Bow", "caption": "Pauline's white ferry poncho catching the fjord wind while Leana leaned in for a laugh at the bow railing."}, {"title": "Arrival in Charming Fl\u00e5m", "caption": "Stepping ashore at Fl\u00e5m's red timber Tickets & Visitor Center beneath snow-streaked mountain walls."}, {"title": "Fl\u00e5m's Illuminated Holiday Train", "caption": "A glowing wire-frame locomotive sparkling on the cobblestone plaza outside the Fl\u00e5m Utsalg outlet."}, {"title": "Norse Carvings at Fl\u00e5msbrygga & Furukroa", "caption": "Leana, Gary, and Pauline outside our fjordside hotel complex, flanked by intricate Viking and Yggdrasil wood carvings."}, {"title": "Crispy-Skinned Arctic Char at \u00c6gir BrewPub", "caption": "Pan-seared Norwegian fish topped with golden trout roe and fresh pea shoots over roasted root vegetables and grains."}, {"title": "Slow-Braised Shank & Lingonberries", "caption": "Hearty winter comfort food at \u00c6gir BrewPub: tender braised meat with creamy mashed potatoes, braised red cabbage, caramelized onions, and bright lingonberries."}, {"title": "Candlelit Viking Feast in Fl\u00e5m", "caption": "Settling into \u00c6gir BrewPub's bustling Norse timber dining room for a warm, celebratory meal after our multi-modal journey across the fjords."}];
     const MAP_STOPS = [{"num": 1, "name": "Torget 1B & Bergen Station", "time": "Early Morning", "lat": 60.39028, "lng": 5.33333, "note": "Survived the three-story spiral staircase tumble with two suitcases, squeezed into a cab after Leana jogged ahead to Bergen stasjon, and caught the train east.", "chapter": "#ch-stairs"}, {"num": 2, "name": "Voss Station", "time": "Mid-Morning", "lat": 60.62903, "lng": 6.41068, "note": "Quick rail-to-bus transfer in Voss\u2014barely enough time to wave goodbye before climbing into the snowy mountains.", "chapter": "#ch-gudvangen"}, {"num": 3, "name": "Tvindefossen Waterfall", "time": "Late Morning", "lat": 60.72545, "lng": 6.48988, "note": "Multi-tiered 110-meter waterfall cascading over hulking boulders along the snowy E16 river valley.", "chapter": "#ch-gudvangen"}, {"num": 4, "name": "Gudvangen Fjordtell & Pier", "time": "Midday", "lat": 60.88068, "lng": 6.83884, "note": "Viking-style banquet hall, roaring fire pit, and our first Norwegian waffles with brunost before boarding.", "chapter": "#ch-gudvangen"}, {"num": 5, "name": "N\u00e6r\u00f8yfjord (Legacy of the Fjords)", "time": "Afternoon", "lat": 60.9462, "lng": 6.9685, "note": "Silent all-electric catamaran cruise through UNESCO-listed glacier-carved fjord walls.", "chapter": "#ch-fjord"}, {"num": 6, "name": "Fl\u00e5msbrygga & \u00c6gir BrewPub, Fl\u00e5m", "time": "Late Afternoon & Evening", "lat": 60.86295, "lng": 7.11435, "note": "Checked into Fl\u00e5msbrygga and wrapped up the day with a Norse-themed dinner at \u00c6gir BrewPub.", "chapter": "#ch-flam"}];
     let lbIndex = 0;
 
