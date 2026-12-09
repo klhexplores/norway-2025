@@ -578,6 +578,11 @@
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-asym { grid-template-columns: 1.35fr 1fr; }
 
+    .portrait-plate-wrap {
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
     .photo-card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -1107,7 +1112,7 @@
         <a class="chapter-link" href="#ch-oslo-morning">1. Oslo Morning</a>
         <a class="chapter-link" href="#ch-santas-house">2. Santa&rsquo;s House</a>
         <a class="chapter-link" href="#ch-drobak-town">3. Pocket Eggs &amp; Finds</a>
-        <a class="chapter-link" href="#ch-waterfront">4. Twilight &amp; Harbor</a>
+        <a class="chapter-link" href="#ch-waterfront">4. Glowing Nights</a>
         <a class="chapter-link" href="#ch-freia-trolls-snow">5. Freia, Trolls, &amp; Snow</a>
       </div>
       <div class="zoom-hint">&#128269; Tap any photo to zoom</div>
@@ -1170,7 +1175,7 @@
           </div>
           <figcaption class="photo-meta">
             <div class="photo-title">Morning Stop at Dugurd Kaffebar</div>
-            <div class="photo-caption">Leana pushing open the warm brass-framed doors of Dugurd Kaffebar in Oslo for essential morning fuel before our day trip south.</div>
+            <div class="photo-caption">Brass-framed doors, twinkling fairy lights, and the promise of hot espresso before braving the December chill.</div>
           </figcaption>
         </figure>
         <figure class="photo-card" onclick="openLightbox(1)" tabindex="0" role="button" aria-label="Zoom: Low Winter Sun Over Tjuvholmen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}">
@@ -1179,7 +1184,7 @@
           </div>
           <figcaption class="photo-meta">
             <div class="photo-title">Low Winter Sun Over Tjuvholmen</div>
-            <div class="photo-caption">Crisp December sunlight glinting off the quiet Tjuvholmen canal and brick-and-glass waterfront just before we headed out toward Drøbak.</div>
+            <div class="photo-caption">Empty wooden boardwalks and glassy canal water catching Oslo’s low-angle mid-morning light.</div>
           </figcaption>
         </figure>
         </div>
@@ -1207,7 +1212,7 @@
           </div>
           <figcaption class="photo-meta">
             <div class="photo-title">Welcome to Tregaarden’s Julehus</div>
-            <div class="photo-caption">Drøbak’s iconic bright-yellow Christmas House—complete with plush nisser perched along the upper balconies and a welcoming sign out front.</div>
+            <div class="photo-caption">Arched blue-framed windows, stone steps, and a painted wooden sign tucked below the red-clad balcony greeters.</div>
           </figcaption>
         </figure>
         </div>
@@ -1229,25 +1234,25 @@
             </div>
             <div class="carousel-caption">
               <div class="photo-title">Leana at Santa’s Postcard Desk</div>
-              <div class="photo-caption">Leana seated inside Julenissen’s Postkontor writing holiday postcards surrounded by letters to Santa from around the world.</div>
+              <div class="photo-caption">Surrounded by walls of international stamps, pinned letters from around the globe, and a very watchful bearded elf.</div>
             </div>
           </div>
           <div class="carousel-slide">
             <div class="carousel-stage" onclick="openLightbox(4)">
-              <img src="images/day-8/05-kyle-santas-post-office.jpg" data-lb-id="4" alt="Writing “God Jul!” to Coworkers" loading="lazy" decoding="async">
+              <img src="images/day-8/05-kyle-santas-post-office.jpg" data-lb-id="4" alt="Kyle’s Turn at the Desk" loading="lazy" decoding="async">
             </div>
             <div class="carousel-caption">
-              <div class="photo-title">Writing “God Jul!” to Coworkers</div>
-              <div class="photo-caption">Kyle taking his turn at the wooden desk to write a postcard to each of his coworkers wishing them a “God Jul!”—ready for an official Santa’s Post Office postmark.</div>
+              <div class="photo-title">Kyle’s Turn at the Desk</div>
+              <div class="photo-caption">Working through a stack of holiday cards under dangling ceiling elves and an overflowing crate of outgoing mail.</div>
             </div>
           </div>
           <div class="carousel-slide">
             <div class="carousel-stage" onclick="openLightbox(5)">
-              <img src="images/day-8/06-pauline-santas-post-office.jpg" data-lb-id="5" alt="Pauline at Julenissen’s Postkontor" loading="lazy" decoding="async">
+              <img src="images/day-8/06-pauline-santas-post-office.jpg" data-lb-id="5" alt="Pauline by the Posten Mailbox" loading="lazy" decoding="async">
             </div>
             <div class="carousel-caption">
-              <div class="photo-title">Pauline at Julenissen’s Postkontor</div>
-              <div class="photo-caption">Pauline grinning from the cozy timber nook beside the bright orange Posten mailbox while sending Christmas greetings straight from Santa’s Norwegian headquarters.</div>
+              <div class="photo-title">Pauline by the Posten Mailbox</div>
+              <div class="photo-caption">Pausing for a quick smile beside the bright orange drop-box and a tiny knit elf perched on top for quality control.</div>
             </div>
           </div>
         </div>
@@ -1260,7 +1265,7 @@
         <div class="carousel-header">
           <div>
             <div class="carousel-heading">Inside Santa’s House: Santas, Nisser, &amp; Reindeer</div>
-            <div class="carousel-sub">Floor-to-ceiling Christmas cheer across both levels of Tregaarden’s Julehus</div>
+            <div class="carousel-sub">Two full floors of holiday displays inside Tregaarden’s Julehus</div>
           </div>
           <span class="carousel-counter" id="carousel-julehus-interior-counter">1 / 3</span>
         </div>
@@ -1269,20 +1274,20 @@
           <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-julehus-interior', 1)">&#10095;</button>
           <div class="carousel-slide active">
             <div class="carousel-stage" onclick="openLightbox(6)">
-              <img src="images/day-8/07-julehus-balcony-packed-nisser.jpg" data-lb-id="6" alt="Floor-to-Ceiling Santas, Nisser, &amp; Reindeer" loading="lazy" decoding="async">
+              <img src="images/day-8/07-julehus-balcony-packed-nisser.jpg" data-lb-id="6" alt="View From the Upper Balcony" loading="lazy" decoding="async">
             </div>
             <div class="carousel-caption">
-              <div class="photo-title">Floor-to-Ceiling Santas, Nisser, &amp; Reindeer</div>
-              <div class="photo-caption">Looking down from the upper balcony onto shelves packed wall to wall with stuffed Santas (Sant-ie?), nisser, stockings, and miniature twinkling timber facades.</div>
+              <div class="photo-title">View From the Upper Balcony</div>
+              <div class="photo-caption">Miniature timber eaves, string lights, and every square inch of shelving claimed by red knit hats and white beards.</div>
             </div>
           </div>
           <div class="carousel-slide">
             <div class="carousel-stage" onclick="openLightbox(7)">
-              <img src="images/day-8/08-julehus-upstairs-loft-sleigh.jpg" data-lb-id="7" alt="Upstairs Loft, Sleigh, &amp; Plush Nisser" loading="lazy" decoding="async">
+              <img src="images/day-8/08-julehus-upstairs-loft-sleigh.jpg" data-lb-id="7" alt="The Upstairs Loft &amp; Vintage Sleigh" loading="lazy" decoding="async">
             </div>
             <div class="carousel-caption">
-              <div class="photo-title">Upstairs Loft, Sleigh, &amp; Plush Nisser</div>
-              <div class="photo-caption">Leana exploring the blue-walled upstairs loft filled with a giant wooden bed of nisser, a towering teddy bear, and an antique winter sleigh.</div>
+              <div class="photo-title">The Upstairs Loft &amp; Vintage Sleigh</div>
+              <div class="photo-caption">Leana browsing past a giant teddy bear, a wooden crib overflowing with plush figures, and a full-size antique sleigh.</div>
             </div>
           </div>
           <div class="carousel-slide">
@@ -1291,7 +1296,7 @@
             </div>
             <div class="carousel-caption">
               <div class="photo-title">A Holiday Concert on the Pump Organ</div>
-              <div class="photo-caption">Three woolly nisser gathered around an ornate vintage wooden pump organ beneath a painted winter village mural upstairs at Julehuset.</div>
+              <div class="photo-caption">Three woolly musicians holding court beneath a folk-art winter village mural on the second floor.</div>
             </div>
           </div>
         </div>
@@ -1307,7 +1312,7 @@
           </div>
           <figcaption class="photo-meta">
             <div class="photo-title">On the Front Steps of Julehuset</div>
-            <div class="photo-caption">Leana and Kyle posing beneath the glowing lanterns and balcony Santas right outside the green front doors of Tregaarden’s Julehus.</div>
+            <div class="photo-caption">Warm carriage lanterns flanking the carved sign right above the green front door.</div>
           </figcaption>
         </figure>
         <figure class="photo-card" onclick="openLightbox(10)" tabindex="0" role="button" aria-label="Zoom: Julebyen Drøbak &amp; the Festive Yard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(10);}">
@@ -1316,17 +1321,17 @@
           </div>
           <figcaption class="photo-meta">
             <div class="photo-title">Julebyen Drøbak &amp; the Festive Yard</div>
-            <div class="photo-caption">A wide view back across the lawn toward Tregaarden’s Julehus, guarded by a cheerfully painted wooden Santa-and-cat cutout labeled Julebyen.</div>
+            <div class="photo-caption">A cheerful wooden Santa-and-cat cutout chained to the oak tree—apparently even Christmas mascots need anti-theft measures.</div>
           </figcaption>
         </figure>
         </div>
       </section>
 
-      <!-- Chapter 3 -->
+      <!-- Chapter 3 (Combined Drøbak Afternoon + Wardrobe + Blue Hour) -->
       <section class="chapter" id="ch-drobak-town">
         <span class="chapter-dot" aria-hidden="true"></span>
         <div class="chapter-meta">
-          <span class="time-badge">Afternoon</span>
+          <span class="time-badge">Afternoon &amp; Twilight</span>
           <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.66325,10.62987" target="_blank" rel="noopener">&#128205; Torget &amp; Egegården, Dr&oslash;bak</a>
         </div>
         <h2>Charming Streets, Pocket Eggs, &amp; Unexpected Wardrobe Upgrades</h2>
@@ -1341,28 +1346,28 @@
           </div>
           <figcaption class="photo-meta">
             <div class="photo-title">Half-Timbered Charm at Egegården</div>
-            <div class="photo-caption">Strolling down the picturesque cobbled alley of Egegården past holiday garlands, cozy boutiques, and painted timber facades on the hunt for trinkets and baubles.</div>
+            <div class="photo-caption">Black-and-white timber beams, cobblestone paving, and an evergreen archway opening onto a quiet pocket of local shops.</div>
           </figcaption>
         </figure>
         </div>
 
         <div class="photo-grid grid-2">
-        <figure class="photo-card" onclick="openLightbox(12)" tabindex="0" role="button" aria-label="Zoom: Leana Along Drøbak’s Historic Torget" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(12);}">
+        <figure class="photo-card" onclick="openLightbox(12)" tabindex="0" role="button" aria-label="Zoom: Leana Outside Torget 3" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(12);}">
           <div class="photo-frame ratio-3-4">
-            <img src="images/day-8/13-leana-torget-3-drobak.jpg" data-lb-id="12" alt="Leana Along Drøbak’s Historic Torget" loading="lazy" decoding="async" style="object-position: center 35%;">
+            <img src="images/day-8/13-leana-torget-3-drobak.jpg" data-lb-id="12" alt="Leana Outside Torget 3" loading="lazy" decoding="async" style="object-position: center 35%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">Leana Along Drøbak’s Historic Torget</div>
-            <div class="photo-caption">Leana pausing outside the deep-green wooden storefront at Torget 3 with Drøbak’s yellow clapboard houses and hanging red street hearts stretching down the lane.</div>
+            <div class="photo-title">Leana Outside Torget 3</div>
+            <div class="photo-caption">Deep forest-green clapboard siding, warm wall sconces, and a row of mustard-yellow houses lining the lane behind her.</div>
           </figcaption>
         </figure>
-        <figure class="photo-card" onclick="openLightbox(13)" tabindex="0" role="button" aria-label="Zoom: Afternoon Bakery Refuel in Drøbak" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
+        <figure class="photo-card" onclick="openLightbox(13)" tabindex="0" role="button" aria-label="Zoom: Afternoon Café Spread" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
           <div class="photo-frame ratio-3-4">
-            <img src="images/day-8/14-drobak-bakery-pastries.jpg" data-lb-id="13" alt="Afternoon Bakery Refuel in Drøbak" loading="lazy" decoding="async" style="object-position: center 50%;">
+            <img src="images/day-8/14-drobak-bakery-pastries.jpg" data-lb-id="13" alt="Afternoon Café Spread" loading="lazy" decoding="async" style="object-position: center 50%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">Afternoon Bakery Refuel in Drøbak</div>
-            <div class="photo-caption">Warming up inside a local Drøbak café over black coffee, a tall cinnamon roll, a buttered raisin bolle, and a sugar-glazed crumb bun.</div>
+            <div class="photo-title">Afternoon Café Spread</div>
+            <div class="photo-caption">A tall spiral roll, golden butter packets beside a studded raisin bun, and an icing-drizzled streusel pastry to thaw our fingers.</div>
           </figcaption>
         </figure>
         </div>
@@ -1383,49 +1388,51 @@
         </div>
 
         <p class="chapter-lead spaced-top">
-          With my pockets successfully <strong>PACKED</strong> with ovoid bounty, we ducked into a local Dr&oslash;bak thrift shop, where I discovered a wonderful addition to my wardrobe: a <strong>long black Rachor (<em>Der Landhaus-Stil</em>) Loden overcoat</strong> with a striking burgundy inner lining, contrast piping along the edges, buttonholes, and lapel underside, dark horn-style buttons, and traditional embroidered burgundy oak leaves (<em>Eichenlaub</em>) near the pocket. Even though we found it in coastal Norway, it turned out to be a classic German/Austrian Alpine <strong>Trachten</strong> (<em>Landhausstil</em>) overcoat&mdash;tailored from thick, windproof, water-resistant wool with a structured shoulder yoke and generous A-line drape built to layer cleanly over suits and winter sweaters. Apparently I had a mild allergy to photographing our Dr&oslash;bak clothing purchases on the day itself, so here are two bonus flash-forward shots&mdash;Leana modeling her hand-knit Dr&oslash;bak sweater in snowy Savalen a few days later, and my Bavarian thrift-shop Loden coat making its scenic debut a year later aboard a winter river cruise down the Rh&ocirc;ne (with proper glamour shots promised on our upcoming London trip!).
+          With my pockets successfully <strong>PACKED</strong> with ovoid bounty, we ducked into a local Dr&oslash;bak thrift shop, where I discovered a wonderful addition to my wardrobe: a <strong>long black Rachor (<em>Der Landhaus-Stil</em>) Loden overcoat</strong> with a striking burgundy inner lining, contrast piping along the edges, buttonholes, and lapel underside, dark horn-style buttons, and traditional embroidered burgundy oak leaves (<em>Eichenlaub</em>) near the pocket. Even though we found it in coastal Norway, it turned out to be a classic German/Austrian Alpine <strong>Trachten</strong> (<em>Landhausstil</em>) overcoat&mdash;tailored from thick, windproof, water-resistant wool with a structured shoulder yoke and generous A-line drape built to layer cleanly over suits and winter sweaters. Apparently I had a mild allergy to photographing our Dr&oslash;bak clothing purchases on the day itself, so below you&rsquo;ll find two bonus flash-forward photos&mdash;plus a custom parchment &ldquo;demonstrative recreation&rdquo; sketch to hold us over until proper glamour shots are captured on our upcoming London trip!
         </p>
 
         <div class="photo-grid grid-2">
-        <figure class="photo-card" onclick="openLightbox(14)" tabindex="0" role="button" aria-label="Zoom: Flash-Forward: Leana’s Hand-Knit Drøbak Sweater" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(14);}">
+        <figure class="photo-card" onclick="openLightbox(14)" tabindex="0" role="button" aria-label="Zoom: Flash-Forward: Savalen Snow &amp; Fresh Wool" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(14);}">
           <div class="photo-frame ratio-3-2">
-            <img src="images/day-8/15-leana-handknit-drobak-sweater.jpg" data-lb-id="14" alt="Flash-Forward: Leana’s Hand-Knit Drøbak Sweater" loading="lazy" decoding="async" style="object-position: center 30%;">
+            <img src="images/day-8/15-leana-handknit-drobak-sweater.jpg" data-lb-id="14" alt="Flash-Forward: Savalen Snow &amp; Fresh Wool" loading="lazy" decoding="async" style="object-position: center 30%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">Flash-Forward: Leana’s Hand-Knit Drøbak Sweater</div>
-            <div class="photo-caption">Pictured a few days later in the snowy pine woods of Savalen—Leana modeling the cozy cream-and-blue wool sweater hand-knit right in Drøbak.</div>
+            <div class="photo-title">Flash-Forward: Savalen Snow &amp; Fresh Wool</div>
+            <div class="photo-caption">Spotted five days later against pink winter dusk skies—Leana’s cream-and-slate knit already earning its keep up north.</div>
           </figcaption>
         </figure>
-        <figure class="photo-card" onclick="openLightbox(15)" tabindex="0" role="button" aria-label="Zoom: Flash-Forward: The Rachor Loden Thrift-Shop Coat" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(15);}">
+        <figure class="photo-card" onclick="openLightbox(15)" tabindex="0" role="button" aria-label="Zoom: Flash-Forward: On Deck Along the Rhône" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(15);}">
           <div class="photo-frame ratio-3-2">
-            <img src="images/day-8/16-kyle-drobak-thrift-coat-rhone.jpg" data-lb-id="15" alt="Flash-Forward: The Rachor Loden Thrift-Shop Coat" loading="lazy" decoding="async" style="object-position: center 28%;">
+            <img src="images/day-8/16-kyle-drobak-thrift-coat-rhone.jpg" data-lb-id="15" alt="Flash-Forward: On Deck Along the Rhône" loading="lazy" decoding="async" style="object-position: center 28%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">Flash-Forward: The Rachor Loden Thrift-Shop Coat</div>
-            <div class="photo-caption">Making its grand photo debut a year later aboard a winter river cruise on the Rhône—Kyle’s Drøbak thrift-store find: a black Rachor (Der Landhaus-Stil) Alpine Loden overcoat with burgundy lining, contrast lapel piping, and embroidered Eichenlaub oak leaves.</div>
+            <div class="photo-title">Flash-Forward: On Deck Along the Rhône</div>
+            <div class="photo-caption">One year later and a few hundred miles south, the thrift-store find finally makes a camera appearance on a winter river cruise.</div>
           </figcaption>
         </figure>
         </div>
-      </section>
 
-      <!-- Chapter 4 -->
-      <section class="chapter" id="ch-waterfront">
-        <span class="chapter-dot" aria-hidden="true"></span>
-        <div class="chapter-meta">
-          <span class="time-badge">Late Afternoon &amp; Early Evening</span>
-          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.66280,10.62961" target="_blank" rel="noopener">&#128205; Dr&oslash;bak Torget</a>
-          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.90898,10.72018" target="_blank" rel="noopener">&#128205; Tjuvholmen Waterfront</a>
+        <div class="portrait-plate-wrap">
+        <figure class="photo-card" onclick="openLightbox(16)" tabindex="0" role="button" aria-label="Zoom: Demonstrative Recreation (Until London)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(16);}">
+          <div class="photo-frame ratio-3-4">
+            <img src="images/day-8/17-rachor-loden-coat-illustration.jpg" data-lb-id="16" alt="Demonstrative Recreation (Until London)" loading="lazy" decoding="async" style="object-position: center 50%;">
+          </div>
+          <figcaption class="photo-meta">
+            <div class="photo-title">Demonstrative Recreation (Until London)</div>
+            <div class="photo-caption">A parchment-style Flow sketch standing in for the real thing—highlighting the burgundy lapel flash and oak-leaf stitching until London’s proper glamour shots.</div>
+          </figcaption>
+        </figure>
         </div>
-        <h2>Blue Hour in Dr&oslash;bak &amp; Glowing Nights on Tjuvholmen</h2>
-        <p class="chapter-lead">
-          As crisp blue twilight settled over Dr&oslash;bak&rsquo;s main square, the towering Christmas tree and glowing red street heart above <strong>Torget</strong> flickered to life for one last round of photos before we caught the bus back north to Oslo. Stepping off near <strong>Tjuvholmen</strong> after dark, the waterfront had transformed completely: glassy golden apartment reflections rippled across the canal, and an electric cobalt-blue LED tree sculpture blazed against the night sky right beside OsloMet&rsquo;s OceanLab.
+
+        <p class="chapter-lead spaced-top">
+          As crisp blue twilight settled over Dr&oslash;bak&rsquo;s main square, the towering Christmas tree and glowing red street heart above <strong>Torget</strong> flickered to life for one last round of photos before we caught the bus back north to Oslo.
         </p>
 
       <div class="carousel-card" id="carousel-drobak-twilight" data-total="2" data-current="0">
         <div class="carousel-header">
           <div>
             <div class="carousel-heading">Blue Hour Over Drøbak Torget</div>
-            <div class="carousel-sub">Drøbak’s lit Christmas tree &amp; glowing red street heart before our bus back to Oslo</div>
+            <div class="carousel-sub">Golden fairy lights against deep cobalt twilight right before our ride back to Oslo</div>
           </div>
           <span class="carousel-counter" id="carousel-drobak-twilight-counter">1 / 2</span>
         </div>
@@ -1433,21 +1440,21 @@
           <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-drobak-twilight', -1)">&#10094;</button>
           <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-drobak-twilight', 1)">&#10095;</button>
           <div class="carousel-slide active">
-            <div class="carousel-stage" onclick="openLightbox(16)">
-              <img src="images/day-8/17-drobak-torget-family-tree.jpg" data-lb-id="16" alt="Twilight Portrait by Drøbak’s Tree" loading="lazy" decoding="async">
+            <div class="carousel-stage" onclick="openLightbox(17)">
+              <img src="images/day-8/18-drobak-torget-family-tree.jpg" data-lb-id="17" alt="Twilight Crew by the Town Tree" loading="lazy" decoding="async">
             </div>
             <div class="carousel-caption">
-              <div class="photo-title">Twilight Portrait by Drøbak’s Tree</div>
-              <div class="photo-caption">Gary, Pauline, and Leana gathered beside Drøbak’s towering illuminated Christmas tree as crisp blue hour settled over Torget.</div>
+              <div class="photo-title">Twilight Crew by the Town Tree</div>
+              <div class="photo-caption">Gary, Pauline, and Leana bundled up under deep cobalt skies as glowing window stars brighten the buildings across the square.</div>
             </div>
           </div>
           <div class="carousel-slide">
-            <div class="carousel-stage" onclick="openLightbox(17)">
-              <img src="images/day-8/18-drobak-torget-red-heart.jpg" data-lb-id="17" alt="Glowing Red Heart Over Torget" loading="lazy" decoding="async">
+            <div class="carousel-stage" onclick="openLightbox(18)">
+              <img src="images/day-8/19-drobak-torget-red-heart.jpg" data-lb-id="18" alt="Last Look at Drøbak Torget" loading="lazy" decoding="async">
             </div>
             <div class="carousel-caption">
-              <div class="photo-title">Glowing Red Heart Over Torget</div>
-              <div class="photo-caption">One last blue-hour look across Drøbak’s quiet square beneath a sparkling garland and glowing red heart before hopping the bus back to Oslo.</div>
+              <div class="photo-title">Last Look at Drøbak Torget</div>
+              <div class="photo-caption">A sparkling overhead garland and floating crimson heart framing the lit spruce just before our bus north.</div>
             </div>
           </div>
         </div>
@@ -1455,33 +1462,49 @@
           <button type="button" class="carousel-dot active" onclick="carouselGo('carousel-drobak-twilight', 0)" aria-label="Go to slide 1"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-drobak-twilight', 1)" aria-label="Go to slide 2"></button>
         </div>
       </div>
+      </section>
 
-        <div class="photo-grid grid-3">
-        <figure class="photo-card" onclick="openLightbox(18)" tabindex="0" role="button" aria-label="Zoom: Golden Reflections Across Tjuvholmen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(18);}">
-          <div class="photo-frame ratio-4-3">
-            <img src="images/day-8/19-tjuvholmen-canal-night-reflections.jpg" data-lb-id="18" alt="Golden Reflections Across Tjuvholmen" loading="lazy" decoding="async" style="object-position: center 50%;">
+      <!-- Chapter 4 (Dedicated Glowing Nights on Tjuvholmen: Full-width + 2-col side-by-side) -->
+      <section class="chapter" id="ch-waterfront">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Early Evening</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.90898,10.72018" target="_blank" rel="noopener">&#128205; Tjuvholmen Waterfront, Oslo</a>
+        </div>
+        <h2>Glowing Nights on Tjuvholmen</h2>
+        <p class="chapter-lead">
+          Stepping off back near <strong>Tjuvholmen</strong> after dark, the waterfront we had left in crisp morning sunlight had transformed completely. Glassy golden apartment reflections rippled across the canal, and an electric cobalt-blue LED tree sculpture blazed against the night sky right beside OsloMet&rsquo;s OceanLab.
+        </p>
+
+        <div class="photo-grid grid-1">
+        <figure class="photo-card" onclick="openLightbox(19)" tabindex="0" role="button" aria-label="Zoom: Golden Reflections Across Tjuvholmen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(19);}">
+          <div class="photo-frame ratio-16-10">
+            <img src="images/day-8/20-tjuvholmen-canal-night-reflections.jpg" data-lb-id="19" alt="Golden Reflections Across Tjuvholmen" loading="lazy" decoding="async" style="object-position: center 50%;">
           </div>
           <figcaption class="photo-meta">
             <div class="photo-title">Golden Reflections Across Tjuvholmen</div>
-            <div class="photo-caption">Arriving back in Oslo after dark to find Tjuvholmen’s modern apartments, warm balconies, and holiday lights shimmering across the glassy canal.</div>
+            <div class="photo-caption">Warm apartment windows, lit balconies, and a glowing red rooftop spire rippling across the dark winter harbor.</div>
           </figcaption>
         </figure>
-        <figure class="photo-card" onclick="openLightbox(19)" tabindex="0" role="button" aria-label="Zoom: The Electric Blue Tree by OceanLab" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(19);}">
-          <div class="photo-frame ratio-4-3">
-            <img src="images/day-8/20-tjuvholmen-blue-led-tree.jpg" data-lb-id="19" alt="The Electric Blue Tree by OceanLab" loading="lazy" decoding="async" style="object-position: center 45%;">
+        </div>
+
+        <div class="photo-grid grid-2">
+        <figure class="photo-card" onclick="openLightbox(20)" tabindex="0" role="button" aria-label="Zoom: The Electric Blue Tree" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(20);}">
+          <div class="photo-frame ratio-3-2">
+            <img src="images/day-8/21-tjuvholmen-blue-led-tree.jpg" data-lb-id="20" alt="The Electric Blue Tree" loading="lazy" decoding="async" style="object-position: center 45%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">The Electric Blue Tree by OceanLab</div>
-            <div class="photo-caption">A striking cobalt-blue LED tree sculpture blazing against the black winter sky right beside OsloMet’s OceanLab on the Tjuvholmen waterfront.</div>
+            <div class="photo-title">The Electric Blue Tree</div>
+            <div class="photo-caption">Thousands of vivid cobalt LEDs turning a lone waterfront sculpture into an otherworldly beacon against the pitch-black sky.</div>
           </figcaption>
         </figure>
-        <figure class="photo-card" onclick="openLightbox(20)" tabindex="0" role="button" aria-label="Zoom: Evening Crew Along the Tjuvholmen Pier" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(20);}">
-          <div class="photo-frame ratio-4-3">
-            <img src="images/day-8/21-tjuvholmen-pier-family-night.jpg" data-lb-id="20" alt="Evening Crew Along the Tjuvholmen Pier" loading="lazy" decoding="async" style="object-position: center 35%;">
+        <figure class="photo-card" onclick="openLightbox(21)" tabindex="0" role="button" aria-label="Zoom: Evening Crew Along the Pier" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(21);}">
+          <div class="photo-frame ratio-3-2">
+            <img src="images/day-8/22-tjuvholmen-pier-family-night.jpg" data-lb-id="21" alt="Evening Crew Along the Pier" loading="lazy" decoding="async" style="object-position: center 35%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">Evening Crew Along the Tjuvholmen Pier</div>
-            <div class="photo-caption">Pauline, Leana, and Gary pausing along the waterfront promenade with Oslo’s glowing glass-and-brick skyline reflecting in the dark harbor behind them.</div>
+            <div class="photo-title">Evening Crew Along the Pier</div>
+            <div class="photo-caption">Pauline, Leana, and Gary pausing along the boardwalk with Oslo’s illuminated glass-and-brick skyline rising behind them.</div>
           </figcaption>
         </figure>
         </div>
@@ -1494,7 +1517,7 @@
             <span class="video-pill">Tap to Watch Video &rarr;</span>
           </a>
           <div class="video-meta">
-            <strong>Oslo Harbor After Dark</strong> &mdash; Taking in the shimmering reflections and cobalt-blue illuminated tree sculpture along Tjuvholmen on our return from Drøbak.
+            <strong>Oslo Harbor After Dark</strong> &mdash; A quick evening stroll past the shimmering canal water and glowing cobalt-blue sculpture on our return from Drøbak.
           </div>
         </div>
         </div>
@@ -1514,22 +1537,22 @@
         </p>
 
         <div class="photo-grid grid-2">
-        <figure class="photo-card" onclick="openLightbox(21)" tabindex="0" role="button" aria-label="Zoom: Karl Johans gate &amp; the Neon Freia Clock" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(21);}">
+        <figure class="photo-card" onclick="openLightbox(22)" tabindex="0" role="button" aria-label="Zoom: Karl Johans gate &amp; the Neon Freia Clock" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(22);}">
           <div class="photo-frame ratio-3-2">
-            <img src="images/day-8/22-karl-johans-gate-freia-clock.jpg" data-lb-id="21" alt="Karl Johans gate &amp; the Neon Freia Clock" loading="lazy" decoding="async" style="object-position: center 45%;">
+            <img src="images/day-8/23-karl-johans-gate-freia-clock.jpg" data-lb-id="22" alt="Karl Johans gate &amp; the Neon Freia Clock" loading="lazy" decoding="async" style="object-position: center 45%;">
           </div>
           <figcaption class="photo-meta">
             <div class="photo-title">Karl Johans gate &amp; the Neon Freia Clock</div>
-            <div class="photo-caption">Stepping into the lively holiday buzz of downtown Oslo beneath evergreen garlands and the unmistakable glowing blue neon beacon of Freia.</div>
+            <div class="photo-caption">Holiday shoppers streaming past W.B. Samson beneath evergreen garlands and Oslo’s unmistakable circular blue landmark.</div>
           </figcaption>
         </figure>
-        <figure class="photo-card" onclick="openLightbox(22)" tabindex="0" role="button" aria-label="Zoom: Inside Freiabutikken &amp; the Banana Twist Crisis" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(22);}">
+        <figure class="photo-card" onclick="openLightbox(23)" tabindex="0" role="button" aria-label="Zoom: The Freiabutikken Counter" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(23);}">
           <div class="photo-frame ratio-3-2">
-            <img src="images/day-8/23-freiabutikken-chocolate-counter.jpg" data-lb-id="22" alt="Inside Freiabutikken &amp; the Banana Twist Crisis" loading="lazy" decoding="async" style="object-position: center 48%;">
+            <img src="images/day-8/24-freiabutikken-chocolate-counter.jpg" data-lb-id="23" alt="The Freiabutikken Counter" loading="lazy" decoding="async" style="object-position: center 48%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">Inside Freiabutikken &amp; the Banana Twist Crisis</div>
-            <div class="photo-caption">Gleaming rows of Kong Haakon pralines—and a remarkably earnest sign explaining that staff had sold out of hand-sorted Banan Twist after moving 250 kg in just six weeks.</div>
+            <div class="photo-title">The Freiabutikken Counter</div>
+            <div class="photo-caption">Neatly aligned glass trays of pralines, collectible mugs, and that remarkably apologetic tabletop sign over on the right.</div>
           </figcaption>
         </figure>
         </div>
@@ -1542,7 +1565,7 @@
             <span class="video-pill">Tap to Watch Video &rarr;</span>
           </a>
           <div class="video-meta">
-            <strong>Downtown Oslo by Night</strong> &mdash; Strolling beneath the glowing evergreen garlands and festive shopfronts toward Oslo’s iconic neon Freia sign.
+            <strong>Downtown Oslo by Night</strong> &mdash; Holiday crowds, twinkling street canopies, and the glowing blue Freia beacon ahead.
           </div>
         </div>
         <div class="video-card">
@@ -1552,7 +1575,7 @@
             <span class="video-pill">Tap to Watch Video &rarr;</span>
           </a>
           <div class="video-meta">
-            <strong>Inside the Flagship Chocolate Shop</strong> &mdash; Chatting with the Freia staff about Norway’s color-wrapped chocolates and holiday specialties.
+            <strong>Inside the Flagship Shop</strong> &mdash; Chatting with staff behind the counter about Norway’s color-wrapped classics and seasonal favorites.
           </div>
         </div>
         </div>
@@ -1562,22 +1585,22 @@
         </p>
 
         <div class="photo-grid grid-2">
-        <figure class="photo-card" onclick="openLightbox(23)" tabindex="0" role="button" aria-label="Zoom: Leana’s Freia Chocolate Haul" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(23);}">
+        <figure class="photo-card" onclick="openLightbox(24)" tabindex="0" role="button" aria-label="Zoom: Leana’s Sweet Victory" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(24);}">
           <div class="photo-frame ratio-3-4">
-            <img src="images/day-8/24-leana-outside-freia-display.jpg" data-lb-id="23" alt="Leana’s Freia Chocolate Haul" loading="lazy" decoding="async" style="object-position: center 28%;">
+            <img src="images/day-8/25-leana-outside-freia-display.jpg" data-lb-id="24" alt="Leana’s Sweet Victory" loading="lazy" decoding="async" style="object-position: center 28%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">Leana’s Freia Chocolate Haul</div>
-            <div class="photo-caption">Leana beaming outside Freiabutikken’s glowing gingerbread-tree window display with a well-earned bag of Norwegian chocolate treasures.</div>
+            <div class="photo-title">Leana’s Sweet Victory</div>
+            <div class="photo-caption">Posing outside the glowing miniature gingerbread-village tree window with a fresh stash of Norwegian treats in hand.</div>
           </figcaption>
         </figure>
-        <figure class="photo-card" onclick="openLightbox(24)" tabindex="0" role="button" aria-label="Zoom: The Wise Old Storytelling Troll Tree" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(24);}">
+        <figure class="photo-card" onclick="openLightbox(25)" tabindex="0" role="button" aria-label="Zoom: The Storyteller in the Trunk" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(25);}">
           <div class="photo-frame ratio-3-4">
-            <img src="images/day-8/25-talking-troll-tree-souvenir-shop.jpg" data-lb-id="24" alt="The Wise Old Storytelling Troll Tree" loading="lazy" decoding="async" style="object-position: center 45%;">
+            <img src="images/day-8/26-talking-troll-tree-souvenir-shop.jpg" data-lb-id="25" alt="The Storyteller in the Trunk" loading="lazy" decoding="async" style="object-position: center 45%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">The Wise Old Storytelling Troll Tree</div>
-            <div class="photo-caption">Inside a downtown souvenir shop positively riddled with trolls, this grinning carved tree actually spoke up to tell Norwegian folk tales as we walked by.</div>
+            <div class="photo-title">The Storyteller in the Trunk</div>
+            <div class="photo-caption">Wide red eyes, a mischievous grin, and red-spotted toadstools tucked beside the shop’s artificial pines.</div>
           </figcaption>
         </figure>
         </div>
@@ -1590,7 +1613,7 @@
             <span class="video-pill">Tap to Watch Video &rarr;</span>
           </a>
           <div class="video-meta">
-            <strong>A Forest Full of Trolls</strong> &mdash; Listening to the grinning carved tree inside the souvenir shop share Norwegian folk tales as we walked past.
+            <strong>A Forest Full of Trolls</strong> &mdash; Catching the animated carved tree mid-story as shoppers wander past.
           </div>
         </div>
         </div>
@@ -1612,13 +1635,13 @@
         </p>
 
         <div class="photo-grid grid-1">
-        <figure class="photo-card" onclick="openLightbox(25)" tabindex="0" role="button" aria-label="Zoom: Caught in the Gentlest Falling Snow" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(25);}">
+        <figure class="photo-card" onclick="openLightbox(26)" tabindex="0" role="button" aria-label="Zoom: First Flakes Outside the Door" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(26);}">
           <div class="photo-frame ratio-16-10">
-            <img src="images/day-8/26-kyle-gentle-snowfall-oslo.jpg" data-lb-id="25" alt="Caught in the Gentlest Falling Snow" loading="lazy" decoding="async" style="object-position: center 45%;">
+            <img src="images/day-8/27-kyle-gentle-snowfall-oslo.jpg" data-lb-id="26" alt="First Flakes Outside the Door" loading="lazy" decoding="async" style="object-position: center 45%;">
           </div>
           <figcaption class="photo-meta">
-            <div class="photo-title">Caught in the Gentlest Falling Snow</div>
-            <div class="photo-caption">Snowflakes dusting Kyle’s hair and jacket on the quiet white street outside our Oslo Airbnb—sending us to bed with visions of a white Christmas dancing in our heads.</div>
+            <div class="photo-title">First Flakes Outside the Door</div>
+            <div class="photo-caption">A quick frosty selfie with fresh snow catching in Kyle’s hair and dusting the quiet, empty street behind him.</div>
           </figcaption>
         </figure>
         </div>
@@ -1644,7 +1667,7 @@
 
   <!-- 10. Full-Screen Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <span class="lb-counter" id="lb-counter">1 / 26</span>
+    <span class="lb-counter" id="lb-counter">1 / 27</span>
     <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
     <div class="lb-stage">
       <button type="button" class="lb-nav prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#10094;</button>
@@ -1658,8 +1681,8 @@
   </div>
 
   <script>
-    const LIGHTBOX_META = [{"title": "Morning Stop at Dugurd Kaffebar", "caption": "Leana pushing open the warm brass-framed doors of Dugurd Kaffebar in Oslo for essential morning fuel before our day trip south."}, {"title": "Low Winter Sun Over Tjuvholmen", "caption": "Crisp December sunlight glinting off the quiet Tjuvholmen canal and brick-and-glass waterfront just before we headed out toward Dr\u00f8bak."}, {"title": "Welcome to Tregaarden\u2019s Julehus", "caption": "Dr\u00f8bak\u2019s iconic bright-yellow Christmas House\u2014complete with plush nisser perched along the upper balconies and a welcoming sign out front."}, {"title": "Leana at Santa\u2019s Postcard Desk", "caption": "Leana seated inside Julenissen\u2019s Postkontor writing holiday postcards surrounded by letters to Santa from around the world."}, {"title": "Writing \u201cGod Jul!\u201d to Coworkers", "caption": "Kyle taking his turn at the wooden desk to write a postcard to each of his coworkers wishing them a \u201cGod Jul!\u201d\u2014ready for an official Santa\u2019s Post Office postmark."}, {"title": "Pauline at Julenissen\u2019s Postkontor", "caption": "Pauline grinning from the cozy timber nook beside the bright orange Posten mailbox while sending Christmas greetings straight from Santa\u2019s Norwegian headquarters."}, {"title": "Floor-to-Ceiling Santas, Nisser, & Reindeer", "caption": "Looking down from the upper balcony onto shelves packed wall to wall with stuffed Santas (Sant-ie?), nisser, stockings, and miniature twinkling timber facades."}, {"title": "Upstairs Loft, Sleigh, & Plush Nisser", "caption": "Leana exploring the blue-walled upstairs loft filled with a giant wooden bed of nisser, a towering teddy bear, and an antique winter sleigh."}, {"title": "A Holiday Concert on the Pump Organ", "caption": "Three woolly nisser gathered around an ornate vintage wooden pump organ beneath a painted winter village mural upstairs at Julehuset."}, {"title": "On the Front Steps of Julehuset", "caption": "Leana and Kyle posing beneath the glowing lanterns and balcony Santas right outside the green front doors of Tregaarden\u2019s Julehus."}, {"title": "Julebyen Dr\u00f8bak & the Festive Yard", "caption": "A wide view back across the lawn toward Tregaarden\u2019s Julehus, guarded by a cheerfully painted wooden Santa-and-cat cutout labeled Julebyen."}, {"title": "Half-Timbered Charm at Egeg\u00e5rden", "caption": "Strolling down the picturesque cobbled alley of Egeg\u00e5rden past holiday garlands, cozy boutiques, and painted timber facades on the hunt for trinkets and baubles."}, {"title": "Leana Along Dr\u00f8bak\u2019s Historic Torget", "caption": "Leana pausing outside the deep-green wooden storefront at Torget 3 with Dr\u00f8bak\u2019s yellow clapboard houses and hanging red street hearts stretching down the lane."}, {"title": "Afternoon Bakery Refuel in Dr\u00f8bak", "caption": "Warming up inside a local Dr\u00f8bak caf\u00e9 over black coffee, a tall cinnamon roll, a buttered raisin bolle, and a sugar-glazed crumb bun."}, {"title": "Flash-Forward: Leana\u2019s Hand-Knit Dr\u00f8bak Sweater", "caption": "Pictured a few days later in the snowy pine woods of Savalen\u2014Leana modeling the cozy cream-and-blue wool sweater hand-knit right in Dr\u00f8bak."}, {"title": "Flash-Forward: The Rachor Loden Thrift-Shop Coat", "caption": "Making its grand photo debut a year later aboard a winter river cruise on the Rh\u00f4ne\u2014Kyle\u2019s Dr\u00f8bak thrift-store find: a black Rachor (Der Landhaus-Stil) Alpine Loden overcoat with burgundy lining, contrast lapel piping, and embroidered Eichenlaub oak leaves."}, {"title": "Twilight Portrait by Dr\u00f8bak\u2019s Tree", "caption": "Gary, Pauline, and Leana gathered beside Dr\u00f8bak\u2019s towering illuminated Christmas tree as crisp blue hour settled over Torget."}, {"title": "Glowing Red Heart Over Torget", "caption": "One last blue-hour look across Dr\u00f8bak\u2019s quiet square beneath a sparkling garland and glowing red heart before hopping the bus back to Oslo."}, {"title": "Golden Reflections Across Tjuvholmen", "caption": "Arriving back in Oslo after dark to find Tjuvholmen\u2019s modern apartments, warm balconies, and holiday lights shimmering across the glassy canal."}, {"title": "The Electric Blue Tree by OceanLab", "caption": "A striking cobalt-blue LED tree sculpture blazing against the black winter sky right beside OsloMet\u2019s OceanLab on the Tjuvholmen waterfront."}, {"title": "Evening Crew Along the Tjuvholmen Pier", "caption": "Pauline, Leana, and Gary pausing along the waterfront promenade with Oslo\u2019s glowing glass-and-brick skyline reflecting in the dark harbor behind them."}, {"title": "Karl Johans gate & the Neon Freia Clock", "caption": "Stepping into the lively holiday buzz of downtown Oslo beneath evergreen garlands and the unmistakable glowing blue neon beacon of Freia."}, {"title": "Inside Freiabutikken & the Banana Twist Crisis", "caption": "Gleaming rows of Kong Haakon pralines\u2014and a remarkably earnest sign explaining that staff had sold out of hand-sorted Banan Twist after moving 250 kg in just six weeks."}, {"title": "Leana\u2019s Freia Chocolate Haul", "caption": "Leana beaming outside Freiabutikken\u2019s glowing gingerbread-tree window display with a well-earned bag of Norwegian chocolate treasures."}, {"title": "The Wise Old Storytelling Troll Tree", "caption": "Inside a downtown souvenir shop positively riddled with trolls, this grinning carved tree actually spoke up to tell Norwegian folk tales as we walked by."}, {"title": "Caught in the Gentlest Falling Snow", "caption": "Snowflakes dusting Kyle\u2019s hair and jacket on the quiet white street outside our Oslo Airbnb\u2014sending us to bed with visions of a white Christmas dancing in our heads."}];
-    const MAP_STOPS = [{"num": 1, "name": "Dugurd Kaffebar & Tjuvholmen Canal", "time": "Morning", "lat": 59.91008, "lng": 10.72335, "note": "Warm morning coffee at Dugurd Kaffebar and crisp low winter sun over the Tjuvholmen canal before heading south.", "chapter": "#ch-oslo-morning"}, {"num": 2, "name": "Tregaarden\u2019s Julehus & Santa\u2019s Post Office", "time": "Late Morning", "lat": 59.66293, "lng": 10.62872, "note": "Floor-to-ceiling Santas, nisser, and reindeer\u2014plus writing \u201cGod Jul!\u201d postcards to coworkers with official Santa\u2019s Post Office postmarks.", "chapter": "#ch-santas-house"}, {"num": 3, "name": "Dr\u00f8bak Streets, Lunch, & Thrift Finds", "time": "Afternoon", "lat": 59.6625, "lng": 10.62987, "note": "Egeg\u00e5rden\u2019s cobbled alley, Leana\u2019s hand-knit Dr\u00f8bak sweater, pocket chicken omelette preparedness, a vintage Rachor Bavarian Loden thrift-shop coat, and warm bakery pastries.", "chapter": "#ch-drobak-town"}, {"num": 4, "name": "Dr\u00f8bak Torget Christmas Tree", "time": "Late Afternoon", "lat": 59.6628, "lng": 10.62961, "note": "Blue-hour family portraits beside Dr\u00f8bak\u2019s lit town-square tree and glowing red street heart before boarding the bus back to Oslo.", "chapter": "#ch-waterfront"}, {"num": 5, "name": "Tjuvholmen Waterfront & Blue LED Tree", "time": "Early Evening", "lat": 59.90898, "lng": 10.72018, "note": "Shimmering nighttime canal reflections, a glowing cobalt-blue LED tree sculpture beside OsloMet OceanLab, and harbor portraits.", "chapter": "#ch-waterfront"}, {"num": 6, "name": "Karl Johans gate, Freiabutikken, & Troll Shop", "time": "Evening", "lat": 59.91354, "lng": 10.74064, "note": "The neon Freia clock, Norway\u2019s famous chocolates, a 250 kg Banana Twist sellout, and a souvenir shop packed with trolls and a storytelling tree.", "chapter": "#ch-freia-trolls-snow"}, {"num": 7, "name": "Snowy Walk Home (Central Oslo Airbnb)", "time": "Late Night", "lat": 59.91212, "lng": 10.72402, "note": "Caught in the gentlest falling snow outside our Oslo Airbnb, drifting off to sleep with visions of a white Christmas.", "chapter": "#ch-freia-trolls-snow"}];
+    const LIGHTBOX_META = [{"title": "Morning Stop at Dugurd Kaffebar", "caption": "Brass-framed doors, twinkling fairy lights, and the promise of hot espresso before braving the December chill."}, {"title": "Low Winter Sun Over Tjuvholmen", "caption": "Empty wooden boardwalks and glassy canal water catching Oslo\u2019s low-angle mid-morning light."}, {"title": "Welcome to Tregaarden\u2019s Julehus", "caption": "Arched blue-framed windows, stone steps, and a painted wooden sign tucked below the red-clad balcony greeters."}, {"title": "Leana at Santa\u2019s Postcard Desk", "caption": "Surrounded by walls of international stamps, pinned letters from around the globe, and a very watchful bearded elf."}, {"title": "Kyle\u2019s Turn at the Desk", "caption": "Working through a stack of holiday cards under dangling ceiling elves and an overflowing crate of outgoing mail."}, {"title": "Pauline by the Posten Mailbox", "caption": "Pausing for a quick smile beside the bright orange drop-box and a tiny knit elf perched on top for quality control."}, {"title": "View From the Upper Balcony", "caption": "Miniature timber eaves, string lights, and every square inch of shelving claimed by red knit hats and white beards."}, {"title": "The Upstairs Loft & Vintage Sleigh", "caption": "Leana browsing past a giant teddy bear, a wooden crib overflowing with plush figures, and a full-size antique sleigh."}, {"title": "A Holiday Concert on the Pump Organ", "caption": "Three woolly musicians holding court beneath a folk-art winter village mural on the second floor."}, {"title": "On the Front Steps of Julehuset", "caption": "Warm carriage lanterns flanking the carved sign right above the green front door."}, {"title": "Julebyen Dr\u00f8bak & the Festive Yard", "caption": "A cheerful wooden Santa-and-cat cutout chained to the oak tree\u2014apparently even Christmas mascots need anti-theft measures."}, {"title": "Half-Timbered Charm at Egeg\u00e5rden", "caption": "Black-and-white timber beams, cobblestone paving, and an evergreen archway opening onto a quiet pocket of local shops."}, {"title": "Leana Outside Torget 3", "caption": "Deep forest-green clapboard siding, warm wall sconces, and a row of mustard-yellow houses lining the lane behind her."}, {"title": "Afternoon Caf\u00e9 Spread", "caption": "A tall spiral roll, golden butter packets beside a studded raisin bun, and an icing-drizzled streusel pastry to thaw our fingers."}, {"title": "Flash-Forward: Savalen Snow & Fresh Wool", "caption": "Spotted five days later against pink winter dusk skies\u2014Leana\u2019s cream-and-slate knit already earning its keep up north."}, {"title": "Flash-Forward: On Deck Along the Rh\u00f4ne", "caption": "One year later and a few hundred miles south, the thrift-store find finally makes a camera appearance on a winter river cruise."}, {"title": "Demonstrative Recreation (Until London)", "caption": "A parchment-style Flow sketch standing in for the real thing\u2014highlighting the burgundy lapel flash and oak-leaf stitching until London\u2019s proper glamour shots."}, {"title": "Twilight Crew by the Town Tree", "caption": "Gary, Pauline, and Leana bundled up under deep cobalt skies as glowing window stars brighten the buildings across the square."}, {"title": "Last Look at Dr\u00f8bak Torget", "caption": "A sparkling overhead garland and floating crimson heart framing the lit spruce just before our bus north."}, {"title": "Golden Reflections Across Tjuvholmen", "caption": "Warm apartment windows, lit balconies, and a glowing red rooftop spire rippling across the dark winter harbor."}, {"title": "The Electric Blue Tree", "caption": "Thousands of vivid cobalt LEDs turning a lone waterfront sculpture into an otherworldly beacon against the pitch-black sky."}, {"title": "Evening Crew Along the Pier", "caption": "Pauline, Leana, and Gary pausing along the boardwalk with Oslo\u2019s illuminated glass-and-brick skyline rising behind them."}, {"title": "Karl Johans gate & the Neon Freia Clock", "caption": "Holiday shoppers streaming past W.B. Samson beneath evergreen garlands and Oslo\u2019s unmistakable circular blue landmark."}, {"title": "The Freiabutikken Counter", "caption": "Neatly aligned glass trays of pralines, collectible mugs, and that remarkably apologetic tabletop sign over on the right."}, {"title": "Leana\u2019s Sweet Victory", "caption": "Posing outside the glowing miniature gingerbread-village tree window with a fresh stash of Norwegian treats in hand."}, {"title": "The Storyteller in the Trunk", "caption": "Wide red eyes, a mischievous grin, and red-spotted toadstools tucked beside the shop\u2019s artificial pines."}, {"title": "First Flakes Outside the Door", "caption": "A quick frosty selfie with fresh snow catching in Kyle\u2019s hair and dusting the quiet, empty street behind him."}];
+    const MAP_STOPS = [{"num": 1, "name": "Dugurd Kaffebar & Tjuvholmen Canal", "time": "Morning", "lat": 59.91008, "lng": 10.72335, "note": "Morning espresso at Dugurd Kaffebar and golden low winter sun across the Tjuvholmen canal before heading south.", "chapter": "#ch-oslo-morning"}, {"num": 2, "name": "Tregaarden\u2019s Julehus & Santa\u2019s Post Office", "time": "Late Morning", "lat": 59.66293, "lng": 10.62872, "note": "Floor-to-ceiling Santas, nisser, and reindeer\u2014plus mailing \u201cGod Jul!\u201d postcards with official Santa\u2019s Post Office postmarks.", "chapter": "#ch-santas-house"}, {"num": 3, "name": "Dr\u00f8bak Streets, Lunch, & Thrift Finds", "time": "Afternoon", "lat": 59.6625, "lng": 10.62987, "note": "Egeg\u00e5rden\u2019s cobbled lane, Leana\u2019s hand-knit Dr\u00f8bak sweater, pocket omelette preparedness, a vintage Rachor Bavarian Loden coat, and warm pastries.", "chapter": "#ch-drobak-town"}, {"num": 4, "name": "Dr\u00f8bak Torget Christmas Tree", "time": "Twilight", "lat": 59.6628, "lng": 10.62961, "note": "Blue-hour portraits by Dr\u00f8bak\u2019s lit spruce and floating red street heart before boarding the bus back to Oslo.", "chapter": "#ch-drobak-town"}, {"num": 5, "name": "Tjuvholmen Waterfront & Blue LED Tree", "time": "Early Evening", "lat": 59.90898, "lng": 10.72018, "note": "Nighttime canal reflections, the electric cobalt-blue tree beside OsloMet OceanLab, and harbor portraits.", "chapter": "#ch-waterfront"}, {"num": 6, "name": "Karl Johans gate, Freiabutikken, & Troll Shop", "time": "Evening", "lat": 59.91354, "lng": 10.74064, "note": "The neon Freia clock, a 250 kg Banana Twist shortage, and a souvenir shop packed with trolls and a storytelling tree.", "chapter": "#ch-freia-trolls-snow"}, {"num": 7, "name": "Snowy Walk Home (Central Oslo Airbnb)", "time": "Late Night", "lat": 59.91212, "lng": 10.72402, "note": "Gentle falling snow along our quiet street outside the Oslo Airbnb before turning in for the night.", "chapter": "#ch-freia-trolls-snow"}];
 
     // Leaflet Route Map (Esri World Street Map + Topo toggle)
     let routeMap = null;
