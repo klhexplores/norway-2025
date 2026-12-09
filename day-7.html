@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 7 &middot; Stave Churches, Turf Roofs, Snails, &amp; the Last Claw &mdash; Norway Winter Adventure</title>
+  <link rel="preload" as="image" href="images/day-7/11-gol-stave-church-exterior.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #F4F8FA;
+      --surface: #FFFFFF;
+      --primary: #1A3B4C;
+      --accent: #2E7D7B;
+      --accent-soft: #E7F4F3;
+      --badge-bg: #E6F0F5;
+      --border: #DCE6EC;
+      --hero-fallback: #0F232E;
+      --eyebrow: #C8EAE8;
+      --text: #1E2D36;
+      --muted: #5A6E7A;
+      --shadow: 0 6px 22px rgba(26, 59, 76, 0.07);
+      --shadow-hover: 0 12px 30px rgba(26, 59, 76, 0.13);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: #C8EAE8;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      text-decoration: none;
+    }
+    .trip-brand:hover {
+      color: #C8EAE8;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .arc-stop:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image:
+        linear-gradient(180deg, rgba(15, 35, 46, 0.50) 0%, rgba(15, 35, 46, 0.76) 65%, rgba(15, 35, 46, 0.94) 100%),
+        url('images/day-7/11-gol-stave-church-exterior.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      color: #FFFFFF;
+      padding: 64px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 840px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.9;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      white-space: nowrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 34px 20px 56px;
+    }
+
+    /* Northern Lights Tracker Banner */
+    .aurora-banner {
+      background: linear-gradient(135deg, #102634 0%, #1A3B4C 58%, #215760 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 22px;
+      border: 1px solid rgba(200, 234, 232, 0.22);
+    }
+    .aurora-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .aurora-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #7CE8D5;
+      background: rgba(124, 232, 213, 0.14);
+      border: 1px solid rgba(124, 232, 213, 0.35);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 58px;
+      text-align: center;
+    }
+    .aurora-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .aurora-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C8EAE8;
+    }
+    .aurora-unit {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .aurora-right {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+    .aurora-phase {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.13);
+      color: #E7F4F3;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .aurora-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.45;
+    }
+
+    /* 4. Interactive Daily Route Map */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 38px;
+      scroll-margin-top: 68px;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .map-reset-btn {
+      background: var(--badge-bg);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .map-reset-btn:hover,
+    .map-reset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #day-route-map {
+      width: 100%;
+      height: 360px;
+      background: #E6F0F5;
+      z-index: 1;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 13px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 35, 46, 0.35);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 35, 46, 0.18);
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .popup-time {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .popup-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 5. Chronological Timeline Chapters */
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 24px;
+      width: 2px;
+      background: var(--border);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 52px;
+      scroll-margin-top: 68px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .gps-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .chapter-lead {
+      color: var(--text);
+      font-size: 0.98rem;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .chapter-lead.spaced-top {
+      margin-top: 24px;
+    }
+    .chapter-lead strong {
+      color: var(--primary);
+    }
+
+    /* 6. Photo Grids */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .photo-grid:last-child { margin-bottom: 0; }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-asym { grid-template-columns: 1.35fr 1fr; }
+
+    .photo-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .photo-frame {
+      width: 100%;
+      overflow: hidden;
+      background: #14191F;
+    }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.02);
+    }
+    .photo-meta {
+      padding: 13px 16px 15px;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 7. Swipeable Carousel */
+    .carousel-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .carousel-card:last-child { margin-bottom: 0; }
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .carousel-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .carousel-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .carousel-counter {
+      flex-shrink: 0;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .carousel-viewport {
+      position: relative;
+      background: #14191F;
+    }
+    .carousel-slide {
+      display: none;
+    }
+    .carousel-slide.active {
+      display: block;
+    }
+    .carousel-stage {
+      width: 100%;
+      height: clamp(280px, 52vw, 490px);
+      background: #14191F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .carousel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .carousel-caption {
+      background: var(--surface);
+      padding: 14px 18px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .carousel-nav {
+      position: absolute;
+      top: clamp(120px, 23vw, 225px);
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 35, 46, 0.72);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+      z-index: 3;
+    }
+    .carousel-nav:hover {
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .carousel-nav.prev { left: 12px; }
+    .carousel-nav.next { right: 12px; }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px 14px;
+      background: var(--surface);
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    /* 9. Styled Traveler Thought Boxes */
+    .thoughts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 6px;
+      margin-bottom: 22px;
+    }
+    .thoughts-grid.single { grid-template-columns: 1fr; }
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .thought-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .thought-author {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .thought-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .thought-body {
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .thought-body:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 10. Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 20, 27, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lb-close:hover { background: var(--accent); }
+    .lb-counter {
+      position: absolute;
+      top: 22px;
+      left: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .lb-img {
+      max-width: calc(100vw - 110px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+    .lb-nav {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-nav:hover { background: var(--accent); }
+    .lb-caption {
+      max-width: 760px;
+      text-align: center;
+      color: #FFFFFF;
+      margin-top: 16px;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .lb-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* 11. Footer Navigation */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 820px) {
+      .stats-strip { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-asym, .thoughts-grid { grid-template-columns: 1fr; }
+      .zoom-hint { display: none; }
+      .timeline { padding-left: 24px; }
+      .timeline::before { left: 6px; }
+      .chapter-dot { left: -24px; width: 12px; height: 12px; }
+      #day-route-map { height: 290px; }
+      .carousel-stage { height: 320px; }
+      .carousel-nav { top: 160px; width: 34px; height: 34px; font-size: 0.92rem; }
+      .lb-img { max-width: calc(100vw - 28px); max-height: 68vh; }
+      .lb-nav { position: absolute; bottom: -56px; }
+      .lb-nav.prev { left: calc(50% - 54px); }
+      .lb-nav.next { right: calc(50% - 54px); }
+      .lb-caption { margin-top: 66px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="../index.html">&larr; All Books</a>
+        <a class="trip-brand" href="index.html">Norway Winter Adventure &middot; 2024&ndash;2025</a>
+      </div>
+      <div class="arc-stops" aria-label="Trip route stages">
+        <a class="arc-stop" href="day-1.html">Bergen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-4.html">Fl&aring;m</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop active" href="day-6.html">Oslo</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-10.html">R&oslash;ros &amp; Savalen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-14.html">Troms&oslash;</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-16.html">Alta</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Norway &middot; Day 07 &middot; Dec 19, 2024</span>
+      <h1>Stave Churches, Turf Roofs, Snails, &amp; the Last Claw</h1>
+      <p class="hero-subtitle">
+        Wandering the quiet winter streets of Norsk Folkemuseum, learning the secrets of grass roofs, tar-sealed medieval timber, and Norway&rsquo;s state-run Vinmonopolet, meeting Gol Stave Church full size after Bergen&rsquo;s gingerbread edition, cheering on Oslo transit, admiring blue dinner snails, and stepping up for designated shell-shucking duty.
+      </p>
+      <div class="route-pills">
+        <span class="route-pill">Central Oslo Airbnb</span>
+        <span class="route-pill">Norsk Folkemuseum</span>
+        <span class="route-pill">Gol Stave Church</span>
+        <span class="route-pill">Kafe Arkadia</span>
+        <span class="route-pill">Dinner on Grensen</span>
+        <span class="route-pill">Jul i Vinterland</span>
+        <span class="route-pill">Hotel Continental</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Date</span>
+          <span class="stat-value">Thursday, December 19, 2024</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">Airbnb, Central Oslo</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation -->
+  <nav class="sticky-nav" aria-label="Day 7 chapters">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#ch-old-town">1. Old Town &amp; Vinmonopolet</a>
+        <a class="chapter-link" href="#ch-stave-church">2. Turf Roofs &amp; Stave Church</a>
+        <a class="chapter-link" href="#ch-snails-lobsters">3. Transit, Snails, &amp; Lobsters</a>
+        <a class="chapter-link" href="#ch-night-walk">4. Night Walk Home</a>
+      </div>
+      <div class="zoom-hint">&#128269; Tap any photo to zoom</div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Northern Lights Tracker -->
+    <aside class="aurora-banner" id="aurora-tracker" aria-label="Northern Lights sighting counter">
+      <div class="aurora-left">
+        <span class="aurora-number">7</span>
+        <div class="aurora-text-group">
+          <span class="aurora-label">&#10024; Northern Lights Tracker</span>
+          <span class="aurora-unit">Days Without a Northern Lights Sighting</span>
+        </div>
+      </div>
+      <div class="aurora-right">
+        <span class="aurora-phase">Part 1 &middot; Christmas Wonderland &middot; Oslo</span>
+        <p class="aurora-sub">Counting up each day since landing in Norway&hellip; Will we ever catch the northern lights dancing across the sky?</p>
+      </div>
+    </aside>
+
+    <!-- 4. Interactive Daily Route Map -->
+    <section class="map-card" id="route-map" aria-label="Day 7 interactive route map">
+      <div class="map-header">
+        <div>
+          <div class="map-title">Day 7 Route Map &middot; Bygd&oslash;y Peninsula &amp; Central Oslo</div>
+          <div class="map-sub">Click any numbered pin or stop below to inspect notes and open in Google Maps</div>
+        </div>
+        <div class="map-controls">
+          <button type="button" id="map-btn-street" class="map-reset-btn active" onclick="setMapBasemap('street')">Street</button>
+          <button type="button" id="map-btn-topo" class="map-reset-btn" onclick="setMapBasemap('topo')">Topo</button>
+          <button type="button" id="map-reset-btn" class="map-reset-btn" onclick="resetMapView()">Reset View</button>
+        </div>
+      </div>
+      <div id="day-route-map"></div>
+      <div class="map-stops-bar" id="map-stops-bar"></div>
+    </section>
+
+    <!-- 5. Chronological Timeline Chapters -->
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-old-town">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Late Morning &amp; Early Afternoon</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.90590,10.68673" target="_blank" rel="noopener">&#128205; Norsk Folkemuseum, Bygd&oslash;y</a>
+        </div>
+        <h2>An Abandoned Historic Town &amp; the Story of Vinmonopolet</h2>
+        <p class="chapter-lead">
+          After an unhurried morning back at the Oslo Airbnb, we headed out to the forested <strong>Bygd&oslash;y</strong> peninsula to explore <strong>Norsk Folkemuseum</strong> (<em>The Norwegian Museum of Cultural History</em>). Much like wintertime Fl&aring;m and Sunday afternoon in Dale, wandering the outdoor museum in mid-December felt wonderfully like having an entire abandoned historic town all to ourselves. The cobblestone lanes of <strong>Old Town</strong> (<em>Gamlebyen</em>) were practically deserted beneath crisp blue skies, letting us linger past the brick pharmacy crowned with a sculpted white swan <strong>APOTEK</strong> sign and a gleaming vintage red Volkswagen Beetle parked beneath a retro <strong>Standard Bensin</strong> gas station canopy.
+        </p>
+        <p class="chapter-lead">
+          Stepping inside the historic <strong>Wessels gate 15</strong> apartment building also introduced us to one of Norway&rsquo;s quirkiest cultural institutions: <strong>Vinmonopolet</strong> (literally &ldquo;The Wine Monopoly&rdquo;). Born in 1922 during Norway&rsquo;s era of partial prohibition&mdash;and evolving out of earlier municipal cooperatives known as <em>samlag</em>&mdash;Vinmonopolet is the state-owned retail monopoly that controls the sale of wine, spirits, and strong beer over 4.7% ABV across the entire country. Even today, you can&rsquo;t just toss a bottle of Pinot Noir into your grocery cart: you visit &ldquo;Polet&rdquo; during strict hours, where there are no flashy sales, no buy-one-get-one promos, and no advertising&mdash;just spotless shelves, classic patterned tile heritage, and remarkably knowledgeable staff who treat alcohol retail like a civic art form.
+        </p>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(0)" tabindex="0" role="button" aria-label="Zoom: The White Swan Apotek in Old Town" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(0);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-7/01-old-town-swan-apotek.jpg" data-lb-id="0" alt="The White Swan Apotek in Old Town" loading="lazy" decoding="async" style="object-position: center 28%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">The White Swan Apotek in Old Town</div>
+              <div class="photo-caption">Low December sunlight warming the brick facade and sculpted white swan pharmacy sign along Norsk Folkemuseum&#x27;s quiet cobblestone Old Town.</div>
+            </figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox(1)" tabindex="0" role="button" aria-label="Zoom: Standard Bensin &amp; a Vintage Red Beetle" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-7/02-standard-bensin-red-beetle.jpg" data-lb-id="1" alt="Standard Bensin &amp; a Vintage Red Beetle" loading="lazy" decoding="async" style="object-position: center 45%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Standard Bensin &amp; a Vintage Red Beetle</div>
+              <div class="photo-caption">A gleaming red Volkswagen Beetle parked beneath the retro Standard Bensin and Esso pumps—part of the museum&#x27;s time-capsule streetscape.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-stave-church">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Afternoon</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.90785,10.68321" target="_blank" rel="noopener">&#128205; Gol Stave Church</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.90727,10.68675" target="_blank" rel="noopener">&#128205; Kafe Arkadia</a>
+        </div>
+        <h2>Grass Roofs, Fire-Forged Timber, &amp; Gol Stave Church Full Size</h2>
+        <p class="chapter-lead">
+          Beyond Old Town, the open-air museum opened up into quiet rural farmsteads gathered from valleys across Norway&mdash;complete with soaring wooden <em>stabbur</em> storehouses perched on timber stilts and crowned with shaggy <strong>grass roofs</strong> (<em>torvtak</em>). Those mossy rooftops aren&rsquo;t just rustic aesthetic flair; they are centuries-old Nordic engineering at its finest. Traditional builders laid overlapping sheets of naturally waterproof <strong>birch bark</strong> directly over the timber roof boards, then piled heavy soil and living sod right on top. The weight pinned the bark watertight against brutal mountain gales, tangled grass roots knitted the turf into a durable mat, and the whole living blanket insulated the cabin against bitter sub-zero winters.
+        </p>
+
+        <div class="carousel-card" id="carousel-lofts" data-total="5" data-current="0">
+          <div class="carousel-header">
+            <div>
+              <div class="carousel-heading">Turf Roofs &amp; Medieval Telemark Lofts</div>
+              <div class="carousel-sub">Swipe or use arrows · Tap any slide to view full-screen</div>
+            </div>
+            <span class="carousel-counter" id="carousel-lofts-counter">1 / 5</span>
+          </div>
+          <div class="carousel-viewport">
+            <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-lofts', -1)">&#10094;</button>
+            <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-lofts', 1)">&#10095;</button>
+            <div class="carousel-slide active">
+              <div class="carousel-stage" onclick="openLightbox(2)">
+                <img src="images/day-7/03-turf-roof-stabbur-sunlight.jpg" data-lb-id="2" alt="Grass-Roofed Stabbur in Winter Sun" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Grass-Roofed Stabbur in Winter Sun</div>
+                <div class="photo-caption">Traditional Norwegian timber storehouses crowned with insulating birch-bark and living-turf roofs, glowing in the crisp afternoon light.</div>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(3)">
+                <img src="images/day-7/04-leana-medieval-loft-133.jpg" data-lb-id="3" alt="Leana Outside Carved Loft #133" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Leana Outside Carved Loft #133</div>
+                <div class="photo-caption">Leana bundled up on the stone threshold of a centuries-old Telemark loft perched on sturdy timber stilts.</div>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(4)">
+                <img src="images/day-7/05-kyle-stone-steps-stabbur.jpg" data-lb-id="4" alt="On the Steps of a Grass-Roofed Storehouse" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">On the Steps of a Grass-Roofed Storehouse</div>
+                <div class="photo-caption">Kyle pausing on the stacked stone steps beside a mossy turf-roofed stabbur with the open-air museum&#x27;s pastures stretching out behind.</div>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(5)">
+                <img src="images/day-7/06-medieval-loft-133-stilts.jpg" data-lb-id="5" alt="Medieval Timber Joinery Up Close" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Medieval Timber Joinery Up Close</div>
+                <div class="photo-caption">An elevated Telemark loft showcasing hand-carved arches, massive notched logs, and the raised stilts designed to keep grain dry and pests out.</div>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(6)">
+                <img src="images/day-7/07-golden-hour-timber-loft.jpg" data-lb-id="6" alt="Golden Afternoon Along the Farmstead" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Golden Afternoon Along the Farmstead</div>
+                <div class="photo-caption">Weathered pine logs catching Norway&#x27;s famously low December sun as we wandered through our own nearly empty historic village.</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" onclick="carouselGo('carousel-lofts', 0)" aria-label="Go to slide 1"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-lofts', 1)" aria-label="Go to slide 2"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-lofts', 2)" aria-label="Go to slide 3"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-lofts', 3)" aria-label="Go to slide 4"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-lofts', 4)" aria-label="Go to slide 5"></button>
+          </div>
+        </div>
+
+        <p class="chapter-lead spaced-top">
+          Following sunlit woodland paths past split-rail pastures, grazing ponies, and an antique black sleigh hitched to a carved wooden reindeer brought us to the centerpiece of the peninsula: <strong>Gol Stave Church</strong> (<em>Gol stavkirke</em>). After first admiring a miniature stave church baked out of gingerbread back at Pepperkakebyen in Bergen, seeing the real 13th-century masterpiece standing full size against the winter sky was fantastic. One of just 28 medieval stave churches still standing in Norway, Gol owes its dark, dramatic silhouette to traditional wood-preserving chemistry: centuries of Norse craft paired flame and resin&mdash;from charring and scorching exposed timber to coating every overlapping pine shingle and load-bearing stave in thick, smoky <strong>pine tar</strong> (<em>tj&aelig;re</em>) slow-burned from resin-rich pine stumps. The result is a waterproof armor that shrugs off snow, rain, and rot for hundreds of years while still carrying a faint, unmistakable whiff of campfire.
+        </p>
+
+        <div class="photo-grid grid-3">
+          <figure class="photo-card" onclick="openLightbox(7)" tabindex="0" role="button" aria-label="Zoom: Lining Up the Pony Shot" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(7);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-7/08-kyle-photographing-pony.jpg" data-lb-id="7" alt="Lining Up the Pony Shot" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Lining Up the Pony Shot</div>
+              <div class="photo-caption">Kyle leaning over a traditional wooden split-rail fence to photograph a grazing pony as the winter sun dipped behind the birch trees.</div>
+            </figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox(8)" tabindex="0" role="button" aria-label="Zoom: Down the Sunlit Woodland Path" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(8);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-7/09-leana-sunlit-woodland-trail.jpg" data-lb-id="8" alt="Down the Sunlit Woodland Path" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Down the Sunlit Woodland Path</div>
+              <div class="photo-caption">Leana strolling ahead along a quiet, leaf-bordered trail connecting the open-air farmsteads on the Bygdøy peninsula.</div>
+            </figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox(9)" tabindex="0" role="button" aria-label="Zoom: Reindeer Sleigh Outside a Log Cabin" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(9);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-7/10-wooden-reindeer-antique-sleigh.jpg" data-lb-id="9" alt="Reindeer Sleigh Outside a Log Cabin" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Reindeer Sleigh Outside a Log Cabin</div>
+              <div class="photo-caption">A weathered black winter sleigh hitched to a charming carved wooden reindeer with real antlers outside a mossy-roofed log farmhouse.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(10)" tabindex="0" role="button" aria-label="Zoom: Gol Stave Church in Full Size" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(10);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-7/11-gol-stave-church-exterior.jpg" data-lb-id="10" alt="Gol Stave Church in Full Size" loading="lazy" decoding="async" style="object-position: center 28%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Gol Stave Church in Full Size</div>
+              <div class="photo-caption">After meeting a stave church made of gingerbread back at Pepperkakebyen in Bergen, seeing the real 13th-century Gol Stave Church standing dark, tar-sealed, and dragon-gabled against the winter sky was fantastic.</div>
+            </figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox(11)" tabindex="0" role="button" aria-label="Zoom: Inside the Covered Gallery &amp; Carved Portal" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(11);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-7/12-gol-stave-church-carved-portal.jpg" data-lb-id="11" alt="Inside the Covered Gallery &amp; Carved Portal" loading="lazy" decoding="async" style="object-position: center 35%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Inside the Covered Gallery &amp; Carved Portal</div>
+              <div class="photo-caption">Kyle walking along the stave church&#x27;s sheltered exterior gallery beside centuries-old wooden portals woven with intricate Norse dragon carvings.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="chapter-lead spaced-top">
+          With the low December sun already sinking behind the pines and our fingers thoroughly chilled, we ducked into <strong>Kafe Arkadia</strong> near the museum entrance for a well-earned warm-up over flaky pastries and two pale-blue floral bowls of frothy lattes before heading back toward central Oslo.
+        </p>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(12)" tabindex="0" role="button" aria-label="Zoom: Warm-Up Break at Kafe Arkadia" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(12);}">
+            <div class="photo-frame ratio-16-10">
+              <img src="images/day-7/13-kafe-arkadia-floral-lattes.jpg" data-lb-id="12" alt="Warm-Up Break at Kafe Arkadia" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Warm-Up Break at Kafe Arkadia</div>
+              <div class="photo-caption">Two pale-blue floral bowls of frothy lattes and pastries on wooden trays—a well-earned thaw after hours outdoors in the December chill.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-snails-lobsters">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Late Afternoon &amp; Evening</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.91288,10.74230" target="_blank" rel="noopener">&#128205; &Oslash;vre Slottsgate</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.91354,10.74313" target="_blank" rel="noopener">&#128205; Dinner on Grensen</a>
+        </div>
+        <h2>Cheerful Transit, Blue Snails, &amp; the Last &ldquo;Claw&rdquo;</h2>
+        <p class="chapter-lead">
+          If you know me, you know I love anything on rails&mdash;and public transit in general gets an automatic gold star in my book. Riding <strong>Ruter</strong> back into Sentrum as early winter darkness settled over the city, the overhead display flashed a wonderfully wholesome holiday message: <em>&ldquo;All we want for Christmas er at du kj&oslash;rer kollektivt - og det gj&oslash;r du jo n&aring;! Hurra!&rdquo;</em> (&ldquo;All we want for Christmas is for you to ride public transit&mdash;and you&rsquo;re doing it right now! Hooray!&rdquo;). Honestly, peak Norwegian charm. Back downtown, we strolled past the fairy-lit corner of <strong>&Oslash;vre Slottsgate</strong> wrapped in an enormous illuminated green bow before heading to dinner on Grensen.
+        </p>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(13)" tabindex="0" role="button" aria-label="Zoom: Cheerful Holiday Pep Talk From Ruter" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(13);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-7/14-ruter-christmas-transit-sign.jpg" data-lb-id="13" alt="Cheerful Holiday Pep Talk From Ruter" loading="lazy" decoding="async" style="object-position: center 34%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Cheerful Holiday Pep Talk From Ruter</div>
+              <div class="photo-caption">&quot;All we want for Christmas er at du kjører kollektivt - og det gjør du jo nå! Hurra!&quot;—Oslo&#x27;s public transit cheering us on as we rode back downtown.</div>
+            </figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox(14)" tabindex="0" role="button" aria-label="Zoom: Giant Glowing Bow on Øvre Slottsgate" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(14);}">
+            <div class="photo-frame ratio-4-3">
+              <img src="images/day-7/15-ovre-slottsgate-christmas-bow.jpg" data-lb-id="14" alt="Giant Glowing Bow on Øvre Slottsgate" loading="lazy" decoding="async" style="object-position: center 35%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Giant Glowing Bow on Øvre Slottsgate</div>
+              <div class="photo-caption">Central Oslo dressed to the nines for December, with waterfalls of golden fairy lights and an enormous illuminated green bow marking the corner of Øvre Slottsgate.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="chapter-lead spaced-top">
+          The restaurant (<strong>Riviera</strong> inside Mona Lisa Huset) immediately earned my eternal loyalty before a single menu hit the table. Why? Because running diagonally across the wall beside a bare-bulb brass lamp, purple orchids, and a giant glass jug overflowing with wine corks was a painted green border parading cheerful little <strong>blue snails</strong>. I genuinely love snails, so unexpected snail-based restaurant decor completely made my night.
+        </p>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(15)" tabindex="0" role="button" aria-label="Zoom: A Parade of Little Blue Snails" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(15);}">
+            <div class="photo-frame ratio-16-10">
+              <img src="images/day-7/16-blue-snails-restaurant-decor.jpg" data-lb-id="15" alt="A Parade of Little Blue Snails" loading="lazy" decoding="async" style="object-position: center 45%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">A Parade of Little Blue Snails</div>
+              <div class="photo-caption">Spotting a painted green wall border full of cheerful blue snails alongside a bare-bulb brass lamp, purple orchids, and a jug of wine corks—instantly making Kyle&#x27;s night.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="chapter-lead spaced-top">
+          While I was basking in gastropod joy, a recurring Norwegian culinary plot twist was quietly sneaking up on Pauline. Back in the United States, when you order a lobster salad, a lobster pasta, or a seafood pizza, you reasonably expect polite, fork-ready chunks of pre-shelled lobster tucked into the dish. Norway, however, has deep respect for the crustacean exoskeleton. First came the Bergen lobster salad back on December 13&mdash;where none of us expected a whole armored crustacean lounging across the avocado. Then came a bowl of lobster pasta earlier in the day, crowned with half a roasted shell-on lobster. Tonight&rsquo;s wood-fired seafood pizza&mdash;arriving with one whole unshucked lobster stretched boldly across the melted mozzarella&mdash;was officially <strong>the last &ldquo;claw.&rdquo;</strong>
+        </p>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(16)" tabindex="0" role="button" aria-label="Zoom: The Whole-Lobster Seafood Pizza" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(16);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-7/17-whole-lobster-seafood-pizza.jpg" data-lb-id="16" alt="The Whole-Lobster Seafood Pizza" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">The Whole-Lobster Seafood Pizza</div>
+              <div class="photo-caption">Wood-fired Neapolitan dough, melted cheese, shrimp, mussels, and—stretched proudly across the middle in full armor—one entire unshucked crustacean.</div>
+            </figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox(17)" tabindex="0" role="button" aria-label="Zoom: Pauline &amp; the Last &quot;Claw&quot;" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(17);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-7/18-pauline-skeptical-pizza-stare.jpg" data-lb-id="17" alt="Pauline &amp; the Last &quot;Claw&quot;" loading="lazy" decoding="async" style="object-position: center 16%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Pauline &amp; the Last &quot;Claw&quot;</div>
+              <div class="photo-caption">The exact moment Pauline stared down at her seafood pizza and realized that Norway had once again declined to de-shell her lobster before serving it.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="thoughts-grid single">
+          <aside class="thought-box" aria-label="Kyle's Thoughts">
+            <div class="thought-header">
+              <span class="thought-author">Kyle&rsquo;s Thoughts</span>
+              <span class="thought-tag">Designated Shell-Shucker</span>
+            </div>
+            <p class="thought-body">
+              Look at Pauline&rsquo;s face in that pizza photo&mdash;pure, unfiltered betrayal by Scandinavian plating traditions. Fortunately, this was my moment to shine. As the family&rsquo;s designated shell-shucker&mdash;a title earned the hard way when I once de-shelled <strong>13 whole lobsters in a single sitting</strong> at a birthday lobster buffet, backed up by plenty of Louisiana crawdad-peeling field experience in New Orleans&mdash;I was more than happy to roll up my sleeves and liberate Pauline&rsquo;s dinner from its armor.
+            </p>
+            <p class="thought-body">
+              Little did any of us know at the time, this would not be the last time Pauline was handed an entire armored crustacean on a dish that had no business wearing a shell. There would be more shells to come!
+            </p>
+          </aside>
+        </div>
+
+        <div class="carousel-card" id="carousel-lobster-dossier" data-total="4" data-current="0">
+          <div class="carousel-header">
+            <div>
+              <div class="carousel-heading">The Shell-Shucker&#x27;s Dossier: Exhibits &amp; Credentials</div>
+              <div class="carousel-sub">From Dec 13 lobster salad to Kyle&#x27;s 13-lobster birthday and New Orleans crawdad duty</div>
+            </div>
+            <span class="carousel-counter" id="carousel-lobster-dossier-counter">1 / 4</span>
+          </div>
+          <div class="carousel-viewport">
+            <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-lobster-dossier', -1)">&#10094;</button>
+            <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-lobster-dossier', 1)">&#10095;</button>
+            <div class="carousel-slide active">
+              <div class="carousel-stage" onclick="openLightbox(18)">
+                <img src="images/day-7/19-dec-13-fjellskal-lobster-salad.jpg" data-lb-id="18" alt="Exhibit A: The Bergen Lobster Salad (Dec 13)" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Exhibit A: The Bergen Lobster Salad (Dec 13)</div>
+                <div class="photo-caption">Flashback to Day 1 in Bergen: ordering a nice avocado salad and discovering a whole, shell-on crustacean lounging across the greens.</div>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(19)">
+                <img src="images/day-7/20-lobster-pasta-in-the-shell.jpg" data-lb-id="19" alt="Exhibit B: Shell-On Lobster Pasta (Earlier Today)" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Exhibit B: Shell-On Lobster Pasta (Earlier Today)</div>
+                <div class="photo-caption">Where American kitchens might fold in polite lobster chunks, Norway proudly delivers half a roasted lobster still wearing its full red exoskeleton atop the linguine.</div>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(20)">
+                <img src="images/day-7/21-kyle-birthday-13-lobsters.jpg" data-lb-id="20" alt="Credential #1: The Birthday of 13 Lobsters" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Credential #1: The Birthday of 13 Lobsters</div>
+                <div class="photo-caption">Archive evidence of Kyle&#x27;s finest culinary hour: beaming beside lobster number who-even-remembers during the legendary birthday buffet where he de-shelled 13 whole lobsters in a single sitting.</div>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <div class="carousel-stage" onclick="openLightbox(21)">
+                <img src="images/day-7/22-kyle-deshelling-new-orleans-crawdads.jpg" data-lb-id="21" alt="Credential #2: Crawdad Duty in New Orleans" loading="lazy" decoding="async">
+              </div>
+              <div class="carousel-caption">
+                <div class="photo-title">Credential #2: Crawdad Duty in New Orleans</div>
+                <div class="photo-caption">Sleeves up, eyes locked, and shell boat ready—honing the rapid-fire crustacean shucking skills in New Orleans that would prove unexpectedly vital across Norway.</div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" onclick="carouselGo('carousel-lobster-dossier', 0)" aria-label="Go to slide 1"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-lobster-dossier', 1)" aria-label="Go to slide 2"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-lobster-dossier', 2)" aria-label="Go to slide 3"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-lobster-dossier', 3)" aria-label="Go to slide 4"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter" id="ch-night-walk">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Night</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.91445,10.73656" target="_blank" rel="noopener">&#128205; Jul i Vinterland</a>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.91425,10.73295" target="_blank" rel="noopener">&#128205; Hotel Continental</a>
+        </div>
+        <h2>Twinkling Market Selfies &amp; Hotel Continental by Night</h2>
+        <p class="chapter-lead">
+          Full of pizza, pasta, and hard-won crustacean meat, we strolled the brisk 1.2 kilometers west from Grensen back toward our central Oslo Airbnb, cutting right alongside the glowing stalls and spinning blue-and-red Ferris wheel of <strong>Jul i Vinterland</strong>. The market chalets were shuttered for the evening, leaving the dripping icicle lights, wet cobblestones, and twinkling boulevard practically to ourselves for one last family selfie and a quick couple shot before turning the corner past <strong>Hotel Continental</strong>. Seeing its warm golden tiers reflected across the rain-slicked tram tracks and cobblestones was too good to pass up&mdash;one final X-T4 shutter click to close out Day 7.
+        </p>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(22)" tabindex="0" role="button" aria-label="Zoom: Evening Crew Selfie Along the Stalls" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(22);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-7/23-family-selfie-jul-i-vinterland.jpg" data-lb-id="22" alt="Evening Crew Selfie Along the Stalls" loading="lazy" decoding="async" style="object-position: center 24%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Evening Crew Selfie Along the Stalls</div>
+              <div class="photo-caption">Gary, Leana, Pauline, and Kyle grinning under the dripping icicle lights beside the shuttered wooden chalets of Oslo&#x27;s winter market on the walk home.</div>
+            </figcaption>
+          </figure>
+          <figure class="photo-card" onclick="openLightbox(23)" tabindex="0" role="button" aria-label="Zoom: Kyle &amp; Leana by the Glowing Ferris Wheel" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(23);}">
+            <div class="photo-frame ratio-3-4">
+              <img src="images/day-7/24-kyle-leana-ferris-wheel-selfie.jpg" data-lb-id="23" alt="Kyle &amp; Leana by the Glowing Ferris Wheel" loading="lazy" decoding="async" style="object-position: center 24%;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Kyle &amp; Leana by the Glowing Ferris Wheel</div>
+              <div class="photo-caption">One more twinkling selfie in front of Jul i Vinterland&#x27;s blue-and-red Ferris wheel as winter mist polished the cobblestones of Karl Johans gate.</div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(24)" tabindex="0" role="button" aria-label="Zoom: Hotel Continental Over Wet Cobblestones" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(24);}">
+            <div class="photo-frame ratio-16-10">
+              <img src="images/day-7/25-hotel-continental-night-glow.jpg" data-lb-id="24" alt="Hotel Continental Over Wet Cobblestones" loading="lazy" decoding="async" style="object-position: center center;">
+            </div>
+            <figcaption class="photo-meta">
+              <div class="photo-title">Hotel Continental Over Wet Cobblestones</div>
+              <div class="photo-caption">A crisp Fujifilm X-T4 night finale capturing the warm architectural glow of Hotel Continental reflecting across Oslo&#x27;s glistening tram tracks and cobblestones.</div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 11. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Norway Winter Adventure &middot; Day 7</strong> &mdash; Oslo, Norway &middot; December 19, 2024
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="day-6.html">&larr; Previous Day</a>
+        <a class="footer-pill" href="index.html">Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-8.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <span class="lb-counter" id="lb-counter">1 / 25</span>
+    <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#10094;</button>
+      <img class="lb-img" id="lb-img" src="" alt="">
+      <button type="button" class="lb-nav next" aria-label="Next photo" onclick="stepLightbox(1)">&#10095;</button>
+    </div>
+    <div class="lb-caption">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+    </div>
+  </div>
+
+  <script>
+    const LIGHTBOX_META = [{"title": "The White Swan Apotek in Old Town", "caption": "Low December sunlight warming the brick facade and sculpted white swan pharmacy sign along Norsk Folkemuseum's quiet cobblestone Old Town."}, {"title": "Standard Bensin & a Vintage Red Beetle", "caption": "A gleaming red Volkswagen Beetle parked beneath the retro Standard Bensin and Esso pumps\u2014part of the museum's time-capsule streetscape."}, {"title": "Grass-Roofed Stabbur in Winter Sun", "caption": "Traditional Norwegian timber storehouses crowned with insulating birch-bark and living-turf roofs, glowing in the crisp afternoon light."}, {"title": "Leana Outside Carved Loft #133", "caption": "Leana bundled up on the stone threshold of a centuries-old Telemark loft perched on sturdy timber stilts."}, {"title": "On the Steps of a Grass-Roofed Storehouse", "caption": "Kyle pausing on the stacked stone steps beside a mossy turf-roofed stabbur with the open-air museum's pastures stretching out behind."}, {"title": "Medieval Timber Joinery Up Close", "caption": "An elevated Telemark loft showcasing hand-carved arches, massive notched logs, and the raised stilts designed to keep grain dry and pests out."}, {"title": "Golden Afternoon Along the Farmstead", "caption": "Weathered pine logs catching Norway's famously low December sun as we wandered through our own nearly empty historic village."}, {"title": "Lining Up the Pony Shot", "caption": "Kyle leaning over a traditional wooden split-rail fence to photograph a grazing pony as the winter sun dipped behind the birch trees."}, {"title": "Down the Sunlit Woodland Path", "caption": "Leana strolling ahead along a quiet, leaf-bordered trail connecting the open-air farmsteads on the Bygd\u00f8y peninsula."}, {"title": "Reindeer Sleigh Outside a Log Cabin", "caption": "A weathered black winter sleigh hitched to a charming carved wooden reindeer with real antlers outside a mossy-roofed log farmhouse."}, {"title": "Gol Stave Church in Full Size", "caption": "After meeting a stave church made of gingerbread back at Pepperkakebyen in Bergen, seeing the real 13th-century Gol Stave Church standing dark, tar-sealed, and dragon-gabled against the winter sky was fantastic."}, {"title": "Inside the Covered Gallery & Carved Portal", "caption": "Kyle walking along the stave church's sheltered exterior gallery beside centuries-old wooden portals woven with intricate Norse dragon carvings."}, {"title": "Warm-Up Break at Kafe Arkadia", "caption": "Two pale-blue floral bowls of frothy lattes and pastries on wooden trays\u2014a well-earned thaw after hours outdoors in the December chill."}, {"title": "Cheerful Holiday Pep Talk From Ruter", "caption": "\"All we want for Christmas er at du kj\u00f8rer kollektivt - og det gj\u00f8r du jo n\u00e5! Hurra!\"\u2014Oslo's public transit cheering us on as we rode back downtown."}, {"title": "Giant Glowing Bow on \u00d8vre Slottsgate", "caption": "Central Oslo dressed to the nines for December, with waterfalls of golden fairy lights and an enormous illuminated green bow marking the corner of \u00d8vre Slottsgate."}, {"title": "A Parade of Little Blue Snails", "caption": "Spotting a painted green wall border full of cheerful blue snails alongside a bare-bulb brass lamp, purple orchids, and a jug of wine corks\u2014instantly making Kyle's night."}, {"title": "The Whole-Lobster Seafood Pizza", "caption": "Wood-fired Neapolitan dough, melted cheese, shrimp, mussels, and\u2014stretched proudly across the middle in full armor\u2014one entire unshucked crustacean."}, {"title": "Pauline & the Last \"Claw\"", "caption": "The exact moment Pauline stared down at her seafood pizza and realized that Norway had once again declined to de-shell her lobster before serving it."}, {"title": "Exhibit A: The Bergen Lobster Salad (Dec 13)", "caption": "Flashback to Day 1 in Bergen: ordering a nice avocado salad and discovering a whole, shell-on crustacean lounging across the greens."}, {"title": "Exhibit B: Shell-On Lobster Pasta (Earlier Today)", "caption": "Where American kitchens might fold in polite lobster chunks, Norway proudly delivers half a roasted lobster still wearing its full red exoskeleton atop the linguine."}, {"title": "Credential #1: The Birthday of 13 Lobsters", "caption": "Archive evidence of Kyle's finest culinary hour: beaming beside lobster number who-even-remembers during the legendary birthday buffet where he de-shelled 13 whole lobsters in a single sitting."}, {"title": "Credential #2: Crawdad Duty in New Orleans", "caption": "Sleeves up, eyes locked, and shell boat ready\u2014honing the rapid-fire crustacean shucking skills in New Orleans that would prove unexpectedly vital across Norway."}, {"title": "Evening Crew Selfie Along the Stalls", "caption": "Gary, Leana, Pauline, and Kyle grinning under the dripping icicle lights beside the shuttered wooden chalets of Oslo's winter market on the walk home."}, {"title": "Kyle & Leana by the Glowing Ferris Wheel", "caption": "One more twinkling selfie in front of Jul i Vinterland's blue-and-red Ferris wheel as winter mist polished the cobblestones of Karl Johans gate."}, {"title": "Hotel Continental Over Wet Cobblestones", "caption": "A crisp Fujifilm X-T4 night finale capturing the warm architectural glow of Hotel Continental reflecting across Oslo's glistening tram tracks and cobblestones."}];
+    const MAP_STOPS = [{"num": 1, "name": "Central Oslo Airbnb", "time": "Late Morning & Night", "lat": 59.91217, "lng": 10.72393, "note": "Unhurried morning start near Vika and Aker Brygge before heading out to Bygd\u00f8y, and home base after our festive night walk.", "chapter": "#ch-old-town"}, {"num": 2, "name": "Norsk Folkemuseum \u00b7 Old Town & Vinmonopolet", "time": "Early Afternoon", "lat": 59.9059, "lng": 10.68673, "note": "Quiet winter streets, the white swan Apotek, retro Standard Bensin red VW Beetle, and the historic Vinmonopolet liquor monopoly exhibit.", "chapter": "#ch-old-town"}, {"num": 3, "name": "Gol Stave Church & Timber Lofts", "time": "Afternoon", "lat": 59.90785, "lng": 10.68321, "note": "Turf-roofed Telemark lofts, grazing ponies, woodland paths, and seeing Gol Stave Church full size after Bergen's gingerbread edition.", "chapter": "#ch-stave-church"}, {"num": 4, "name": "Kafe Arkadia", "time": "Late Afternoon", "lat": 59.90727, "lng": 10.68675, "note": "Pale-blue floral bowls of frothy lattes and pastries to thaw out before hopping Ruter's cheerful holiday transit back into Sentrum.", "chapter": "#ch-stave-church"}, {"num": 5, "name": "Dinner on Grensen (Riviera)", "time": "Evening", "lat": 59.91354, "lng": 10.74313, "note": "Painted blue snails lining the wall, glowing \u00d8vre Slottsgate lights nearby, and Pauline's fateful showdown with the whole-lobster seafood pizza.", "chapter": "#ch-snails-lobsters"}, {"num": 6, "name": "Jul i Vinterland & Hotel Continental", "time": "Night", "lat": 59.91435, "lng": 10.73475, "note": "Family and couple selfies beneath the market's icicle lights and Ferris wheel, capped by wet-cobblestone reflections outside Hotel Continental.", "chapter": "#ch-night-walk"}];
+
+    // Leaflet Route Map (Esri World Street Map + Topo toggle)
+    let routeMap = null;
+    let mapMarkers = [];
+    let routeBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initRouteMap() {
+      if (typeof L === 'undefined') return;
+      routeMap = L.map('day-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(routeMap);
+
+      const latLngs = [];
+      const stopsBar = document.getElementById('map-stops-bar');
+
+      MAP_STOPS.forEach((stop, idx) => {
+        const ll = [stop.lat, stop.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin">' + stop.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + stop.lat + ',' + stop.lng;
+        const popupHtml =
+          '<div class="popup-time">' + stop.time + '</div>' +
+          '<div class="popup-title">' + stop.num + '. ' + stop.name + '</div>' +
+          '<div class="popup-note">' + stop.note + '</div>' +
+          '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(routeMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'map-stop-pill';
+        pill.innerHTML = '<span class="pill-num">' + stop.num + '</span>' + stop.name;
+        pill.onclick = () => focusMapStop(idx);
+        stopsBar.appendChild(pill);
+      });
+
+      L.polyline(latLngs, {
+        color: '#2E7D7B',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '7, 7'
+      }).addTo(routeMap);
+
+      routeBounds = L.latLngBounds(latLngs);
+      routeMap.fitBounds(routeBounds, { padding: [36, 36] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!routeMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) routeMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(routeMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!routeMap || !mapMarkers[index]) return;
+      const stop = MAP_STOPS[index];
+      routeMap.setView([stop.lat, stop.lng], 15, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!routeMap || !routeBounds) return;
+      routeMap.closePopup();
+      routeMap.fitBounds(routeBounds, { padding: [36, 36], animate: true });
+    }
+
+    initRouteMap();
+
+    // Carousel Controls + Touch Swipe
+    function carouselGo(id, index) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const total = parseInt(el.dataset.total, 10);
+      const next = ((index % total) + total) % total;
+      el.dataset.current = String(next);
+      el.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === next));
+      el.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === next));
+      const counter = document.getElementById(id + '-counter');
+      if (counter) counter.textContent = (next + 1) + ' / ' + total;
+    }
+
+    function carouselStep(id, delta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = parseInt(el.dataset.current || '0', 10);
+      carouselGo(id, cur + delta);
+    }
+
+    document.querySelectorAll('.carousel-card').forEach(card => {
+      let startX = 0;
+      const vp = card.querySelector('.carousel-viewport');
+      vp.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      vp.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) carouselStep(card.id, dx < 0 ? 1 : -1);
+      }, { passive: true });
+    });
+
+    // Lightbox Controls + Touch Swipe
+    let lbIndex = 0;
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbCounter = document.getElementById('lb-counter');
+
+    function renderLightbox() {
+      const item = LIGHTBOX_META[lbIndex];
+      const srcEl = document.querySelector('img[data-lb-id="' + lbIndex + '"]');
+      if (!item || !srcEl) return;
+      lbImg.src = srcEl.getAttribute('src');
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbDesc.textContent = item.caption;
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + LIGHTBOX_META.length;
+    }
+
+    function openLightbox(index) {
+      lbIndex = ((index % LIGHTBOX_META.length) + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      lbIndex = ((lbIndex + delta) % LIGHTBOX_META.length + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+    }
+
+    lb.addEventListener('click', e => {
+      if (e.target === lb) closeLightbox();
+    });
+
+    let lbTouchX = 0;
+    lb.addEventListener('touchstart', e => { lbTouchX = e.changedTouches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - lbTouchX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  </script>
+</body>
+</html>
