@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 9 &middot; Snowy Oslo Streets, Opera House Climbs, Minty Saunas, &amp; a Near-Stage Debut &mdash; Norway Winter Adventure</title>
+  <link rel="preload" as="image" href="images/day-9/06-oslo-opera-house-hero.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #F4F8FA;
+      --surface: #FFFFFF;
+      --primary: #1A3B4C;
+      --accent: #2E7D7B;
+      --accent-soft: #E7F4F3;
+      --badge-bg: #E6F0F5;
+      --border: #DCE6EC;
+      --hero-fallback: #0F232E;
+      --eyebrow: #C8EAE8;
+      --text: #1E2D36;
+      --muted: #5A6E7A;
+      --shadow: 0 6px 22px rgba(26, 59, 76, 0.07);
+      --shadow-hover: 0 12px 30px rgba(26, 59, 76, 0.13);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Journey Arc Top Strip */
+    .journey-arc {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .journey-arc-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .arc-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-back-link {
+      text-decoration: none;
+      color: #C8EAE8;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .home-back-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .trip-brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      text-decoration: none;
+    }
+    .trip-brand:hover {
+      color: #C8EAE8;
+    }
+    .arc-stops {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+    }
+    .arc-stop {
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .arc-stop:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .arc-stop.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .arc-sep {
+      opacity: 0.45;
+      font-size: 0.72rem;
+    }
+
+    /* 2. Hero Header */
+    .hero {
+      position: relative;
+      background-color: var(--hero-fallback);
+      background-image:
+        linear-gradient(180deg, rgba(15, 35, 46, 0.50) 0%, rgba(15, 35, 46, 0.78) 64%, rgba(15, 35, 46, 0.94) 100%),
+        url('images/day-9/06-oslo-opera-house-hero.jpg');
+      background-size: cover;
+      background-position: center 46%;
+      color: #FFFFFF;
+      padding: 64px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      color: var(--eyebrow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      max-width: 880px;
+    }
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.8vw, 1.14rem);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 800px;
+      margin-bottom: 22px;
+    }
+    .route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .route-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--eyebrow);
+      opacity: 0.9;
+    }
+    .stat-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* 3. Sticky Chapter Navigation */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(244, 248, 250, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .chapter-links::-webkit-scrollbar { display: none; }
+    .chapter-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .chapter-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .zoom-hint {
+      white-space: nowrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 34px 20px 56px;
+    }
+
+    /* Northern Lights Tracker Banner */
+    .aurora-banner {
+      background: linear-gradient(135deg, #102634 0%, #1A3B4C 58%, #215760 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 22px;
+      border: 1px solid rgba(200, 234, 232, 0.22);
+    }
+    .aurora-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .aurora-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #7CE8D5;
+      background: rgba(124, 232, 213, 0.14);
+      border: 1px solid rgba(124, 232, 213, 0.35);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 58px;
+      text-align: center;
+    }
+    .aurora-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .aurora-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C8EAE8;
+    }
+    .aurora-unit {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .aurora-right {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+    .aurora-phase {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.13);
+      color: #E7F4F3;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .aurora-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.45;
+    }
+
+    /* 4. Interactive Daily Route Map */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 38px;
+      scroll-margin-top: 68px;
+    }
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .map-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .map-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .map-reset-btn {
+      background: var(--badge-bg);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .map-reset-btn:hover,
+    .map-reset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    #day-route-map {
+      width: 100%;
+      height: 360px;
+      background: #E6F0F5;
+      z-index: 1;
+    }
+    .map-stops-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 13px 18px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .map-stop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .map-stop-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pill-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .custom-map-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 35, 46, 0.35);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 35, 46, 0.18);
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .popup-time {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .popup-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .popup-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .popup-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .popup-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 5. Chronological Timeline Chapters */
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 24px;
+      width: 2px;
+      background: var(--border);
+    }
+    .chapter {
+      position: relative;
+      margin-bottom: 52px;
+      scroll-margin-top: 68px;
+    }
+    .chapter:last-child {
+      margin-bottom: 12px;
+    }
+    .chapter-dot {
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .time-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .gps-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .gps-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .chapter h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .chapter-lead {
+      color: var(--text);
+      font-size: 0.98rem;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .chapter-lead.spaced-top {
+      margin-top: 24px;
+    }
+    .chapter-lead strong {
+      color: var(--primary);
+    }
+
+    /* 6. Photo Grids */
+    .photo-grid {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .photo-grid:last-child { margin-bottom: 0; }
+    .grid-1 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-asym { grid-template-columns: 1.45fr 1fr; align-items: start; }
+
+    .photo-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .photo-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .photo-frame {
+      width: 100%;
+      overflow: hidden;
+      background: #14191F;
+    }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-3-2 { aspect-ratio: 3 / 2; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+    .ratio-pano { aspect-ratio: 22 / 5; }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.02);
+    }
+    .photo-meta {
+      padding: 13px 16px 15px;
+    }
+    .photo-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* 7. Swipeable Carousel */
+    .carousel-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .carousel-card:last-child { margin-bottom: 0; }
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFDFE;
+    }
+    .carousel-heading {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .carousel-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .carousel-counter {
+      flex-shrink: 0;
+      background: var(--badge-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .carousel-viewport {
+      position: relative;
+      background: #14191F;
+    }
+    .carousel-slide {
+      display: none;
+    }
+    .carousel-slide.active {
+      display: block;
+    }
+    .carousel-stage {
+      width: 100%;
+      height: clamp(280px, 52vw, 490px);
+      background: #14191F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .carousel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .carousel-caption {
+      background: var(--surface);
+      padding: 14px 18px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .carousel-nav {
+      position: absolute;
+      top: clamp(120px, 23vw, 225px);
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 35, 46, 0.72);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+      z-index: 3;
+    }
+    .carousel-nav:hover {
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .carousel-nav.prev { left: 12px; }
+    .carousel-nav.next { right: 12px; }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px 14px;
+      background: var(--surface);
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .carousel-dot.active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    /* 8. Ad-Free Mobile-Friendly Video Launch Cards */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .video-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .video-grid:last-child { margin-bottom: 0; }
+    .video-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .video-poster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: #FFFFFF;
+      background-color: var(--hero-fallback);
+      background-size: cover;
+      background-position: center;
+      min-height: 250px;
+      height: 100%;
+      padding: 28px 22px;
+      gap: 12px;
+    }
+    .video-grid.single .video-poster {
+      min-height: 270px;
+    }
+    .video-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      background: rgba(15, 35, 46, 0.52);
+      border: 1px solid rgba(200, 234, 232, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .video-play-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(46, 125, 123, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: #FFFFFF;
+      font-size: 1.35rem;
+      padding-left: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .video-card:hover .video-play-btn {
+      transform: scale(1.08);
+      background: var(--accent);
+    }
+    .video-poster-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.28;
+      max-width: 420px;
+    }
+    .video-poster-desc {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.48;
+      max-width: 500px;
+    }
+    .video-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .video-card:hover .video-cta {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* 9. Styled Traveler Thought Boxes */
+    .thoughts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 6px;
+      margin-bottom: 22px;
+    }
+    .thoughts-grid.single { grid-template-columns: 1fr; }
+    .thought-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .thought-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .thought-author {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .thought-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .thought-body {
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .thought-body:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 10. Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 20, 27, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lb-close:hover { background: var(--accent); }
+    .lb-counter {
+      position: absolute;
+      top: 22px;
+      left: 20px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .lb-img {
+      max-width: calc(100vw - 110px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+    .lb-nav {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-nav:hover { background: var(--accent); }
+    .lb-caption {
+      max-width: 760px;
+      text-align: center;
+      color: #FFFFFF;
+      margin-top: 16px;
+    }
+    .lb-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .lb-desc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* 11. Footer Navigation */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px 34px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-credit {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-credit strong {
+      color: var(--primary);
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      background: var(--bg);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .footer-pill.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 820px) {
+      .stats-strip { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .grid-asym, .thoughts-grid, .video-grid { grid-template-columns: 1fr; }
+      .zoom-hint { display: none; }
+      .timeline { padding-left: 24px; }
+      .timeline::before { left: 6px; }
+      .chapter-dot { left: -24px; width: 12px; height: 12px; }
+      #day-route-map { height: 290px; }
+      .carousel-stage { height: 320px; }
+      .carousel-nav { top: 160px; width: 34px; height: 34px; font-size: 0.92rem; }
+      .lb-img { max-width: calc(100vw - 28px); max-height: 68vh; }
+      .lb-nav { position: absolute; bottom: -56px; }
+      .lb-nav.prev { left: calc(50% - 54px); }
+      .lb-nav.next { right: calc(50% - 54px); }
+      .lb-caption { margin-top: 66px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Journey Arc Top Strip -->
+  <div class="journey-arc">
+    <div class="journey-arc-inner">
+      <div class="arc-left">
+        <a class="home-back-link" href="../index.html">&larr; All Books</a>
+        <a class="trip-brand" href="index.html">Norway Winter Adventure &middot; 2024&ndash;2025</a>
+      </div>
+      <div class="arc-stops" aria-label="Trip route stages">
+        <a class="arc-stop" href="day-1.html">Bergen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-4.html">Fl&aring;m</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop active" href="day-6.html">Oslo</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-10.html">R&oslash;ros &amp; Savalen</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-14.html">Troms&oslash;</a>
+        <span class="arc-sep">&rarr;</span>
+        <a class="arc-stop" href="day-16.html">Alta</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Norway &middot; Day 09 &middot; Dec 21, 2024</span>
+      <h1>Snowy Oslo Streets, Opera House Climbs, Minty Saunas, &amp; a Near-Stage Debut</h1>
+      <p class="hero-subtitle">
+        Waking up to a fresh carpet of snow over Oslo, stumbling into a Norwegian holiday play at Nissens Hus, tackling the icy roof of the Oslo Opera House in California shoes, surviving SALT&rsquo;s 100-person sauna and the &ldquo;Minty Firebird Hut,&rdquo; dining on reindeer pizza and fish soup by the fire, and catching <em>V&aring;r Jul</em> at Oslo Konserthus&mdash;complete with Pauline&rsquo;s legendary brush with the orchestra pit.
+      </p>
+      <div class="route-pills">
+        <span class="route-pill">Central Oslo Airbnb</span>
+        <span class="route-pill">Nissens Hus &middot; Bryggetorget</span>
+        <span class="route-pill">Oslo Opera House</span>
+        <span class="route-pill">SALT Art &amp; Music</span>
+        <span class="route-pill">Oslo Konserthus</span>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Date</span>
+          <span class="stat-value">Saturday, December 21, 2024</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Travelers</span>
+          <span class="stat-value">Kyle, Leana, Gary, &amp; Pauline</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Stay</span>
+          <span class="stat-value">Airbnb, Central Oslo</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Sticky Chapter Navigation -->
+  <nav class="sticky-nav" aria-label="Day 9 chapters">
+    <div class="sticky-nav-inner">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#route-map">Route Map</a>
+        <a class="chapter-link" href="#ch-snowy-play">1. Snowy Streets &amp; Santa&rsquo;s Play</a>
+        <a class="chapter-link" href="#ch-opera-house">2. Opera House Roof</a>
+        <a class="chapter-link" href="#ch-salt-sauna">3. SALT Saunas &amp; Dinner</a>
+        <a class="chapter-link" href="#ch-konserthus">4. Oslo Konserthus &amp; Tram</a>
+      </div>
+      <div class="zoom-hint">&#128269; Tap any photo to zoom</div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Northern Lights Tracker -->
+    <aside class="aurora-banner" id="aurora-tracker" aria-label="Northern Lights sighting counter">
+      <div class="aurora-left">
+        <span class="aurora-number">9</span>
+        <div class="aurora-text-group">
+          <span class="aurora-label">&#10024; Northern Lights Tracker</span>
+          <span class="aurora-unit">Days Without a Northern Lights Sighting</span>
+        </div>
+      </div>
+      <div class="aurora-right">
+        <span class="aurora-phase">Part 1 &middot; Christmas Wonderland &middot; Oslo</span>
+        <p class="aurora-sub">Counting up each day since landing in Norway&hellip; Will we ever catch the northern lights dancing across the sky?</p>
+      </div>
+    </aside>
+
+    <!-- 4. Interactive Daily Route Map -->
+    <section class="map-card" id="route-map" aria-label="Day 9 interactive route map">
+      <div class="map-header">
+        <div>
+          <div class="map-title">Day 9 Route Map &middot; Bryggetorget, the Opera House, SALT, &amp; Oslo Konserthus</div>
+          <div class="map-sub">Click any numbered pin or stop below to inspect notes and open in Google Maps</div>
+        </div>
+        <div class="map-controls">
+          <button type="button" id="map-btn-street" class="map-reset-btn active" onclick="setMapBasemap('street')">Street</button>
+          <button type="button" id="map-btn-topo" class="map-reset-btn" onclick="setMapBasemap('topo')">Topo</button>
+          <button type="button" id="map-reset-btn" class="map-reset-btn" onclick="resetMapView()">Reset View</button>
+        </div>
+      </div>
+      <div id="day-route-map"></div>
+      <div class="map-stops-bar" id="map-stops-bar"></div>
+    </section>
+
+    <!-- 5. Chronological Timeline Chapters -->
+    <div class="timeline">
+
+      <!-- Chapter 1 -->
+      <section class="chapter" id="ch-snowy-play">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Morning</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.90986,10.72516" target="_blank" rel="noopener">&#128205; Nissens Hus, Bryggetorget</a>
+        </div>
+        <h2>Fresh Snowfall &amp; <em>Den Magiske Julegr&oslash;ten</em> at Bryggetorget</h2>
+        <p class="chapter-lead">
+          We awoke to a fresh carpet of snow blanketing Oslo overnight, turning the city&rsquo;s sidewalks, bridges, and waterfront into a photogenic winter playground. Leana and I set off on foot for a morning of urban exploration and stumbled straight into a live open-air holiday play&mdash;performed entirely in Norwegian&mdash;outside <strong>Nissens Hus</strong> on <strong>Bryggetorget</strong> at Aker Brygge.
+        </p>
+        <p class="chapter-lead">
+          According to the playbill posted beside the stage, the show was <strong><em>Den Magiske Julegr&oslash;ten</em></strong> (<em>&ldquo;The Magical Christmas Porridge&rdquo;</em>), featuring <strong>Julenissen</strong> (Santa), <strong>Nissemor</strong> (Mrs. Claus), the elves <strong>Alf and Lise</strong>, and the mischievous prankster <strong>Rampenissen</strong>. Holiday preparations grind to a chaotic halt as Rampenissen stirs up mischief mid-rush&mdash;which explained the frantic machine-malfunction comedy unfolding on stage while bundled-up families watched in the snow. Afterward, we ducked into a local bakery for a round of customary Norwegian morning pastries before heading toward the harbor.
+        </p>
+
+        <div class="photo-grid grid-asym">
+          <figure class="photo-card" onclick="openLightbox(0)" tabindex="0" role="button" aria-label="Zoom: Fresh Overnight Snow Across Oslo" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(0);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/01-snowy-morning-oslo-bridge.jpg" data-lb-id="0" alt="Fresh Overnight Snow Across Oslo" loading="lazy" decoding="async" style="object-position: center 32%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Fresh Overnight Snow Across Oslo</div>
+    <div class="photo-caption">Leana bundled up along a snow-blanketed iron bridge as Oslo woke under a crisp December snowfall.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(1)" tabindex="0" role="button" aria-label="Zoom: Playbill: Den Magiske Julegrøten" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(1);}">
+  <div class="photo-frame ratio-3-4">
+    <img src="images/day-9/02-den-magiske-julegroten-flyer.jpg" data-lb-id="1" alt="Playbill: Den Magiske Julegrøten" loading="lazy" decoding="async" style="object-position: center 40%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Playbill: Den Magiske Julegrøten</div>
+    <div class="photo-caption">The poster outside Nissens Hus on Bryggetorget advertising the free holiday play &#x27;Den Magiske Julegrøten&#x27; (&#x27;The Magical Christmas Porridge&#x27;), starring Julenissen, Nissemor, the elves Alf and Lise, and the mischievous Rampenissen.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(2)" tabindex="0" role="button" aria-label="Zoom: Live Norwegian Theater at Nissens Hus" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(2);}">
+  <div class="photo-frame ratio-16-10">
+    <img src="images/day-9/03-nissens-hus-christmas-play.jpg" data-lb-id="2" alt="Live Norwegian Theater at Nissens Hus" loading="lazy" decoding="async" style="object-position: center 35%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Live Norwegian Theater at Nissens Hus</div>
+    <div class="photo-caption">Julenissen, Nissemor, and a red-capped elf performing &#x27;Den Magiske Julegrøten&#x27; on the open-air stage at Bryggetorget while a bundled-up crowd watched in the snow.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <div class="video-grid single">
+          <div class="video-card">
+            <a class="video-poster" href="https://drive.google.com/file/d/17c0LPC3HofEPwYFzWga_JBi5x80xf1fq/view" target="_blank" rel="noopener" aria-label="Watch video: Den Magiske Julegrøten Live at Nissens Hus" style="background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.52) 0%, rgba(15, 35, 46, 0.84) 100%), url('images/day-9/03-nissens-hus-christmas-play.jpg');">
+              <span class="video-eyebrow">&#127909; Morning Video &middot; Bryggetorget</span>
+              <span class="video-play-btn" aria-hidden="true">&#9654;</span>
+              <span class="video-poster-title">Den Magiske Julegr&oslash;ten Live at Nissens Hus</span>
+              <span class="video-poster-desc">Watch Julenissen, Nissemor, and the elves perform their outdoor Norwegian Christmas play on Bryggetorget.</span>
+              <span class="video-cta">Tap to Watch Video &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="photo-grid grid-asym">
+          <figure class="photo-card" onclick="openLightbox(3)" tabindex="0" role="button" aria-label="Zoom: A Tiny Architectural Snowman" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(3);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/04-mini-snowman-on-ledge.jpg" data-lb-id="3" alt="A Tiny Architectural Snowman" loading="lazy" decoding="async" style="object-position: center 45%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">A Tiny Architectural Snowman</div>
+    <div class="photo-caption">Someone&#x27;s palm-sized snowman standing guard on a snow-topped concrete ledge along the walk toward the fjord.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(4)" tabindex="0" role="button" aria-label="Zoom: Leana &amp; Pauline on Oslo&#x27;s Snowy Sidewalks" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(4);}">
+  <div class="photo-frame ratio-3-4">
+    <img src="images/day-9/05-leana-pauline-snowy-street.jpg" data-lb-id="4" alt="Leana &amp; Pauline on Oslo&#x27;s Snowy Sidewalks" loading="lazy" decoding="async" style="object-position: center 22%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Leana &amp; Pauline on Oslo&#x27;s Snowy Sidewalks</div>
+    <div class="photo-caption">Stopping for a portrait along Oslo&#x27;s quiet, snow-lined streets between morning theater and bakery pastries.</div>
+  </figcaption>
+</figure>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="chapter" id="ch-opera-house">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Afternoon &amp; Blue Hour</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.90749,10.75313" target="_blank" rel="noopener">&#128205; Oslo Opera House, Bj&oslash;rvika</a>
+        </div>
+        <h2>Fjord Gulls, California Feet, &amp; the Oslo Opera House Roof</h2>
+        <p class="chapter-lead">
+          After pastries, we walked over to the iconic <strong>Oslo Opera House</strong> on the Bj&oslash;rvika waterfront. Norway cherishes a wonderful legal tradition called <strong><em>allemannsretten</em></strong>&mdash;literally &ldquo;the right to roam&rdquo;&mdash;which guarantees everyone free access to move across uncultivated land, mountains, and coastlines. Sn&oslash;hetta&rsquo;s architects carried that exact philosophy straight onto the Opera House: designed like rising mountains emerging from the fjord, its sprawling white Carrara marble roof invites you to go inside it, on top of it, and anywhere in between.
+        </p>
+        <p class="chapter-lead">
+          On the snowy approach beside the water, we spotted a person in a bright yellow vest surrounded by hundreds of <strong>European herring gulls</strong> (<em>gr&aring;m&aring;ke</em>) and <strong>common gulls</strong> (<em>fiskem&aring;ke</em>). In Oslo, ornithologists and volunteers from Norway&rsquo;s bird-banding network (<strong><em>ringmerking</em></strong>, coordinated with Stavanger Museum) regularly feed harbor flocks in winter so they can read color-coded leg bands and track urban seabird populations&mdash;while a sleek gray-and-black <strong>hooded crow</strong> (<em>kr&aring;ke</em>) kept watch from a nearby railing.
+        </p>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(5)" tabindex="0" role="button" aria-label="Zoom: The Oslo Opera House Rising From the Fjord" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(5);}">
+  <div class="photo-frame ratio-16-10">
+    <img src="images/day-9/06-oslo-opera-house-hero.jpg" data-lb-id="5" alt="The Oslo Opera House Rising From the Fjord" loading="lazy" decoding="async" style="object-position: center 48%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">The Oslo Opera House Rising From the Fjord</div>
+    <div class="photo-caption">Snøhetta&#x27;s angular white marble and glass opera house emerging like a glacier from the icy waters of Bjørvika under a fresh blanket of snow.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <div class="photo-grid grid-3">
+          <figure class="photo-card" onclick="openLightbox(6)" tabindex="0" role="button" aria-label="Zoom: Feeding &amp; Monitoring Oslo&#x27;s Fjord Gulls" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(6);}">
+  <div class="photo-frame ratio-4-3">
+    <img src="images/day-9/07-gull-researcher-harbor-wide.jpg" data-lb-id="6" alt="Feeding &amp; Monitoring Oslo&#x27;s Fjord Gulls" loading="lazy" decoding="async" style="object-position: center 48%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Feeding &amp; Monitoring Oslo&#x27;s Fjord Gulls</div>
+    <div class="photo-caption">A wildlife researcher in a high-visibility yellow vest surrounded by hundreds of European herring gulls, common gulls, and ducks along the snowy waterfront.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(7)" tabindex="0" role="button" aria-label="Zoom: Up Close With the Bird-Banding Crew" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(7);}">
+  <div class="photo-frame ratio-4-3">
+    <img src="images/day-9/08-gull-researcher-closeup.jpg" data-lb-id="7" alt="Up Close With the Bird-Banding Crew" loading="lazy" decoding="async" style="object-position: center 45%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Up Close With the Bird-Banding Crew</div>
+    <div class="photo-caption">Zooming in on the yellow-vested researcher tending to the dense flock of ringed gulls gathered at the edge of the Oslofjord.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(8)" tabindex="0" role="button" aria-label="Zoom: A Hooded Crow Watching Over the Fjord" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(8);}">
+  <div class="photo-frame ratio-4-3">
+    <img src="images/day-9/09-hooded-crow-by-fjord.jpg" data-lb-id="8" alt="A Hooded Crow Watching Over the Fjord" loading="lazy" decoding="async" style="object-position: center 45%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">A Hooded Crow Watching Over the Fjord</div>
+    <div class="photo-caption">A sharp-eyed gray-and-black hooded crow (kråke) perched on a snow-dusted railing above the glassy winter water.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <p class="chapter-lead spaced-top">
+          Once we arrived at the Opera House plaza, <strong>Gary and Pauline</strong> braved enough of the snowy slope to visit a snowman partway up the incline&mdash;just long enough for a quick photo before heading back down. After that, <strong>Leana and I</strong> chose to <strong>embrace the challenge</strong> of hiking up snow and ice with our California feet (while getting consistently outpaced by both elderly and toddler-aged Norwegians). After our slow glacier hike to the top, the view was completely worth it: city lights shimmered across the dark harbor below, and straight across the bay we got a sneak peek of our next destination&mdash;<strong>SALT floating sauna</strong>!
+        </p>
+
+        <div class="carousel-card" id="carousel-opera-climb" data-total="6" data-current="0">
+  <div class="carousel-header">
+    <div>
+      <div class="carousel-heading">Snowmen, Icy Inclines, &amp; Summit Views</div>
+      <div class="carousel-sub">Swipe or use arrows · Tap any slide to view full-screen</div>
+    </div>
+    <span class="carousel-counter" id="carousel-opera-climb-counter">1 / 6</span>
+  </div>
+  <div class="carousel-viewport">
+    <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-opera-climb', -1)">&#10094;</button>
+    <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-opera-climb', 1)">&#10095;</button>
+    <div class="carousel-slide active">
+  <div class="carousel-stage" onclick="openLightbox(9)">
+    <img src="images/day-9/10-gary-pauline-walking-opera-roof.jpg" data-lb-id="9" alt="Gary &amp; Pauline Braving the Snowy Slope" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">Gary &amp; Pauline Braving the Snowy Slope</div>
+    <div class="photo-caption">Walking hand-in-hand up the lower snow-covered marble incline of the Oslo Opera House to visit a snowman—an architectural showcase of Norway&#x27;s allemannsretten (right to roam).</div>
+  </div>
+</div><div class="carousel-slide">
+  <div class="carousel-stage" onclick="openLightbox(10)">
+    <img src="images/day-9/11-gary-pauline-glass-facade.jpg" data-lb-id="10" alt="A Kiss Beneath the Glowing Glass Wall" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">A Kiss Beneath the Glowing Glass Wall</div>
+    <div class="photo-caption">Gary and Pauline pausing on the snowy plaza in front of the Opera House&#x27;s towering glass facade and warm oak auditorium.</div>
+  </div>
+</div><div class="carousel-slide">
+  <div class="carousel-stage" onclick="openLightbox(11)">
+    <img src="images/day-9/12-gary-pauline-opera-snowman.jpg" data-lb-id="11" alt="Visiting the Opera House Snowman" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">Visiting the Opera House Snowman</div>
+    <div class="photo-caption">Gary and Pauline braving just enough of the snowy incline to pose beside a glove-wearing snowman before sensibly heading inside to warm up.</div>
+  </div>
+</div><div class="carousel-slide">
+  <div class="carousel-stage" onclick="openLightbox(12)">
+    <img src="images/day-9/13-kyle-leana-california-feet-climb.jpg" data-lb-id="12" alt="California Feet Tackling the Glacier Hike" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">California Feet Tackling the Glacier Hike</div>
+    <div class="photo-caption">Gary&#x27;s candid shot from below as Leana and Kyle carefully inch up the icy marble ramp—consistently outpaced by both elderly and toddler-aged Norwegians.</div>
+  </div>
+</div><div class="carousel-slide">
+  <div class="carousel-stage" onclick="openLightbox(13)">
+    <img src="images/day-9/14-salt-sneak-peek-across-harbor.jpg" data-lb-id="13" alt="Sneak Peek Across the Harbor: SALT" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">Sneak Peek Across the Harbor: SALT</div>
+    <div class="photo-caption">From the top of the Opera House roof, we spotted the glowing timber pyramids of our next destination—SALT&#x27;s floating sauna compound—shimmering across the dark water.</div>
+  </div>
+</div><div class="carousel-slide">
+  <div class="carousel-stage" onclick="openLightbox(14)">
+    <img src="images/day-9/15-leana-kyle-opera-roof-selfie.jpg" data-lb-id="14" alt="Summit Selfie Overlooking the Oslofjord" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">Summit Selfie Overlooking the Oslofjord</div>
+    <div class="photo-caption">Bundled up at the top of the Oslo Opera House after conquering the snowy ascent, with the harbor lights of Bjørvika and Langkaia reflecting across the fjord behind us.</div>
+  </div>
+</div>
+  </div>
+  <div class="carousel-dots">
+    <button type="button" class="carousel-dot active" onclick="carouselGo('carousel-opera-climb', 0)" aria-label="Go to slide 1"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-opera-climb', 1)" aria-label="Go to slide 2"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-opera-climb', 2)" aria-label="Go to slide 3"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-opera-climb', 3)" aria-label="Go to slide 4"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-opera-climb', 4)" aria-label="Go to slide 5"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-opera-climb', 5)" aria-label="Go to slide 6"></button>
+  </div>
+</div>
+
+        <p class="chapter-lead spaced-top">
+          Before starting our careful descent, Gary and I coordinated complementary portraits of each other: him shooting straight up from the plaza at Leana and me waving from the peak, and me peering straight down from the roofline at him and Pauline far below. Then Leana and I slowly picked our way back down the illuminated marble promenade while Gary and Pauline made the very sensible decision to warm up inside the Opera House foyer.
+        </p>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(15)" tabindex="0" role="button" aria-label="Zoom: Complementary Shot #1: Looking Down From the Peak" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(15);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/16-kyle-looking-down-at-gary-pauline.jpg" data-lb-id="15" alt="Complementary Shot #1: Looking Down From the Peak" loading="lazy" decoding="async" style="object-position: center 48%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Complementary Shot #1: Looking Down From the Peak</div>
+    <div class="photo-caption">Kyle&#x27;s view straight down from the Opera House summit as Gary lines up his camera and Pauline waves up from the marble plaza far below.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(16)" tabindex="0" role="button" aria-label="Zoom: Complementary Shot #2: Looking Up From the Plaza" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(16);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/17-gary-looking-up-at-kyle-leana.jpg" data-lb-id="16" alt="Complementary Shot #2: Looking Up From the Plaza" loading="lazy" decoding="async" style="object-position: center 42%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Complementary Shot #2: Looking Up From the Plaza</div>
+    <div class="photo-caption">Gary&#x27;s matching perspective from ground level, catching Kyle and Leana waving victoriously over the snowy roofline above the glowing glass facade.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(17)" tabindex="0" role="button" aria-label="Zoom: Panoramic Twilight Over Bjørvika &amp; the Harbor" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(17);}">
+  <div class="photo-frame ratio-pano">
+    <img src="images/day-9/18-oslo-harbor-twilight-panorama.jpg" data-lb-id="17" alt="Panoramic Twilight Over Bjørvika &amp; the Harbor" loading="lazy" decoding="async" style="object-position: center 50%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Panoramic Twilight Over Bjørvika &amp; the Harbor</div>
+    <div class="photo-caption">A sweeping rooftop panorama stretching from the snowy promenade across the dark fjord water to SALT and Oslo&#x27;s illuminated waterfront buildings.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(18)" tabindex="0" role="button" aria-label="Zoom: Slow Descent at Blue Hour" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(18);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/19-opera-roof-promenade-twilight.jpg" data-lb-id="18" alt="Slow Descent at Blue Hour" loading="lazy" decoding="async" style="object-position: center 48%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Slow Descent at Blue Hour</div>
+    <div class="photo-caption">Walkers silhouetted against glowing walkway lights as blue hour settles over the sloping marble ramp on our careful descent back down to the plaza.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(19)" tabindex="0" role="button" aria-label="Zoom: Warming Up Inside the Opera House Foyer" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(19);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/20-pauline-opera-lobby-angel.jpg" data-lb-id="19" alt="Warming Up Inside the Opera House Foyer" loading="lazy" decoding="async" style="object-position: center 35%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Warming Up Inside the Opera House Foyer</div>
+    <div class="photo-caption">Gary and Pauline made the wise call to head indoors—here is Pauline beside the Opera House foyer&#x27;s snow-flocked Christmas trees and glowing geometric angel.</div>
+  </figcaption>
+</figure>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="chapter" id="ch-salt-sauna">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Late Afternoon &amp; Evening</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.90732,10.74691" target="_blank" rel="noopener">&#128205; SALT Art &amp; Music, Langkaia</a>
+        </div>
+        <h2>SALT Floating Saunas, the &ldquo;Minty Firebird Hut,&rdquo; &amp; Fireside Dinner</h2>
+        <p class="chapter-lead">
+          From the Opera House, we journeyed across the bay to visit <strong>SALT</strong>&mdash;a bustling waterfront sauna, art, and music compound decked out in candy canes, fairy lights, and a giant snow-dusted disco ball. SALT features multiple saunas at varying levels of heat alongside wooden hot and cold plunge barrels overlooking the fjord. Its centerpiece, <strong>&Aacute;rdna</strong>, is a massive tiered communal sauna built like stadium seating that easily holds 100 people, complete with a sweeping glass wall framing the harbor while staff pop in periodically to toss fresh logs onto the assorted stoves.
+        </p>
+
+        <div class="photo-grid grid-1">
+          <figure class="photo-card" onclick="openLightbox(20)" tabindex="0" role="button" aria-label="Zoom: Arriving at SALT Art &amp; Music" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(20);}">
+  <div class="photo-frame ratio-16-10">
+    <img src="images/day-9/21-salt-entrance-candy-canes-disco.jpg" data-lb-id="20" alt="Arriving at SALT Art &amp; Music" loading="lazy" decoding="async" style="object-position: center 45%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Arriving at SALT Art &amp; Music</div>
+    <div class="photo-caption">Stepping beneath SALT&#x27;s candy-cane evergreen archway, giant snow-dusted disco ball, rainbow crane, and glowing timber sauna pyramids along Langkaia.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <div class="thoughts-grid single">
+          <aside class="thought-box" aria-label="Kyle's Thoughts on the Minty Firebird Hut">
+            <div class="thought-header">
+              <span class="thought-author">Kyle&rsquo;s Thoughts</span>
+              <span class="thought-tag">The Minty Firebird Hut (Aufguss in Skroget)</span>
+            </div>
+            <p class="thought-body">
+              My absolute favorite part of SALT had to be our experience in what I lovingly christened the <strong>MINTY FIREBIRD HUT</strong> (officially an <strong><em>Aufguss</em></strong> ritual inside SALT&rsquo;s scorching-hot <strong>Skroget</strong> sauna). You pack inside with 30 of your new closest, sweatiest friends&mdash;easily the hottest sauna I had stepped into, pressed shoulder to shoulder with your neighbors.
+            </p>
+            <p class="thought-body">
+              And then&mdash;the <strong>music</strong> begins! A sauna master wielding two enormous branches of leaves enters and whips them through the steam like giant fans. The leaves are infused with minty essential oil, so your nose insists the air is crisp and cool while the rest of your body screams that it absolutely is not. This goes on for a solid ten minutes, and you emerge invigorated, mildly confused, and very warm. <strong>10/10, would go again.</strong>
+            </p>
+          </aside>
+        </div>
+
+        <p class="chapter-lead spaced-top">
+          Photography was strictly forbidden inside any of the sauna structures, so once we stepped back out into the frosty courtyard by the bay, <strong>Leana</strong> seized the moment for a snow bunny glamour shot (or two!) in the fresh snowfield and steaming wooden barrel tub under SALT&rsquo;s twinkling string lights.
+        </p>
+
+        <div class="carousel-card" id="carousel-salt-snow" data-total="4" data-current="0">
+  <div class="carousel-header">
+    <div>
+      <div class="carousel-heading">Barrel Plunges &amp; Snow Bunny Glamour Shots at SALT</div>
+      <div class="carousel-sub">Swipe or use arrows · Tap any slide to view full-screen</div>
+    </div>
+    <span class="carousel-counter" id="carousel-salt-snow-counter">1 / 4</span>
+  </div>
+  <div class="carousel-viewport">
+    <button type="button" class="carousel-nav prev" aria-label="Previous slide" onclick="carouselStep('carousel-salt-snow', -1)">&#10094;</button>
+    <button type="button" class="carousel-nav next" aria-label="Next slide" onclick="carouselStep('carousel-salt-snow', 1)">&#10095;</button>
+    <div class="carousel-slide active">
+  <div class="carousel-stage" onclick="openLightbox(21)">
+    <img src="images/day-9/22-leana-salt-barrel-plunge-tub.jpg" data-lb-id="21" alt="Plunge Barrels Overlooking the Fjord" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">Plunge Barrels Overlooking the Fjord</div>
+    <div class="photo-caption">Leana climbing into one of SALT&#x27;s wooden barrel tubs in her swimsuit and fuzzy winter hat with Oslo&#x27;s harbor lights glittering across the water.</div>
+  </div>
+</div><div class="carousel-slide">
+  <div class="carousel-stage" onclick="openLightbox(22)">
+    <img src="images/day-9/23-leana-snow-bunny-glamour-shot.jpg" data-lb-id="22" alt="Snow Bunny Glamour Shot by the Bay" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">Snow Bunny Glamour Shot by the Bay</div>
+    <div class="photo-caption">With cameras strictly forbidden inside the saunas, Leana seized the snowfield beneath SALT&#x27;s fairy lights for an unforgettable barefoot winter glamour shot.</div>
+  </div>
+</div><div class="carousel-slide">
+  <div class="carousel-stage" onclick="openLightbox(23)">
+    <img src="images/day-9/24-leana-bundled-under-salt-lights.jpg" data-lb-id="23" alt="Post-Sauna Glow Beneath the Fairy Lights" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">Post-Sauna Glow Beneath the Fairy Lights</div>
+    <div class="photo-caption">Bundled back into her white parka in the snowy courtyard, warm, relaxed, and spearmint-fresh after surviving the &#x27;Minty Firebird Hut.&#x27;</div>
+  </div>
+</div><div class="carousel-slide">
+  <div class="carousel-stage" onclick="openLightbox(24)">
+    <img src="images/day-9/25-leana-naustet-sauna-make-me-smile.jpg" data-lb-id="24" alt="Make Me Smile at Naustet Sauna" loading="lazy" decoding="async">
+  </div>
+  <div class="carousel-caption">
+    <div class="photo-title">Make Me Smile at Naustet Sauna</div>
+    <div class="photo-caption">Leana peeking out between the hand-painted &#x27;Make me smile.&#x27; A-frame and SALT&#x27;s rustic Naustet Sauna sign.</div>
+  </div>
+</div>
+  </div>
+  <div class="carousel-dots">
+    <button type="button" class="carousel-dot active" onclick="carouselGo('carousel-salt-snow', 0)" aria-label="Go to slide 1"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-salt-snow', 1)" aria-label="Go to slide 2"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-salt-snow', 2)" aria-label="Go to slide 3"></button> <button type="button" class="carousel-dot" onclick="carouselGo('carousel-salt-snow', 3)" aria-label="Go to slide 4"></button>
+  </div>
+</div>
+
+        <p class="chapter-lead spaced-top">
+          Warm, relaxed, and spearmint-fresh, we settled around a crackling tripod firepit for dinner right by the waterfront. Crispy flatbread topped with savory <strong>reindeer meat</strong> and piping-hot bowls of creamy dill-flecked <strong>soup with crusty bread</strong> made the ideal send-off to our afternoon by the bay before heading out for the night&rsquo;s grand finale.
+        </p>
+
+        <div class="photo-grid grid-asym">
+          <figure class="photo-card" onclick="openLightbox(25)" tabindex="0" role="button" aria-label="Zoom: Fireside Dinner at Table 110" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(25);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/26-leana-salt-table-110-firepit.jpg" data-lb-id="25" alt="Fireside Dinner at Table 110" loading="lazy" decoding="async" style="object-position: center 45%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Fireside Dinner at Table 110</div>
+    <div class="photo-caption">Settling in beside a crackling tripod firepit with glowing crimson lights and snowy fjord views through the timber cabin windows.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(26)" tabindex="0" role="button" aria-label="Zoom: Gary &amp; Pauline Warming Up by the Flames" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(26);}">
+  <div class="photo-frame ratio-3-4">
+    <img src="images/day-9/27-gary-pauline-warming-by-fire.jpg" data-lb-id="26" alt="Gary &amp; Pauline Warming Up by the Flames" loading="lazy" decoding="async" style="object-position: center 28%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Gary &amp; Pauline Warming Up by the Flames</div>
+    <div class="photo-caption">Gary and Pauline holding their hands over the crackling wood fire after an invigorating afternoon on the snowy waterfront.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(27)" tabindex="0" role="button" aria-label="Zoom: Fireside Reindeer Meat Pizza" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(27);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/28-reindeer-meat-pizza-fireside.jpg" data-lb-id="27" alt="Fireside Reindeer Meat Pizza" loading="lazy" decoding="async" style="object-position: center 50%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Fireside Reindeer Meat Pizza</div>
+    <div class="photo-caption">Crisp, bubbling flatbread topped with savory Norwegian reindeer meat—a quintessential post-sauna feast bathed in firelight.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(28)" tabindex="0" role="button" aria-label="Zoom: Steaming Soup &amp; Crusty Bread" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(28);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/29-steaming-soup-crusty-bread.jpg" data-lb-id="28" alt="Steaming Soup &amp; Crusty Bread" loading="lazy" decoding="async" style="object-position: center 50%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Steaming Soup &amp; Crusty Bread</div>
+    <div class="photo-caption">A piping-hot bowl of creamy dill-topped soup served alongside thick slices of crusty bread and whipped butter to chase away the December chill.</div>
+  </figcaption>
+</figure>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="chapter" id="ch-konserthus">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <div class="chapter-meta">
+          <span class="time-badge">Night</span>
+          <a class="gps-pill" href="https://www.google.com/maps/search/?api=1&amp;query=59.91342,10.72928" target="_blank" rel="noopener">&#128205; Oslo Konserthus, Vika</a>
+        </div>
+        <h2><em>V&aring;r Jul</em> at Oslo Konserthus &amp; Pauline&rsquo;s Brush With Stardom</h2>
+        <p class="chapter-lead">
+          Leaving SALT beneath twinkling evergreen boughs, we caught Oslo&rsquo;s glowing blue trams&mdash;complete with Line 15 wrapped in festive Christmas lights&mdash;straight over to <strong>Oslo Konserthus</strong> for <strong><em>V&aring;r Jul</em></strong> (<em>&ldquo;Our Christmas&rdquo;</em>). Many stops on our trip had felt warmly geared toward international visitors, with English widely spoken everywhere. Tonight felt wonderfully authentic and local: four charismatic Norwegian vocalists playfully battled one another for the spotlight, weaving witty banter and gorgeous harmonies across songs in both Norwegian and English.
+        </p>
+
+        <div class="photo-grid grid-asym">
+          <figure class="photo-card" onclick="openLightbox(29)" tabindex="0" role="button" aria-label="Zoom: Christmas-Lit Blue Trams Across Oslo" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(29);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/30-oslo-christmas-lit-trams.jpg" data-lb-id="29" alt="Christmas-Lit Blue Trams Across Oslo" loading="lazy" decoding="async" style="object-position: center 50%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Christmas-Lit Blue Trams Across Oslo</div>
+    <div class="photo-caption">Oslo&#x27;s classic blue Sporveien trams—including Line 15 draped in sparkling white fairy lights—gliding through wet, snow-lined evening streets.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(30)" tabindex="0" role="button" aria-label="Zoom: Heading Out Under Twinkling Spruce Boughs" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(30);}">
+  <div class="photo-frame ratio-3-4">
+    <img src="images/day-9/31-leana-twinkling-pines-evening.jpg" data-lb-id="30" alt="Heading Out Under Twinkling Spruce Boughs" loading="lazy" decoding="async" style="object-position: center 25%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Heading Out Under Twinkling Spruce Boughs</div>
+    <div class="photo-caption">Leana smiling beneath illuminated holiday pine branches on our snowy trek from the waterfront toward Oslo Konserthus.</div>
+  </figcaption>
+</figure>
+        </div>
+
+        <div class="video-grid single">
+          <div class="video-card">
+            <a class="video-poster" href="https://drive.google.com/file/d/1b2WNoTGkfhgHw0DunHMjqC3_nYMiPDVb/view" target="_blank" rel="noopener" aria-label="Watch video: Vår Jul Live at Oslo Konserthus" style="background-image: linear-gradient(180deg, rgba(15, 35, 46, 0.54) 0%, rgba(15, 35, 46, 0.84) 100%), url('images/day-9/33-oslo-konserthus-exterior-group.jpg');">
+              <span class="video-eyebrow">&#127909; Concert Video &middot; Oslo Konserthus</span>
+              <span class="video-play-btn" aria-hidden="true">&#9654;</span>
+              <span class="video-poster-title">V&aring;r Jul Live at Oslo Konserthus</span>
+              <span class="video-poster-desc">Listen in on the lively Norwegian holiday music and harmonies filling Oslo&rsquo;s main concert hall.</span>
+              <span class="video-cta">Tap to Watch Video &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="chapter-lead spaced-top">
+          Yet the evening&rsquo;s most unforgettable plot twist didn&rsquo;t happen on the program&mdash;it happened in the aisle. Near the final stretch of the concert, <strong>Pauline</strong> quietly excused herself to visit the little snowladies&rsquo; room. Instead of turning back toward the rear lobby doors, however, she turned <em>downhill</em>. From our seats, Leana, Gary, and I watched in mounting, breathless, slow-motion horror as Pauline marched with serene determination down the main aisle&mdash;closer to the spotlights, closer to the musicians, and perilously close to making an unannounced Norwegian solo debut right inside the orchestra pit! Just as we braced for her to take a bow beside the quartet, a heroic, razor-sharp usher swooped in at the eleventh hour and graciously steered her back toward the actual restroom.
+        </p>
+
+        <p class="chapter-lead">
+          The moment the curtain fell, we reconvened in the marble hallway outside Lille Sal and completely lost it&mdash;captured forever in the slightly grainy, infinitely priceless aftermath photo below. A few obligatory concert-hall portraits out front later, we hopped the tram back home to wrap up one of our most photogenic, laugh-out-loud days in Norway.
+        </p>
+
+        <div class="photo-grid grid-2">
+          <figure class="photo-card" onclick="openLightbox(31)" tabindex="0" role="button" aria-label="Zoom: The Legendary Lobby Aftermath" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(31);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/32-pauline-aftermath-lobby-laughter.jpg" data-lb-id="31" alt="The Legendary Lobby Aftermath" loading="lazy" decoding="async" style="object-position: center 26%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">The Legendary Lobby Aftermath</div>
+    <div class="photo-caption">Clustered in the marble hallway of Oslo Konserthus right after Pauline&#x27;s near-orchestra-pit debut—Leana in tears of laughter, Pauline beaming, and Gary enthusiastically reenacting the usher&#x27;s eleventh-hour save.</div>
+  </figcaption>
+</figure>
+          <figure class="photo-card" onclick="openLightbox(32)" tabindex="0" role="button" aria-label="Zoom: Outside Oslo Konserthus After Vår Jul" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(32);}">
+  <div class="photo-frame ratio-3-2">
+    <img src="images/day-9/33-oslo-konserthus-exterior-group.jpg" data-lb-id="32" alt="Outside Oslo Konserthus After Vår Jul" loading="lazy" decoding="async" style="object-position: center 42%;">
+  </div>
+  <figcaption class="photo-meta">
+    <div class="photo-title">Outside Oslo Konserthus After Vår Jul</div>
+    <div class="photo-caption">Leana, Pauline, and Gary posing on the rain-slicked plaza beneath the glowing Oslo Konserthus marquee after a wonderful evening of Norwegian and English Christmas music.</div>
+  </figcaption>
+</figure>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 11. Footer Navigation -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-credit">
+        <strong>Norway Winter Adventure &middot; Day 9</strong> &mdash; Oslo, Norway &middot; December 21, 2024
+      </div>
+      <div class="footer-actions">
+        <a class="footer-pill" href="day-8.html">&larr; Previous Day</a>
+        <a class="footer-pill" href="index.html">Trip Home</a>
+        <a class="footer-pill" href="#top">&uarr; Back to Top</a>
+        <a class="footer-pill primary" href="day-10.html">Next Day &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <span class="lb-counter" id="lb-counter">1 / 33</span>
+    <button type="button" class="lb-close" aria-label="Close viewer" onclick="closeLightbox()">&times;</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav prev" aria-label="Previous photo" onclick="stepLightbox(-1)">&#10094;</button>
+      <img class="lb-img" id="lb-img" src="" alt="">
+      <button type="button" class="lb-nav next" aria-label="Next photo" onclick="stepLightbox(1)">&#10095;</button>
+    </div>
+    <div class="lb-caption">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+    </div>
+  </div>
+
+  <script>
+    const LIGHTBOX_META = [{"title": "Fresh Overnight Snow Across Oslo", "caption": "Leana bundled up along a snow-blanketed iron bridge as Oslo woke under a crisp December snowfall."}, {"title": "Playbill: Den Magiske Julegr\u00f8ten", "caption": "The poster outside Nissens Hus on Bryggetorget advertising the free holiday play 'Den Magiske Julegr\u00f8ten' ('The Magical Christmas Porridge'), starring Julenissen, Nissemor, the elves Alf and Lise, and the mischievous Rampenissen."}, {"title": "Live Norwegian Theater at Nissens Hus", "caption": "Julenissen, Nissemor, and a red-capped elf performing 'Den Magiske Julegr\u00f8ten' on the open-air stage at Bryggetorget while a bundled-up crowd watched in the snow."}, {"title": "A Tiny Architectural Snowman", "caption": "Someone's palm-sized snowman standing guard on a snow-topped concrete ledge along the walk toward the fjord."}, {"title": "Leana & Pauline on Oslo's Snowy Sidewalks", "caption": "Stopping for a portrait along Oslo's quiet, snow-lined streets between morning theater and bakery pastries."}, {"title": "The Oslo Opera House Rising From the Fjord", "caption": "Sn\u00f8hetta's angular white marble and glass opera house emerging like a glacier from the icy waters of Bj\u00f8rvika under a fresh blanket of snow."}, {"title": "Feeding & Monitoring Oslo's Fjord Gulls", "caption": "A wildlife researcher in a high-visibility yellow vest surrounded by hundreds of European herring gulls, common gulls, and ducks along the snowy waterfront."}, {"title": "Up Close With the Bird-Banding Crew", "caption": "Zooming in on the yellow-vested researcher tending to the dense flock of ringed gulls gathered at the edge of the Oslofjord."}, {"title": "A Hooded Crow Watching Over the Fjord", "caption": "A sharp-eyed gray-and-black hooded crow (kr\u00e5ke) perched on a snow-dusted railing above the glassy winter water."}, {"title": "Gary & Pauline Braving the Snowy Slope", "caption": "Walking hand-in-hand up the lower snow-covered marble incline of the Oslo Opera House to visit a snowman\u2014an architectural showcase of Norway's allemannsretten (right to roam)."}, {"title": "A Kiss Beneath the Glowing Glass Wall", "caption": "Gary and Pauline pausing on the snowy plaza in front of the Opera House's towering glass facade and warm oak auditorium."}, {"title": "Visiting the Opera House Snowman", "caption": "Gary and Pauline braving just enough of the snowy incline to pose beside a glove-wearing snowman before sensibly heading inside to warm up."}, {"title": "California Feet Tackling the Glacier Hike", "caption": "Gary's candid shot from below as Leana and Kyle carefully inch up the icy marble ramp\u2014consistently outpaced by both elderly and toddler-aged Norwegians."}, {"title": "Sneak Peek Across the Harbor: SALT", "caption": "From the top of the Opera House roof, we spotted the glowing timber pyramids of our next destination\u2014SALT's floating sauna compound\u2014shimmering across the dark water."}, {"title": "Summit Selfie Overlooking the Oslofjord", "caption": "Bundled up at the top of the Oslo Opera House after conquering the snowy ascent, with the harbor lights of Bj\u00f8rvika and Langkaia reflecting across the fjord behind us."}, {"title": "Complementary Shot #1: Looking Down From the Peak", "caption": "Kyle's view straight down from the Opera House summit as Gary lines up his camera and Pauline waves up from the marble plaza far below."}, {"title": "Complementary Shot #2: Looking Up From the Plaza", "caption": "Gary's matching perspective from ground level, catching Kyle and Leana waving victoriously over the snowy roofline above the glowing glass facade."}, {"title": "Panoramic Twilight Over Bj\u00f8rvika & the Harbor", "caption": "A sweeping rooftop panorama stretching from the snowy promenade across the dark fjord water to SALT and Oslo's illuminated waterfront buildings."}, {"title": "Slow Descent at Blue Hour", "caption": "Walkers silhouetted against glowing walkway lights as blue hour settles over the sloping marble ramp on our careful descent back down to the plaza."}, {"title": "Warming Up Inside the Opera House Foyer", "caption": "Gary and Pauline made the wise call to head indoors\u2014here is Pauline beside the Opera House foyer's snow-flocked Christmas trees and glowing geometric angel."}, {"title": "Arriving at SALT Art & Music", "caption": "Stepping beneath SALT's candy-cane evergreen archway, giant snow-dusted disco ball, rainbow crane, and glowing timber sauna pyramids along Langkaia."}, {"title": "Plunge Barrels Overlooking the Fjord", "caption": "Leana climbing into one of SALT's wooden barrel tubs in her swimsuit and fuzzy winter hat with Oslo's harbor lights glittering across the water."}, {"title": "Snow Bunny Glamour Shot by the Bay", "caption": "With cameras strictly forbidden inside the saunas, Leana seized the snowfield beneath SALT's fairy lights for an unforgettable barefoot winter glamour shot."}, {"title": "Post-Sauna Glow Beneath the Fairy Lights", "caption": "Bundled back into her white parka in the snowy courtyard, warm, relaxed, and spearmint-fresh after surviving the 'Minty Firebird Hut.'"}, {"title": "Make Me Smile at Naustet Sauna", "caption": "Leana peeking out between the hand-painted 'Make me smile.' A-frame and SALT's rustic Naustet Sauna sign."}, {"title": "Fireside Dinner at Table 110", "caption": "Settling in beside a crackling tripod firepit with glowing crimson lights and snowy fjord views through the timber cabin windows."}, {"title": "Gary & Pauline Warming Up by the Flames", "caption": "Gary and Pauline holding their hands over the crackling wood fire after an invigorating afternoon on the snowy waterfront."}, {"title": "Fireside Reindeer Meat Pizza", "caption": "Crisp, bubbling flatbread topped with savory Norwegian reindeer meat\u2014a quintessential post-sauna feast bathed in firelight."}, {"title": "Steaming Soup & Crusty Bread", "caption": "A piping-hot bowl of creamy dill-topped soup served alongside thick slices of crusty bread and whipped butter to chase away the December chill."}, {"title": "Christmas-Lit Blue Trams Across Oslo", "caption": "Oslo's classic blue Sporveien trams\u2014including Line 15 draped in sparkling white fairy lights\u2014gliding through wet, snow-lined evening streets."}, {"title": "Heading Out Under Twinkling Spruce Boughs", "caption": "Leana smiling beneath illuminated holiday pine branches on our snowy trek from the waterfront toward Oslo Konserthus."}, {"title": "The Legendary Lobby Aftermath", "caption": "Clustered in the marble hallway of Oslo Konserthus right after Pauline's near-orchestra-pit debut\u2014Leana in tears of laughter, Pauline beaming, and Gary enthusiastically reenacting the usher's eleventh-hour save."}, {"title": "Outside Oslo Konserthus After V\u00e5r Jul", "caption": "Leana, Pauline, and Gary posing on the rain-slicked plaza beneath the glowing Oslo Konserthus marquee after a wonderful evening of Norwegian and English Christmas music."}];
+    const MAP_STOPS = [{"num": 1, "name": "Central Oslo Airbnb (Snowy Morning Start)", "time": "Morning", "lat": 59.91212, "lng": 10.72402, "note": "Waking up to a fresh overnight carpet of snow across Oslo before setting off on foot.", "chapter": "#ch-snowy-play"}, {"num": 2, "name": "Nissens Hus \u00b7 Bryggetorget (Aker Brygge)", "time": "Late Morning", "lat": 59.90986, "lng": 10.72516, "note": "Stumbling into the free outdoor Norwegian holiday play 'Den Magiske Julegr\u00f8ten' ('The Magical Christmas Porridge') before grabbing morning pastries.", "chapter": "#ch-snowy-play"}, {"num": 3, "name": "Oslo Opera House & Bj\u00f8rvika Waterfront", "time": "Afternoon & Blue Hour", "lat": 59.90749, "lng": 10.75313, "note": "Meeting a yellow-vested gull-banding researcher, posing with a snowman, climbing the icy marble roof in California shoes, and trading complementary summit-and-plaza photos.", "chapter": "#ch-opera-house"}, {"num": 4, "name": "SALT Art & Music \u00b7 Langkaia", "time": "Late Afternoon & Evening", "lat": 59.90732, "lng": 10.74691, "note": "Giant tiered \u00c1rdna sauna, the unforgettable 'Minty Firebird Hut' Aufguss ritual in Skroget, barrel plunge tubs, snow bunny glamour shots, and fireside reindeer pizza and soup.", "chapter": "#ch-salt-sauna"}, {"num": 5, "name": "Oslo Konserthus (V\u00e5r Jul Concert)", "time": "Night", "lat": 59.91342, "lng": 10.72928, "note": "Four charismatic hosts singing Norwegian and English holiday classics, Pauline's dramatic brush with the orchestra pit, and a glowing blue tram ride home.", "chapter": "#ch-konserthus"}];
+
+    let routeMap = null;
+    let mapMarkers = [];
+    let routeBounds = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+
+    function initRouteMap() {
+      if (typeof L === 'undefined') return;
+      routeMap = L.map('day-route-map', {
+        scrollWheelZoom: false
+      });
+
+      mapTileLayers = {
+        street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }),
+        topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        })
+      };
+      activeTileLayer = mapTileLayers.street.addTo(routeMap);
+
+      const latLngs = [];
+      const stopsBar = document.getElementById('map-stops-bar');
+
+      MAP_STOPS.forEach((stop, idx) => {
+        const ll = [stop.lat, stop.lng];
+        latLngs.push(ll);
+
+        const icon = L.divIcon({
+          className: '',
+          html: '<div class="custom-map-pin">' + stop.num + '</div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + stop.lat + ',' + stop.lng;
+        const popupHtml =
+          '<div class="popup-time">' + stop.time + '</div>' +
+          '<div class="popup-title">' + stop.num + '. ' + stop.name + '</div>' +
+          '<div class="popup-note">' + stop.note + '</div>' +
+          '<a class="popup-link" href="' + gmapsUrl + '" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>';
+
+        const marker = L.marker(ll, { icon: icon }).addTo(routeMap).bindPopup(popupHtml);
+        mapMarkers.push(marker);
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'map-stop-pill';
+        pill.innerHTML = '<span class="pill-num">' + stop.num + '</span>' + stop.name;
+        pill.onclick = () => focusMapStop(idx);
+        stopsBar.appendChild(pill);
+      });
+
+      L.polyline(latLngs, {
+        color: '#2E7D7B',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '7, 7'
+      }).addTo(routeMap);
+
+      routeBounds = L.latLngBounds(latLngs);
+      routeMap.fitBounds(routeBounds, { padding: [36, 36] });
+    }
+
+    function setMapBasemap(mode) {
+      if (!routeMap || !mapTileLayers[mode]) return;
+      if (activeTileLayer) routeMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[mode].addTo(routeMap);
+      const sb = document.getElementById('map-btn-street');
+      const tb = document.getElementById('map-btn-topo');
+      if (sb) sb.classList.toggle('active', mode === 'street');
+      if (tb) tb.classList.toggle('active', mode === 'topo');
+    }
+
+    function focusMapStop(index) {
+      if (!routeMap || !mapMarkers[index]) return;
+      const stop = MAP_STOPS[index];
+      routeMap.setView([stop.lat, stop.lng], 15, { animate: true });
+      mapMarkers[index].openPopup();
+    }
+
+    function resetMapView() {
+      if (!routeMap || !routeBounds) return;
+      routeMap.closePopup();
+      routeMap.fitBounds(routeBounds, { padding: [36, 36], animate: true });
+    }
+
+    initRouteMap();
+
+    function carouselGo(id, index) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const total = parseInt(el.dataset.total, 10);
+      const next = ((index % total) + total) % total;
+      el.dataset.current = String(next);
+      el.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === next));
+      el.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === next));
+      const counter = document.getElementById(id + '-counter');
+      if (counter) counter.textContent = (next + 1) + ' / ' + total;
+    }
+
+    function carouselStep(id, delta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const cur = parseInt(el.dataset.current || '0', 10);
+      carouselGo(id, cur + delta);
+    }
+
+    document.querySelectorAll('.carousel-card').forEach(card => {
+      let startX = 0;
+      const vp = card.querySelector('.carousel-viewport');
+      vp.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      vp.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) carouselStep(card.id, dx < 0 ? 1 : -1);
+      }, { passive: true });
+    });
+
+    let lbIndex = 0;
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbCounter = document.getElementById('lb-counter');
+
+    function renderLightbox() {
+      const item = LIGHTBOX_META[lbIndex];
+      const srcEl = document.querySelector('img[data-lb-id="' + lbIndex + '"]');
+      if (!item || !srcEl) return;
+      lbImg.src = srcEl.getAttribute('src');
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbDesc.textContent = item.caption;
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + LIGHTBOX_META.length;
+    }
+
+    function openLightbox(index) {
+      lbIndex = ((index % LIGHTBOX_META.length) + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      lbIndex = ((lbIndex + delta) % LIGHTBOX_META.length + LIGHTBOX_META.length) % LIGHTBOX_META.length;
+      renderLightbox();
+    }
+
+    lb.addEventListener('click', e => {
+      if (e.target === lb) closeLightbox();
+    });
+
+    let lbTouchX = 0;
+    lb.addEventListener('touchstart', e => { lbTouchX = e.changedTouches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - lbTouchX;
+      if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  </script>
+</body>
+</html>
